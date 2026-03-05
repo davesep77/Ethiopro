@@ -31,7 +31,7 @@
             z-index: 10;
         }
 
-        .hero-content {
+        .hero-left, .hero-right {
             display: flex;
             flex-direction: column;
             align-items: flex-start;
@@ -42,7 +42,7 @@
                 grid-template-columns: 1fr;
                 text-align: center;
             }
-            .hero-content {
+            .hero-left, .hero-right {
                 align-items: center;
             }
         }
@@ -1258,32 +1258,38 @@
         <div class="orb orb-1"></div>
         <div class="orb orb-2"></div>
         <div class="orb orb-3"></div>
-        <div class="hero-badge">🇪🇹 Made in Ethiopia · 100% Free · No Setup</div>
-        <h1>Master <span class="text-grad">HTML &amp; CSS</span><br>&amp; <span class="text-grad2">JavaScript</span>
-        </h1>
-        <p class="hero-sub">EthioPro is your interactive learning companion — live demos, real-world code snippets, and
-            <strong>75+</strong> topics across <strong>15</strong> skill levels covering HTML, CSS and JavaScript.
-        </p>
-        <div class="hero-ctas">
-            <a href="signup.html" class="hero-cta-main">🚀 Start Learning Free</a>
-            <a href="#modules" class="hero-cta-sec">Browse Curriculum ↓</a>
-        </div>
-        <div class="hero-stats">
-            <div class="hero-stat">
-                <div class="hero-stat-num">75+</div>
-                <div class="hero-stat-label">Topics</div>
+        <div class="hero-inner">
+            <div class="hero-left">
+                <div class="hero-badge">🇪🇹 Made in Ethiopia · 100% Free · No Setup</div>
+                <h1>Master <span class="text-grad">HTML &amp; CSS</span><br>&amp; <span class="text-grad2">JavaScript</span>
+                </h1>
             </div>
-            <div class="hero-stat">
-                <div class="hero-stat-num">200+</div>
-                <div class="hero-stat-label">Live Demos</div>
-            </div>
-            <div class="hero-stat">
-                <div class="hero-stat-num">15</div>
-                <div class="hero-stat-label">Skill Levels</div>
-            </div>
-            <div class="hero-stat">
-                <div class="hero-stat-num">3</div>
-                <div class="hero-stat-label">Languages</div>
+            <div class="hero-right">
+                <p class="hero-sub">EthioPro is your interactive learning companion — live demos, real-world code snippets, and
+                    <strong>75+</strong> topics across <strong>15</strong> skill levels covering HTML, CSS and JavaScript.
+                </p>
+                <div class="hero-ctas">
+                    <a href="signup.html" class="hero-cta-main">🚀 Continue Learning →</a>
+                    <a href="#modules" class="hero-cta-sec">Browse Curriculum ↓</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <div class="hero-stat-num">75+</div>
+                        <div class="hero-stat-label">Topics</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-num">200+</div>
+                        <div class="hero-stat-label">Live Demos</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-num">15</div>
+                        <div class="hero-stat-label">Skill Levels</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-num">3</div>
+                        <div class="hero-stat-label">Languages</div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -2502,6 +2508,17 @@
                 });
             }
         })();
+
+        // Mouse hover tracking for Spotlight effect on cards
+        document.querySelectorAll('.module-card, .feature-card').forEach(function(card) {
+            card.addEventListener('mousemove', function(e) {
+                var rect = card.getBoundingClientRect();
+                var x = e.clientX - rect.left;
+                var y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', x + 'px');
+                card.style.setProperty('--mouse-y', y + 'px');
+            });
+        });
     </script>
 </body>
 
