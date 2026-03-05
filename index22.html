@@ -1,0 +1,5056 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevLayout Academy – Master CSS Grid & Flexbox</title>
+  <meta name="description"
+    content="Learn CSS Grid and Flexbox by building real-world projects. Interactive demos, coding challenges, and project templates for developers." />
+  <link rel="stylesheet" href="style22.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;600&family=VT323&display=swap"
+    rel="stylesheet" />
+
+</head>
+
+<body>
+
+  <!-- ===== PROGRESS BAR ===== -->
+  <div id="progress-bar-wrap">
+    <div id="progress-bar"></div>
+  </div>
+
+  <!-- ===== NAV ===== -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">Dev<span class="logo-accent">Layout</span></span>
+        <span class="logo-tag">Academy</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#hero" class="nav-link active" data-section="hero">Home</a></li>
+        <li><a href="#flexbox" class="nav-link" data-section="flexbox">Flexbox</a></li>
+        <li><a href="#grid" class="nav-link" data-section="grid">Grid</a></li>
+        <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+        <li><a href="#challenges" class="nav-link" data-section="challenges">Challenges</a></li>
+        <li><a href="#playground" class="nav-link" data-section="playground">Playground</a></li>
+      </ul>
+      <div class="nav-right">
+        <a href="home.html" class="back-to-ethiopro" title="Back to EthioPro">← EthioPro</a>
+        <div class="xp-badge" id="xp-badge">🏆 0 XP</div>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section id="hero" class="section hero-section">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-content">
+      <div class="hero-badge">🚀 Interactive Developer Learning Platform</div>
+      <h1 class="hero-title">
+        Build <span class="gradient-text">Real Projects</span><br />
+        with CSS Layout
+      </h1>
+      <p class="hero-subtitle">
+        Don't just learn properties — <strong>build actual UI components</strong>. Master
+        <strong>CSS Grid</strong> & <strong>Flexbox</strong> through hands-on projects,
+        coding challenges, and instant visual feedback.
+      </p>
+      <div class="hero-cta">
+        <a href="#flexbox" class="btn btn-primary">Start Learning</a>
+        <a href="#challenges" class="btn btn-outline">🎯 Take a Challenge</a>
+        <a href="#projects" class="btn btn-outline">🏗 View Projects</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num" data-count="15">0</span><span class="stat-label">Interactive
+            Demos</span></div>
+        <div class="stat"><span class="stat-num" data-count="6">0</span><span class="stat-label">Real Projects</span>
+        </div>
+        <div class="stat"><span class="stat-num" data-count="5">0</span><span class="stat-label">Challenges</span></div>
+        <div class="stat"><span class="stat-num" data-count="100">0</span><span class="stat-label">% Free</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-grid-demo" id="hero-grid-demo">
+        <div class="hg-cell hg-a">Grid</div>
+        <div class="hg-cell hg-b">Flex</div>
+        <div class="hg-cell hg-c">Gap</div>
+        <div class="hg-cell hg-d">Align</div>
+        <div class="hg-cell hg-e">Justify</div>
+        <div class="hg-cell hg-f">Span</div>
+        <div class="hg-cell hg-g">Auto</div>
+        <div class="hg-cell hg-h">Fr</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LEARNING PATH ===== -->
+  <section class="learning-path-section">
+    <div class="lp-inner">
+      <h2 class="lp-title">Your Learning Path</h2>
+      <div class="lp-steps">
+        <div class="lp-step completed" data-module="flexbox">
+          <div class="lp-step-icon">📐</div>
+          <div class="lp-step-num">01</div>
+          <div class="lp-step-label">Flexbox Basics</div>
+        </div>
+        <div class="lp-arrow">→</div>
+        <div class="lp-step" data-module="grid">
+          <div class="lp-step-icon">⊞</div>
+          <div class="lp-step-num">02</div>
+          <div class="lp-step-label">CSS Grid</div>
+        </div>
+        <div class="lp-arrow">→</div>
+        <div class="lp-step" data-module="projects">
+          <div class="lp-step-icon">🏗️</div>
+          <div class="lp-step-num">03</div>
+          <div class="lp-step-label">Real Projects</div>
+        </div>
+        <div class="lp-arrow">→</div>
+        <div class="lp-step" data-module="challenges">
+          <div class="lp-step-icon">🎯</div>
+          <div class="lp-step-num">04</div>
+          <div class="lp-step-label">Challenges</div>
+        </div>
+        <div class="lp-arrow">→</div>
+        <div class="lp-step" data-module="playground">
+          <div class="lp-step-icon">🧪</div>
+          <div class="lp-step-num">05</div>
+          <div class="lp-step-label">Free Build</div>
+        </div>
+      </div>
+      <div class="module-progress-wrap">
+        <div class="module-progress-bar">
+          <div id="module-progress-fill"></div>
+        </div>
+        <span id="module-progress-label">0 / 5 modules completed</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FLEXBOX SECTION ===== -->
+  <section id="flexbox" class="section">
+    <div class="section-header">
+      <div class="section-tag">Module 01</div>
+      <h2 class="section-title">CSS <span class="gradient-text">Flexbox</span></h2>
+      <p class="section-desc">The one-dimensional layout powerhouse. Perfect for navbars, card rows, and content
+        alignment.</p>
+    </div>
+
+    <!-- TIP BOX -->
+    <div class="tip-box">
+      <span class="tip-icon">💡</span>
+      <strong>Real-World Use:</strong> Flexbox is best for <em>1D layouts</em> — navigation bars, button groups,
+      centering content, and distributing items in a single row or column.
+    </div>
+
+    <!-- FLEX DIRECTION -->
+    <div class="demo-card reveal">
+      <div class="demo-card-header">
+        <div class="demo-card-title-row">
+          <h3>flex-direction</h3>
+          <button class="copy-btn" data-target="flex-dir-code">📋 Copy</button>
+        </div>
+        <p>Controls the main axis direction. Used in navbars, sidebars, and stacked layouts.</p>
+      </div>
+      <div class="demo-controls">
+        <div class="control-group">
+          <label>flex-direction</label>
+          <div class="btn-group" data-prop="flex-direction" data-target="flex-dir-demo">
+            <button class="prop-btn active" data-val="row">row</button>
+            <button class="prop-btn" data-val="row-reverse">row-reverse</button>
+            <button class="prop-btn" data-val="column">column</button>
+            <button class="prop-btn" data-val="column-reverse">column-reverse</button>
+          </div>
+        </div>
+      </div>
+      <div class="demo-visual">
+        <div class="flex-container" id="flex-dir-demo" style="flex-direction:row;">
+          <div class="flex-item fi-1">Nav</div>
+          <div class="flex-item fi-2">Links</div>
+          <div class="flex-item fi-3">Search</div>
+          <div class="flex-item fi-4">Auth</div>
+        </div>
+      </div>
+      <div class="code-display">
+        <pre><code id="flex-dir-code">.navbar {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+}</code></pre>
+      </div>
+    </div>
+
+    <!-- JUSTIFY-CONTENT -->
+    <div class="demo-card reveal">
+      <div class="demo-card-header">
+        <div class="demo-card-title-row">
+          <h3>justify-content</h3>
+          <button class="copy-btn" data-target="jc-code">📋 Copy</button>
+        </div>
+        <p>Aligns items along the <em>main axis</em>. Essential for navbar layouts and card distributions.</p>
+      </div>
+      <div class="demo-controls">
+        <div class="control-group">
+          <label>justify-content</label>
+          <div class="btn-group" data-prop="justify-content" data-target="jc-demo">
+            <button class="prop-btn active" data-val="flex-start">flex-start</button>
+            <button class="prop-btn" data-val="flex-end">flex-end</button>
+            <button class="prop-btn" data-val="center">center</button>
+            <button class="prop-btn" data-val="space-between">space-between</button>
+            <button class="prop-btn" data-val="space-around">space-around</button>
+            <button class="prop-btn" data-val="space-evenly">space-evenly</button>
+          </div>
+        </div>
+      </div>
+      <div class="demo-visual">
+        <div class="flex-container" id="jc-demo" style="justify-content:flex-start;">
+          <div class="flex-item fi-1">Logo</div>
+          <div class="flex-item fi-2">Menu</div>
+          <div class="flex-item fi-3">CTA</div>
+        </div>
+      </div>
+      <div class="code-display">
+        <pre><code id="jc-code">.navbar {
+  display: flex;
+  justify-content: flex-start;
+}</code></pre>
+      </div>
+    </div>
+
+    <!-- ALIGN-ITEMS -->
+    <div class="demo-card reveal">
+      <div class="demo-card-header">
+        <div class="demo-card-title-row">
+          <h3>align-items</h3>
+          <button class="copy-btn" data-target="ai-code">📋 Copy</button>
+        </div>
+        <p>Aligns items on the <em>cross axis</em>. Critical for vertically centering mixed-height elements.</p>
+      </div>
+      <div class="demo-controls">
+        <div class="control-group">
+          <label>align-items</label>
+          <div class="btn-group" data-prop="align-items" data-target="ai-demo">
+            <button class="prop-btn active" data-val="stretch">stretch</button>
+            <button class="prop-btn" data-val="flex-start">flex-start</button>
+            <button class="prop-btn" data-val="flex-end">flex-end</button>
+            <button class="prop-btn" data-val="center">center</button>
+            <button class="prop-btn" data-val="baseline">baseline</button>
+          </div>
+        </div>
+      </div>
+      <div class="demo-visual" style="height:180px;">
+        <div class="flex-container" id="ai-demo" style="align-items:stretch; height:100%;">
+          <div class="flex-item fi-1" style="font-size:0.7rem;">Small</div>
+          <div class="flex-item fi-2" style="font-size:1.2rem;">Medium</div>
+          <div class="flex-item fi-3" style="font-size:1.8rem;">Large</div>
+        </div>
+      </div>
+      <div class="code-display">
+        <pre><code id="ai-code">.card-row {
+  display: flex;
+  align-items: stretch; /* all cards same height */
+}</code></pre>
+      </div>
+    </div>
+
+    <!-- FLEX GROW/SHRINK/BASIS -->
+    <div class="demo-card demo-card-wide reveal">
+      <div class="demo-card-header">
+        <div class="demo-card-title-row">
+          <h3>flex-grow / flex-shrink / flex-basis</h3>
+          <button class="copy-btn" data-target="fg-code">📋 Copy</button>
+        </div>
+        <p>Control how items resize. Used in sidebar + main content layouts.</p>
+      </div>
+      <div class="demo-controls">
+        <div class="control-group">
+          <label>flex-grow (sidebar)</label>
+          <input type="range" id="grow-slider" min="0" max="5" value="0" step="1" />
+          <span class="slider-val" id="grow-val">0</span>
+        </div>
+        <div class="control-group">
+          <label>flex-basis (sidebar)</label>
+          <input type="range" id="basis-slider" min="50" max="300" value="200" step="10" />
+          <span class="slider-val" id="basis-val">200px</span>
+        </div>
+      </div>
+      <div class="demo-visual">
+        <div class="flex-container" id="fg-demo" style="gap:12px;">
+          <div class="flex-item fi-2" id="fg-item2" style="flex-basis:200px; flex-grow:0; font-size:0.75rem;">Sidebar
+          </div>
+          <div class="flex-item fi-1" id="fg-item1" style="flex:1; min-height:80px; font-size:0.8rem;">Main Content
+          </div>
+        </div>
+      </div>
+      <div class="code-display">
+        <pre><code id="fg-code">.layout {
+  display: flex;
+  gap: 12px;
+}
+.sidebar { flex-basis: 200px; flex-shrink: 0; }
+.main    { flex: 1; }</code></pre>
+      </div>
+    </div>
+
+    <!-- REAL NAVBAR EXAMPLE -->
+    <div class="demo-card demo-card-wide reveal project-preview-card">
+      <div class="demo-card-header">
+        <div class="demo-card-title-row">
+          <h3>🏗 Real Example: Responsive Navbar</h3>
+          <span class="badge-real">Real-World</span>
+        </div>
+        <p>A fully functional navbar built with Flexbox — logo left, links center, auth right.</p>
+      </div>
+      <div class="demo-visual" style="height:auto; padding:0; overflow:hidden; border-radius:10px;">
+        <div class="real-navbar">
+          <div class="rn-logo">⚡ DevCo</div>
+          <ul class="rn-links">
+            <li>Home</li>
+            <li>Docs</li>
+            <li>Blog</li>
+            <li>Pricing</li>
+          </ul>
+          <div class="rn-auth">
+            <button class="rn-btn-ghost">Login</button>
+            <button class="rn-btn-solid">Sign Up</button>
+          </div>
+        </div>
+      </div>
+      <div class="code-display" style="margin-top:16px;">
+        <pre><code>.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  height: 64px;
+  background: #0b0d17;
+}
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+.nav-auth {
+  display: flex;
+  gap: 12px;
+  margin-left: auto;
+}</code></pre>
+      </div>
+    </div>
+
+    <!-- ===== IMAGE CARD GALLERY LESSON ===== -->
+    <div class="demo-card demo-card-wide reveal" id="card-gallery-lesson">
+      <div class="demo-card-header">
+        <div class="demo-card-title-row">
+          <h3>🃏 Real Project: Interactive Image Card Gallery</h3>
+          <span class="badge-real">Real-World</span>
+        </div>
+        <p>A <strong>Flexbox-powered</strong> image card gallery with hover-expand animation, glassmorphism overlays,
+          and smooth transitions — the same technique used in games, portfolios, and media sites.</p>
+      </div>
+
+      <div class="tip-box">
+        <span class="tip-icon">🎯</span>
+        <strong>Key Concepts:</strong> Each card starts at a small <code>flex: 1</code> width. On hover, the active card
+        expands to <code>flex: 4</code> while others shrink. The overlay uses <code>position: absolute</code> with a
+        backdrop blur.
+      </div>
+
+      <!-- LIVE GALLERY DEMO -->
+      <div class="gallery-lesson-wrap">
+        <div class="gallery-controls-row">
+          <div class="control-group">
+            <label>Active Card Flex</label>
+            <input type="range" id="gallery-flex-slider" min="2" max="8" value="4" step="0.5" />
+            <span class="slider-val" id="gallery-flex-val">4</span>
+          </div>
+          <div class="control-group">
+            <label>Transition Speed</label>
+            <div class="btn-group" id="gallery-speed-btns">
+              <button class="prop-btn" data-speed="0.2s">Fast</button>
+              <button class="prop-btn active" data-speed="0.5s">Normal</button>
+              <button class="prop-btn" data-speed="1s">Slow</button>
+            </div>
+          </div>
+          <div class="control-group">
+            <label>Overlay Style</label>
+            <div class="btn-group" id="gallery-overlay-btns">
+              <button class="prop-btn active" data-overlay="gradient">Gradient</button>
+              <button class="prop-btn" data-overlay="blur">Glass</button>
+              <button class="prop-btn" data-overlay="solid">Solid</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- THE CARD GALLERY -->
+        <div class="poke-gallery" id="poke-gallery">
+          <article class="flex-card-container poke-1" id="gallery-card-0">
+            <div class="card-overlay" id="overlay-0">
+              <h3>01</h3>
+              <p>PsyFox<br /><em>Psychic Type</em></p>
+            </div>
+          </article>
+          <article class="flex-card-container poke-2" id="gallery-card-1">
+            <div class="card-overlay" id="overlay-1">
+              <h3>02</h3>
+              <p>AquaTurtle<br /><em>Water Type</em></p>
+            </div>
+          </article>
+          <article class="flex-card-container poke-3" id="gallery-card-2">
+            <div class="card-overlay active-overlay" id="overlay-2">
+              <h3>03</h3>
+              <p>FlameDrake<br /><em>Fire Type</em></p>
+            </div>
+          </article>
+          <article class="flex-card-container poke-4" id="gallery-card-3">
+            <div class="card-overlay" id="overlay-3">
+              <h3>04</h3>
+              <p>NatureSprite<br /><em>Grass Type</em></p>
+            </div>
+          </article>
+          <article class="flex-card-container poke-5" id="gallery-card-4">
+            <div class="card-overlay" id="overlay-4">
+              <h3>05</h3>
+              <p>ThunderPup<br /><em>Electric Type</em></p>
+            </div>
+          </article>
+        </div>
+
+        <!-- STEP-BY-STEP CODE BREAKDOWN -->
+        <div class="gallery-code-breakdown">
+          <div class="breakdown-tabs">
+            <button class="breakdown-tab active" data-tab="container">Container</button>
+            <button class="breakdown-tab" data-tab="card">Card</button>
+            <button class="breakdown-tab" data-tab="hover">Hover Effect</button>
+            <button class="breakdown-tab" data-tab="overlay">Overlay</button>
+          </div>
+
+          <div class="breakdown-panel active" id="btab-container">
+            <div class="code-display">
+              <pre><code>/* Step 1: Make the gallery a flex container */
+.gallery {
+  display: flex;          /* All cards in a row */
+  gap: 12px;             /* Space between cards */
+  height: 400px;         /* Fixed height for visual impact */
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+/* Each card starts equally sized */
+.card {
+  flex: 1;               /* Equal width by default */
+  transition: flex 0.5s ease;  /* Animate the resize */
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}</code></pre>
+            </div>
+          </div>
+
+          <div class="breakdown-panel" id="btab-card">
+            <div class="code-display">
+              <pre><code>/* Step 2: Style the card background */
+.card {
+  background-size: cover;       /* Fill the card */
+  background-position: center;  /* Center the image */
+  border-radius: 16px;
+  flex: 1;
+  transition: flex 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Each card gets a unique background image */
+.poke-1 { background-image: url('img/psyfox.jpg'); }
+.poke-2 { background-image: url('img/aquaturtle.jpg'); }
+.poke-3 { background-image: url('img/flamedrake.jpg'); }</code></pre>
+            </div>
+          </div>
+
+          <div class="breakdown-panel" id="btab-hover">
+            <div class="code-display">
+              <pre><code>/* Step 3: The magic hover expand effect */
+
+/* When you hover the CONTAINER... */
+.gallery:hover .card {
+  flex: 1;   /* All cards shrink to equal */
+}
+
+/* ...EXCEPT the hovered card */
+.gallery:hover .card:hover {
+  flex: 4;   /* ← This card expands! */
+}
+
+/* Default active card (no hover state) */
+.card.active {
+  flex: 4;
+}</code></pre>
+            </div>
+          </div>
+
+          <div class="breakdown-panel" id="btab-overlay">
+            <div class="code-display">
+              <pre><code>/* Step 4: The glassmorphism info overlay */
+.card-overlay {
+  position: absolute;         /* Sit on top of bg image */
+  bottom: 0; left: 0; right: 0;
+  padding: 24px 20px;
+
+  /* Gradient overlay */
+  background: linear-gradient(
+    to top,
+    rgba(0,0,0,0.85) 0%,
+    transparent 100%
+  );
+
+  /* Content hidden by default */
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.4s, transform 0.4s;
+}
+
+/* Show on hover */
+.card:hover .card-overlay,
+.card.active .card-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MINI CHALLENGE -->
+      <div class="gallery-challenge-box">
+        <div class="gcb-header">
+          <span class="gcb-icon">🎯</span>
+          <div>
+            <strong>Mini Challenge: Build Your Own Card Gallery</strong>
+            <p>Edit the CSS below to customize the gallery. Try changing <code>flex</code> values, transition timing, or
+              overlay colors!</p>
+          </div>
+        </div>
+        <div class="gcb-editors">
+          <div class="editor-pane">
+            <div class="editor-header">
+              <span class="editor-lang">Gallery CSS</span>
+              <button class="reset-btn" id="gallery-reset">Reset</button>
+            </div>
+            <textarea id="gallery-css" spellcheck="false">/* Try editing these! */
+.gallery {
+  display: flex;
+  gap: 12px;
+  height: 340px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.gallery .card {
+  flex: 1;
+  border-radius: 16px;
+  transition: flex 0.5s ease;
+  position: relative;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  cursor: pointer;
+}
+.gallery:hover .card { flex: 1; }
+.gallery:hover .card:hover { flex: 4; }
+.card-label {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 20px;
+  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+  color: white;
+  font-weight: 700;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.card:hover .card-label { opacity: 1; }</textarea>
+          </div>
+          <div class="editor-pane">
+            <div class="editor-header">
+              <span class="editor-lang">Live Preview</span>
+            </div>
+            <div id="gallery-preview" style="padding:12px; background:#080a12; min-height:380px;"></div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end gallery lesson card -->
+
+    <!-- ===== IMAGE SLIDER LESSON ===== -->
+    <div class="demo-card demo-card-wide reveal" id="slider-lesson">
+      <div class="demo-card-header">
+        <div class="demo-card-title-row">
+          <h3>🎠 Real Project: CSS Image Slider</h3>
+          <span class="badge-real">Real-World</span>
+        </div>
+        <p>Build a fully functional image slider using <strong>Flexbox</strong> + <strong>JavaScript</strong>. Includes
+          prev/next arrows, dot indicators, auto-play, and smooth transitions — used on landing pages everywhere.</p>
+      </div>
+
+      <div class="tip-box">
+        <span class="tip-icon">💡</span>
+        <strong>The Trick:</strong> The slider uses a flex container with <code>overflow: hidden</code>. We translate
+        the container horizontally using <code>transform: translateX()</code> to move between slides. No scroll, no
+        magic — just math!
+      </div>
+
+      <!-- LIVE SLIDER -->
+      <div class="slider-lesson-wrap">
+        <div class="slider-controls-row">
+          <div class="control-group">
+            <label>Auto-Play</label>
+            <div class="btn-group" id="slider-autoplay-btns">
+              <button class="prop-btn active" id="slider-autoplay-on">On</button>
+              <button class="prop-btn" id="slider-autoplay-off">Off</button>
+            </div>
+          </div>
+          <div class="control-group">
+            <label>Transition</label>
+            <div class="btn-group" id="slider-transition-btns">
+              <button class="prop-btn active" data-ease="cubic-bezier(0.4,0,0.2,1)">Smooth</button>
+              <button class="prop-btn" data-ease="linear">Linear</button>
+              <button class="prop-btn" data-ease="cubic-bezier(0.68,-0.55,0.27,1.55)">Bounce</button>
+            </div>
+          </div>
+          <div class="control-group">
+            <label>Speed</label>
+            <div class="btn-group" id="slider-speed-btns">
+              <button class="prop-btn" data-dur="200">Fast</button>
+              <button class="prop-btn active" data-dur="500">Normal</button>
+              <button class="prop-btn" data-dur="900">Slow</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- THE SLIDER -->
+        <div class="slider-wrapper" id="slider-wrapper">
+          <div class="slider-track" id="slider-track">
+            <div class="slider-slide" style="background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%)">
+              <div class="slide-img-layer"
+                style="background:radial-gradient(ellipse at 30% 60%, rgba(255,107,157,0.4) 0%, transparent 60%), radial-gradient(ellipse at 70% 40%, rgba(124,111,247,0.5) 0%, transparent 60%)">
+              </div>
+              <div class="slide-content">
+                <div class="slide-tag">🍕 Trending Food</div>
+                <h2 class="slide-title">Spicy Pizza</h2>
+                <p class="slide-desc">Crispy crust, fresh toppings, delivered hot.</p>
+                <div class="slide-price">$20</div>
+              </div>
+            </div>
+            <div class="slider-slide" style="background:linear-gradient(135deg,#0d2137 0%,#1a3a5c 50%,#2d6a4f 100%)">
+              <div class="slide-img-layer"
+                style="background:radial-gradient(ellipse at 40% 50%, rgba(78,205,196,0.5) 0%, transparent 60%), radial-gradient(ellipse at 70% 30%, rgba(67,233,123,0.35) 0%, transparent 55%)">
+              </div>
+              <div class="slide-content">
+                <div class="slide-tag">🥗 Fresh Pick</div>
+                <h2 class="slide-title">Straw Cake</h2>
+                <p class="slide-desc">Garden-fresh ingredients in every bite.</p>
+                <div class="slide-price">$18</div>
+              </div>
+            </div>
+            <div class="slider-slide" style="background:linear-gradient(135deg,#2d0922 0%,#6d1a47 50%,#a02060 100%)">
+              <div class="slide-img-layer"
+                style="background:radial-gradient(ellipse at 35% 55%, rgba(247,201,72,0.45) 0%, transparent 60%), radial-gradient(ellipse at 65% 35%, rgba(255,107,157,0.5) 0%, transparent 55%)">
+              </div>
+              <div class="slide-content">
+                <div class="slide-tag">🍰 Dessert</div>
+                <h2 class="slide-title">Berry Tart</h2>
+                <p class="slide-desc">Sweet pastry layered with fresh berries.</p>
+                <div class="slide-price">$14</div>
+              </div>
+            </div>
+            <div class="slider-slide" style="background:linear-gradient(135deg,#1a2800 0%,#3a5c00 50%,#5d8a00 100%)">
+              <div class="slide-img-layer"
+                style="background:radial-gradient(ellipse at 30% 60%, rgba(67,233,123,0.5) 0%, transparent 60%), radial-gradient(ellipse at 70% 30%, rgba(247,201,72,0.4) 0%, transparent 55%)">
+              </div>
+              <div class="slide-content">
+                <div class="slide-tag">🥑 Healthy</div>
+                <h2 class="slide-title">Avocado Bowl</h2>
+                <p class="slide-desc">Packed with nutrients, flavor, and color.</p>
+                <div class="slide-price">$16</div>
+              </div>
+            </div>
+            <div class="slider-slide" style="background:linear-gradient(135deg,#1a0a00 0%,#5c2d00 50%,#9c5200 100%)">
+              <div class="slide-img-layer"
+                style="background:radial-gradient(ellipse at 40% 50%, rgba(247,201,72,0.55) 0%, transparent 60%), radial-gradient(ellipse at 60% 40%, rgba(255,107,157,0.35) 0%, transparent 55%)">
+              </div>
+              <div class="slide-content">
+                <div class="slide-tag">☕ Drinks</div>
+                <h2 class="slide-title">Caramel Latte</h2>
+                <p class="slide-desc">Rich espresso with silky caramel foam.</p>
+                <div class="slide-price">$8</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Arrows -->
+          <button class="slider-arrow slider-prev" id="slider-prev" aria-label="Previous slide">&#8592;</button>
+          <button class="slider-arrow slider-next" id="slider-next" aria-label="Next slide">&#8594;</button>
+
+          <!-- Dot indicators -->
+          <div class="slider-dots" id="slider-dots">
+            <button class="slider-dot active" data-idx="0"></button>
+            <button class="slider-dot" data-idx="1"></button>
+            <button class="slider-dot" data-idx="2"></button>
+            <button class="slider-dot" data-idx="3"></button>
+            <button class="slider-dot" data-idx="4"></button>
+          </div>
+
+          <!-- Slide counter -->
+          <div class="slider-counter" id="slider-counter">01 / 05</div>
+        </div>
+
+        <!-- STEP-BY-STEP CODE -->
+        <div class="gallery-code-breakdown">
+          <div class="breakdown-tabs" id="slider-tabs">
+            <button class="breakdown-tab active" data-stab="html">HTML</button>
+            <button class="breakdown-tab" data-stab="css">CSS</button>
+            <button class="breakdown-tab" data-stab="js">JavaScript</button>
+            <button class="breakdown-tab" data-stab="responsive">Responsive</button>
+          </div>
+
+          <div class="breakdown-panel active" id="stab-html">
+            <div class="code-display">
+              <pre><code>&lt;!-- Step 1: HTML Structure --&gt;
+&lt;div class="slider-wrapper"&gt;
+
+  &lt;!-- The track holds ALL slides side by side --&gt;
+  &lt;div class="slider-track"&gt;
+    &lt;div class="slide"&gt;Slide 1&lt;/div&gt;
+    &lt;div class="slide"&gt;Slide 2&lt;/div&gt;
+    &lt;div class="slide"&gt;Slide 3&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;!-- Navigation arrows --&gt;
+  &lt;button class="prev"&gt;&amp;larr;&lt;/button&gt;
+  &lt;button class="next"&gt;&amp;rarr;&lt;/button&gt;
+
+  &lt;!-- Dot indicators --&gt;
+  &lt;div class="dots"&gt;
+    &lt;button class="dot active" data-idx="0"&gt;&lt;/button&gt;
+    &lt;button class="dot" data-idx="1"&gt;&lt;/button&gt;
+    &lt;button class="dot" data-idx="2"&gt;&lt;/button&gt;
+  &lt;/div&gt;
+
+&lt;/div&gt;</code></pre>
+            </div>
+          </div>
+
+          <div class="breakdown-panel" id="stab-css">
+            <div class="code-display">
+              <pre><code>/* Step 2: CSS — The Flex Slider */
+
+.slider-wrapper {
+  position: relative;      /* Needed for absolute children */
+  overflow: hidden;        /* KEY: hides non-active slides */
+  border-radius: 20px;
+}
+
+.slider-track {
+  display: flex;           /* Slides line up in a row */
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.slide {
+  min-width: 100%;         /* Each slide = full container width */
+  height: 400px;
+  flex-shrink: 0;          /* Prevent slides from shrinking */
+}
+
+/* Arrows */
+.prev, .next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+}
+.prev { left: 16px; }
+.next { right: 16px; }</code></pre>
+            </div>
+          </div>
+
+          <div class="breakdown-panel" id="stab-js">
+            <div class="code-display">
+              <pre><code>/* Step 3: JavaScript — Move slides */
+
+let currentIndex = 0;
+const totalSlides = 3;
+const track = document.querySelector('.slider-track');
+
+function goToSlide(index) {
+  currentIndex = (index + totalSlides) % totalSlides;
+
+  /* KEY: move the whole track left/right */
+  track.style.transform =
+    `translateX(-${currentIndex * 100}%)`;
+
+  /* Update dots */
+  dots.forEach((dot, i) => {
+    dot.classList.toggle('active', i === currentIndex);
+  });
+}
+
+/* Arrow clicks */
+document.querySelector('.next')
+  .addEventListener('click', () => goToSlide(currentIndex + 1));
+document.querySelector('.prev')
+  .addEventListener('click', () => goToSlide(currentIndex - 1));
+
+/* Auto-play */
+setInterval(() => goToSlide(currentIndex + 1), 3000);</code></pre>
+            </div>
+          </div>
+
+          <div class="breakdown-panel" id="stab-responsive">
+            <div class="code-display">
+              <pre><code>/* Step 4: Make it responsive */
+
+/* Mobile: show 1 slide at a time (already done!) */
+/* Each slide is min-width: 100% so it fills the wrapper */
+
+/* Tablet: optionally show 2 slides */
+@media (min-width: 768px) {
+  .slide {
+    min-width: 50%;        /* 2 slides visible */
+  }
+  /* Update JS: multiply by 50 instead of 100 */
+}
+
+/* Desktop: show 3 slides (like a carousel) */
+@media (min-width: 1024px) {
+  .slide {
+    min-width: 33.333%;
+  }
+}
+
+/* Hide arrows on touch devices (they swipe instead) */
+@media (hover: none) {
+  .prev, .next { display: none; }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </div><!-- end slider-lesson-wrap -->
+
+    </div><!-- end slider lesson card -->
+
+    <!-- ===== 3D CARD FAN LESSON ===== -->
+    <div class="demo-card demo-card-wide reveal" id="fan3d-lesson">
+      <div class="demo-card-header">
+        <div class="demo-card-title-row">
+          <h3>🎬 Real Project: 3D Perspective Card Fan</h3>
+          <span class="badge-real">Advanced</span>
+        </div>
+        <p>Create a cinematic <strong>3D card fan</strong> using CSS custom properties <code>--i</code>,
+          <code>perspective</code>, and <code>rotateY() + translateZ()</code>. The same technique used in portfolio
+          showcases, movie sites, and game UIs.
+        </p>
+      </div>
+
+      <div class="tip-box">
+        <span class="tip-icon">🔑</span>
+        <strong>The Secret:</strong> Each card gets a CSS variable <code>--i</code> (index). The CSS multiplies it by a
+        fixed angle: <code>transform: rotateY(calc(var(--i) * 45deg))</code>. The parent has <code>perspective</code> so
+        cards look 3D. That's it!
+      </div>
+
+      <!-- CONTROLS -->
+      <div class="fan3d-controls-row">
+        <div class="control-group">
+          <label>Fan Angle</label>
+          <input type="range" id="fan-angle" min="20" max="80" value="45" step="5" />
+          <span class="slider-val" id="fan-angle-val">45°</span>
+        </div>
+        <div class="control-group">
+          <label>Perspective</label>
+          <input type="range" id="fan-persp" min="300" max="1400" value="800" step="100" />
+          <span class="slider-val" id="fan-persp-val">800px</span>
+        </div>
+        <div class="control-group">
+          <label>Lift (translateZ)</label>
+          <input type="range" id="fan-tz" min="80" max="320" value="160" step="20" />
+          <span class="slider-val" id="fan-tz-val">160px</span>
+        </div>
+        <div class="control-group">
+          <label>Auto-Rotate</label>
+          <div class="btn-group" id="fan-spin-btns">
+            <button class="prop-btn active" id="fan-spin-on">On</button>
+            <button class="prop-btn" id="fan-spin-off">Off</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- THE 3D FAN -->
+      <div class="fan3d-scene" id="fan3d-scene">
+        <div class="fan3d-box" id="fan3d-box">
+          <span style="--i:1" class="fan3d-card">
+            <div class="fc-inner" style="background:linear-gradient(160deg,#0f0c29,#302b63,#24243e)">
+              <div class="fc-glow"
+                style="background:radial-gradient(ellipse at 40% 40%,rgba(124,111,247,0.7),transparent 65%)"></div>
+              <div class="fc-label"><span class="fc-num">01</span><span class="fc-name">Cooper</span></div>
+            </div>
+          </span>
+          <span style="--i:2" class="fan3d-card">
+            <div class="fc-inner" style="background:linear-gradient(160deg,#1a0a00,#5c1a00,#a03000)">
+              <div class="fc-glow"
+                style="background:radial-gradient(ellipse at 60% 40%,rgba(247,120,72,0.75),transparent 65%)"></div>
+              <div class="fc-label"><span class="fc-num">02</span><span class="fc-name">Brand</span></div>
+            </div>
+          </span>
+          <span style="--i:3" class="fan3d-card">
+            <div class="fc-inner" style="background:linear-gradient(160deg,#001a0e,#004d2c,#008040)">
+              <div class="fc-glow"
+                style="background:radial-gradient(ellipse at 50% 45%,rgba(67,233,123,0.65),transparent 60%)"></div>
+              <div class="fc-label"><span class="fc-num">03</span><span class="fc-name">Murph</span></div>
+            </div>
+          </span>
+          <span style="--i:4" class="fan3d-card">
+            <div class="fc-inner" style="background:linear-gradient(160deg,#00111a,#00304d,#005080)">
+              <div class="fc-glow"
+                style="background:radial-gradient(ellipse at 45% 40%,rgba(78,205,196,0.7),transparent 60%)"></div>
+              <div class="fc-label"><span class="fc-num">04</span><span class="fc-name">TARS</span></div>
+            </div>
+          </span>
+          <span style="--i:5" class="fan3d-card">
+            <div class="fc-inner" style="background:linear-gradient(160deg,#1a003a,#500080,#8000c0)">
+              <div class="fc-glow"
+                style="background:radial-gradient(ellipse at 55% 40%,rgba(200,100,255,0.7),transparent 60%)"></div>
+              <div class="fc-label"><span class="fc-num">05</span><span class="fc-name">CASE</span></div>
+            </div>
+          </span>
+          <span style="--i:6" class="fan3d-card">
+            <div class="fc-inner" style="background:linear-gradient(160deg,#1a1000,#4d3000,#806000)">
+              <div class="fc-glow"
+                style="background:radial-gradient(ellipse at 50% 42%,rgba(247,201,72,0.7),transparent 60%)"></div>
+              <div class="fc-label"><span class="fc-num">06</span><span class="fc-name">Getty</span></div>
+            </div>
+          </span>
+          <span style="--i:7" class="fan3d-card">
+            <div class="fc-inner" style="background:linear-gradient(160deg,#1a0010,#500030,#8c0050)">
+              <div class="fc-glow"
+                style="background:radial-gradient(ellipse at 40% 45%,rgba(255,107,157,0.7),transparent 60%)"></div>
+              <div class="fc-label"><span class="fc-num">07</span><span class="fc-name">Mann</span></div>
+            </div>
+          </span>
+          <span style="--i:8" class="fan3d-card">
+            <div class="fc-inner" style="background:linear-gradient(160deg,#001010,#003838,#006060)">
+              <div class="fc-glow"
+                style="background:radial-gradient(ellipse at 55% 38%,rgba(0,220,220,0.65),transparent 60%)"></div>
+              <div class="fc-label"><span class="fc-num">08</span><span class="fc-name">Romilly</span></div>
+            </div>
+          </span>
+        </div>
+      </div>
+
+      <!-- CLICK INSTRUCTION -->
+      <p style="text-align:center;font-size:0.8rem;color:var(--text-muted);margin-top:-8px;">
+        👆 Click a card to bring it to front &nbsp;|&nbsp; Drag to rotate manually
+      </p>
+
+      <!-- STEP-BY-STEP CODE BREAKDOWN -->
+      <div class="gallery-code-breakdown" style="margin-top:20px;">
+        <div class="breakdown-tabs" id="fan3d-tabs">
+          <button class="breakdown-tab active" data-ftab="html3d">HTML</button>
+          <button class="breakdown-tab" data-ftab="css3d">CSS</button>
+          <button class="breakdown-tab" data-ftab="cssprop">CSS Variables</button>
+          <button class="breakdown-tab" data-ftab="jsanim">Animation JS</button>
+        </div>
+
+        <div class="breakdown-panel active" id="ftab-html3d">
+          <div class="code-display">
+            <pre><code>&lt;!-- The HTML is beautifully simple!
+     Each card gets --i as its index number --&gt;
+&lt;div class="box"&gt;
+  &lt;span style="--i:1"&gt;&lt;img src="img/image1.jpg" alt=""&gt;&lt;/span&gt;
+  &lt;span style="--i:2"&gt;&lt;img src="img/image2.jpg" alt=""&gt;&lt;/span&gt;
+  &lt;span style="--i:3"&gt;&lt;img src="img/image3.jpg" alt=""&gt;&lt;/span&gt;
+  &lt;span style="--i:4"&gt;&lt;img src="img/image4.jpg" alt=""&gt;&lt;/span&gt;
+  &lt;span style="--i:5"&gt;&lt;img src="img/image5.jpg" alt=""&gt;&lt;/span&gt;
+  &lt;span style="--i:6"&gt;&lt;img src="img/image6.jpg" alt=""&gt;&lt;/span&gt;
+  &lt;span style="--i:7"&gt;&lt;img src="img/image7.jpg" alt=""&gt;&lt;/span&gt;
+  &lt;span style="--i:8"&gt;&lt;img src="img/image8.jpg" alt=""&gt;&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+
+        <div class="breakdown-panel" id="ftab-css3d">
+          <div class="code-display">
+            <pre><code>/* Step 2: CSS — The 3D Scene */
+
+/* 1. Give the scene a PERSPECTIVE to create depth */
+.scene {
+  perspective: 800px;       /* Lower = more dramatic 3D */
+  perspective-origin: 50% 100%;  /* Vanishing point */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 400px;
+}
+
+/* 2. The box rotates in 3D space */
+.box {
+  position: relative;
+  transform-style: preserve-3d;  /* KEY: children are 3D */
+  animation: spin 12s linear infinite;
+}
+
+/* 3. Each card is positioned using --i */
+.box span {
+  position: absolute;
+  transform:
+    rotateY(calc(var(--i) * 45deg))  /* Fan out around Y axis */
+    translateZ(160px);               /* Push outward from center */
+  transform-origin: center;
+  border-radius: 12px;
+  overflow: hidden;
+  width: 120px;
+  height: 180px;
+}
+
+/* 4. The spin animation rotates the container */
+@keyframes spin {
+  0%   { transform: rotateY(0deg); }
+  100% { transform: rotateY(360deg); }
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="breakdown-panel" id="ftab-cssprop">
+          <div class="code-display">
+            <pre><code>/* CSS Variables (--i) — The Smart Part */
+
+/* Without CSS variables, you'd need to write: */
+.box span:nth-child(1) { transform: rotateY(45deg)  translateZ(160px); }
+.box span:nth-child(2) { transform: rotateY(90deg)  translateZ(160px); }
+.box span:nth-child(3) { transform: rotateY(135deg) translateZ(160px); }
+/* ... repeat 8 times — ugly! */
+
+/* WITH CSS variables: ONE rule handles ALL cards */
+.box span {
+  --angle: 45deg;  /* degrees per card */
+
+  transform:
+    rotateY(calc(var(--i) * var(--angle)))
+    translateZ(160px);
+}
+
+/* HTML sets --i per card: */
+/* style="--i:1"  → rotateY(45deg)  */
+/* style="--i:2"  → rotateY(90deg)  */
+/* style="--i:3"  → rotateY(135deg) */
+/* One CSS rule. Infinite scalability. */
+
+/* Change cards from 8 to 12? Just add HTML: */
+&lt;span style="--i:9"&gt;...&lt;/span&gt;  /* It just works! */</code></pre>
+          </div>
+        </div>
+
+        <div class="breakdown-panel" id="ftab-jsanim">
+          <div class="code-display">
+            <pre><code>/* Adding JS Interactivity */
+
+/* Pause on hover */
+const box = document.querySelector('.box');
+box.addEventListener('mouseenter', () => {
+  box.style.animationPlayState = 'paused';
+});
+box.addEventListener('mouseleave', () => {
+  box.style.animationPlayState = 'running';
+});
+
+/* Click a card to bring it to front */
+document.querySelectorAll('.box span').forEach((card, i) => {
+  card.addEventListener('click', () => {
+    const angle = i * 45;  /* Calculate this card's angle */
+    /* Counter-rotate the box to face this card forward */
+    box.style.transform = `rotateY(${-angle}deg)`;
+  });
+});
+
+/* Drag to rotate manually */
+let isDragging = false, startX, startRotation = 0;
+box.addEventListener('mousedown', e => {
+  isDragging = true;
+  startX = e.clientX;
+});
+document.addEventListener('mousemove', e => {
+  if (!isDragging) return;
+  const delta = e.clientX - startX;
+  box.style.transform = `rotateY(${startRotation + delta * 0.5}deg)`;
+});
+document.addEventListener('mouseup', e => {
+  isDragging = false;
+  startRotation += (e.clientX - startX) * 0.5;
+});</code></pre>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end 3D fan lesson -->
+
+    <!-- ===== ANIMATED LOGIN FORM LESSON ===== -->
+    <div class="demo-card demo-card-wide reveal" id="login-lesson">
+      <div class="demo-card-header">
+        <div class="demo-card-title-row">
+          <h3>🔐 Real Project: Animated Login Form</h3>
+          <span class="badge-real">Real-World</span>
+        </div>
+        <p>Build a cinematic login form with an <strong>animated circular dash ring</strong> — using the same
+          <code>--i</code> CSS variable trick to position 60 individual dashes around a circle. Seen on games, SaaS
+          apps, and portfolio sites.
+        </p>
+      </div>
+
+      <div class="tip-box">
+        <span class="tip-icon">🔑</span>
+        <strong>Same Trick, New Shape:</strong> Each <code>&lt;span&gt;</code> gets a CSS variable <code>--i</code>. The
+        CSS rotates it <code>calc(var(--i) * 6deg)</code> and moves it outward with <code>translateY(-130px)</code>. 60
+        spans × 6° = 360° full circle!
+      </div>
+
+      <!-- CONTROLS -->
+      <div class="login-lesson-controls">
+        <div class="control-group">
+          <label>Theme</label>
+          <div class="btn-group" id="login-theme-btns">
+            <button class="prop-btn active" data-theme="cyan">Cyan</button>
+            <button class="prop-btn" data-theme="purple">Purple</button>
+            <button class="prop-btn" data-theme="green">Green</button>
+            <button class="prop-btn" data-theme="orange">Orange</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <label>Ring Speed</label>
+          <div class="btn-group" id="login-speed-btns">
+            <button class="prop-btn" data-lspeed="2s">Fast</button>
+            <button class="prop-btn active" data-lspeed="4s">Normal</button>
+            <button class="prop-btn" data-lspeed="8s">Slow</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <label>Ring Style</label>
+          <div class="btn-group" id="login-style-btns">
+            <button class="prop-btn active" data-lstyle="dash">Dashes</button>
+            <button class="prop-btn" data-lstyle="dot">Dots</button>
+            <button class="prop-btn" data-lstyle="bar">Bars</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- THE LIVE LOGIN DEMO -->
+      <div class="lf-scene" id="lf-scene">
+        <div class="lf-ring" id="lf-ring">
+          <!-- 60 spans generated by JS -->
+        </div>
+        <div class="lf-box" id="lf-box">
+          <h2 class="lf-title">Login</h2>
+          <div class="lf-field">
+            <input class="lf-input" type="email" placeholder="Email" id="lf-email" autocomplete="off" />
+          </div>
+          <div class="lf-field lf-field-pw">
+            <input class="lf-input" type="password" placeholder="Password" id="lf-password" />
+            <button class="lf-eye" id="lf-eye" title="Show/hide password">👁</button>
+          </div>
+          <a class="lf-forgot" href="#">Forgot your password?</a>
+          <button class="lf-btn" id="lf-btn">Login</button>
+          <p class="lf-signup">Don't have an account? <a href="#">Signup</a></p>
+        </div>
+      </div>
+
+      <!-- STEP-BY-STEP CODE BREAKDOWN -->
+      <div class="gallery-code-breakdown" style="margin-top:20px;">
+        <div class="breakdown-tabs" id="login-tabs">
+          <button class="breakdown-tab active" data-ltab="ring">The Ring</button>
+          <button class="breakdown-tab" data-ltab="form">The Form</button>
+          <button class="breakdown-tab" data-ltab="anim">Animation</button>
+          <button class="breakdown-tab" data-ltab="color">Color Trick</button>
+        </div>
+
+        <div class="breakdown-panel active" id="ltab-ring">
+          <div class="code-display">
+            <pre><code>/* ① Build the ring with 60 spans */
+/* Each span gets --i:1 → --i:60 via JavaScript */
+
+.ring {
+  position: relative;
+  width: 300px;
+  height: 300px;
+}
+
+.ring span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 3px;
+  height: 18px;              /* dash length */
+  border-radius: 2px;
+  background: #0ef;
+
+  /* THE FORMULA: rotate by index, then move up */
+  transform-origin: center 0;
+  transform:
+    translateX(-50%)
+    rotate(calc(var(--i) * 6deg))   /* 360÷60 = 6° each */
+    translateY(-130px);             /* radius outward */
+
+  /* stagger the glow animation */
+  animation: dash-glow 4s linear infinite;
+  animation-delay: calc(var(--i) * -0.066s);
+  opacity: 0.15;
+}
+
+@keyframes dash-glow {
+  0%, 100% { opacity: 0.15; }
+  50%       { opacity: 1;    }
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="breakdown-panel" id="ltab-form">
+          <div class="code-display">
+            <pre><code>/* ② Style the login form inside the ring */
+
+.form-box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);  /* center in ring */
+
+  width: 220px;
+  padding: 30px 24px;
+  background: rgba(0, 0, 0, 0.6);   /* dark glass */
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: center;
+}
+
+.input-field {
+  width: 100%;
+  padding: 10px 16px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(0,239,255,0.3);
+  border-radius: 24px;
+  color: #fff;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.3s;
+}
+.input-field:focus {
+  border-color: #0ef;
+  box-shadow: 0 0 12px rgba(0,239,255,0.3);
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="breakdown-panel" id="ltab-anim">
+          <div class="code-display">
+            <pre><code>/* ③ The animated glow wave */
+
+/* Each dash starts at opacity 0.15 */
+.ring span {
+  opacity: 0.15;
+  animation: dash-glow 4s linear infinite;
+
+  /* animation-delay staggers the glow wave */
+  /* --i goes 1→60, each offset by -0.066s  */
+  animation-delay: calc(var(--i) * -0.066s);
+}
+
+@keyframes dash-glow {
+  0%   { opacity: 0.15; box-shadow: none; }
+  40%  { opacity: 0.6; }
+  50%  { opacity: 1;
+         box-shadow: 0 0 8px #0ef, 0 0 20px #0ef; }
+  60%  { opacity: 0.6; }
+  100% { opacity: 0.15; box-shadow: none; }
+}
+
+/* Why negative delay?
+   Positive delay = wait before starting
+   Negative delay = start mid-animation  ← creates
+   the wave effect immediately on load!  */</code></pre>
+          </div>
+        </div>
+
+        <div class="breakdown-panel" id="ltab-color">
+          <div class="code-display">
+            <pre><code>/* ④ Change color via CSS custom property */
+
+/* Set color on the parent */
+.ring { --accent: #0ef; }
+
+/* Children inherit it */
+.ring span {
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
+.input-field:focus { border-color: var(--accent); }
+.login-btn         { background: var(--accent); }
+.signup-link a     { color: var(--accent); }
+
+/* Switch themes by just changing one variable: */
+.theme-purple { --accent: #b44fff; }
+.theme-green  { --accent: #43e97b; }
+.theme-orange { --accent: #f97316; }
+
+/* No need to change every element —
+   one variable updates the whole UI! */</code></pre>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end login lesson -->
+
+    <div class="module-complete-btn-wrap">
+      <button class="module-complete-btn" data-module="flexbox">✅ Mark Flexbox Complete (+200 XP)</button>
+    </div>
+  </section>
+
+
+
+
+  <!-- ===== GRID SECTION ===== -->
+  <section id="grid" class="section">
+    <div class="section-header">
+      <div class="section-tag">Module 02</div>
+      <h2 class="section-title">CSS <span class="gradient-text">Grid</span></h2>
+      <p class="section-desc">The two-dimensional layout system. Build dashboards, galleries, and full page layouts with
+        ease.</p>
+    </div>
+
+    <div class="tip-box">
+      <span class="tip-icon">💡</span>
+      <strong>Real-World Use:</strong> CSS Grid is ideal for <em>2D layouts</em> — page structure, dashboards, image
+      galleries, and any layout requiring both row and column control simultaneously.
+    </div>
+
+    <!-- GRID TEMPLATE COLUMNS -->
+    <div class="demo-card reveal">
+      <div class="demo-card-header">
+        <div class="demo-card-title-row">
+          <h3>grid-template-columns</h3>
+          <button class="copy-btn" data-target="gtc-code">📋 Copy</button>
+        </div>
+        <p>Define column tracks. The <code>fr</code> unit distributes remaining space proportionally.</p>
+      </div>
+      <div class="demo-controls">
+        <div class="control-group">
+          <label>Template Preset</label>
+          <div class="btn-group" data-prop="grid-template-columns" data-target="gtc-demo">
+            <button class="prop-btn active" data-val="1fr 1fr 1fr">3 equal</button>
+            <button class="prop-btn" data-val="1fr 2fr 1fr">1:2:1</button>
+            <button class="prop-btn" data-val="250px 1fr">sidebar</button>
+            <button class="prop-btn" data-val="repeat(4, 1fr)">4 cols</button>
+            <button class="prop-btn" data-val="repeat(auto-fit, minmax(120px, 1fr))">auto-fit</button>
+          </div>
+        </div>
+      </div>
+      <div class="demo-visual">
+        <div class="grid-container" id="gtc-demo" style="grid-template-columns: 1fr 1fr 1fr;">
+          <div class="grid-item gi-1">Card 1</div>
+          <div class="grid-item gi-2">Card 2</div>
+          <div class="grid-item gi-3">Card 3</div>
+          <div class="grid-item gi-4">Card 4</div>
+          <div class="grid-item gi-5">Card 5</div>
+          <div class="grid-item gi-6">Card 6</div>
+        </div>
+      </div>
+      <div class="code-display">
+        <pre><code id="gtc-code">.card-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+}</code></pre>
+      </div>
+    </div>
+
+    <!-- LAYOUT BUILDER -->
+    <div class="demo-card reveal">
+      <div class="demo-card-header">
+        <div class="demo-card-title-row">
+          <h3>grid-column / grid-row (Spanning)</h3>
+          <button class="copy-btn" data-target="span-code">📋 Copy</button>
+        </div>
+        <p>Make items span multiple tracks to create complex real-world layouts.</p>
+      </div>
+      <div class="demo-controls">
+        <div class="control-group">
+          <label>Layout Preset</label>
+          <div class="btn-group" id="span-btns">
+            <button class="prop-btn active" id="span-layout-1">Holy Grail</button>
+            <button class="prop-btn" id="span-layout-2">Magazine</button>
+            <button class="prop-btn" id="span-layout-3">Dashboard</button>
+            <button class="prop-btn" id="span-layout-4">Blog</button>
+          </div>
+        </div>
+      </div>
+      <div class="demo-visual">
+        <div id="span-demo" class="span-demo-grid layout-1">
+          <div class="span-item s-header">Header</div>
+          <div class="span-item s-sidebar">Sidebar</div>
+          <div class="span-item s-main">Main Content</div>
+          <div class="span-item s-aside">Aside</div>
+          <div class="span-item s-footer">Footer</div>
+        </div>
+      </div>
+      <div class="code-display">
+        <pre><code id="span-code">.page {
+  display: grid;
+  grid-template-columns: 200px 1fr 160px;
+  grid-template-rows: 60px 1fr 60px;
+  gap: 12px;
+}
+.header { grid-column: 1 / -1; }
+.footer { grid-column: 1 / -1; }</code></pre>
+      </div>
+    </div>
+
+    <!-- GRID TEMPLATE AREAS -->
+    <div class="demo-card demo-card-wide reveal">
+      <div class="demo-card-header">
+        <div class="demo-card-title-row">
+          <h3>grid-template-areas</h3>
+          <button class="copy-btn" data-target="areas-code">📋 Copy</button>
+        </div>
+        <p>Name regions of your grid — the most readable and maintainable way to define complex layouts.</p>
+      </div>
+      <div class="demo-visual" style="height:auto;">
+        <div class="areas-demo">
+          <div class="areas-code">
+            <pre><code id="areas-code">.app {
+  display: grid;
+  grid-template-areas:
+    "header  header  header"
+    "sidebar main    main"
+    "sidebar widget  widget"
+    "footer  footer  footer";
+  grid-template-columns: 1fr 2fr 2fr;
+  gap: 8px;
+}</code></pre>
+          </div>
+          <div class="areas-grid-wrap">
+            <div class="areas-grid" id="areas-demo-grid">
+              <div class="area-item a-header">header</div>
+              <div class="area-item a-sidebar">sidebar</div>
+              <div class="area-item a-main">main</div>
+              <div class="area-item a-widget">widget</div>
+              <div class="area-item a-footer">footer</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AUTO-FIT + MINMAX -->
+    <div class="demo-card demo-card-wide reveal">
+      <div class="demo-card-header">
+        <div class="demo-card-title-row">
+          <h3>Responsive Without Media Queries</h3>
+          <button class="copy-btn" data-target="minmax-code">📋 Copy</button>
+        </div>
+        <p>Use <code>auto-fit</code> + <code>minmax()</code> to create truly responsive layouts automatically.</p>
+      </div>
+      <div class="demo-controls">
+        <div class="control-group">
+          <label>min-width per card</label>
+          <input type="range" id="minmax-slider" min="80" max="300" value="150" step="10" />
+          <span class="slider-val" id="minmax-val">150px</span>
+        </div>
+      </div>
+      <div class="demo-visual">
+        <div class="grid-container" id="minmax-demo"
+          style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));">
+          <div class="grid-item gi-1">Product</div>
+          <div class="grid-item gi-2">Product</div>
+          <div class="grid-item gi-3">Product</div>
+          <div class="grid-item gi-4">Product</div>
+          <div class="grid-item gi-5">Product</div>
+          <div class="grid-item gi-6">Product</div>
+          <div class="grid-item gi-1">Product</div>
+          <div class="grid-item gi-2">Product</div>
+        </div>
+      </div>
+      <div class="code-display">
+        <pre><code id="minmax-code">/* Responsive product grid — NO media queries needed! */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+}</code></pre>
+      </div>
+    </div>
+
+    <div class="module-complete-btn-wrap">
+      <button class="module-complete-btn" data-module="grid">✅ Mark Grid Complete (+200 XP)</button>
+    </div>
+  </section>
+
+  <!-- ===== REAL PROJECTS SECTION ===== -->
+  <section id="projects" class="section">
+    <div class="section-header">
+      <div class="section-tag">Module 03</div>
+      <h2 class="section-title">Real-World <span class="gradient-text">Projects</span></h2>
+      <p class="section-desc">Full UI components built with Grid & Flex — copy the code and use in your own projects.
+      </p>
+    </div>
+
+    <!-- PROJECT TABS -->
+    <div class="project-tabs">
+      <button class="proj-tab active" data-proj="dashboard">🖥 Dashboard</button>
+      <button class="proj-tab" data-proj="ecommerce">🛒 E-Commerce</button>
+      <button class="proj-tab" data-proj="blog">📝 Blog Layout</button>
+      <button class="proj-tab" data-proj="landing">🚀 Landing Page</button>
+      <button class="proj-tab" data-proj="card-grid">🃏 Card Grid</button>
+      <button class="proj-tab" data-proj="appshell">📱 App Shell</button>
+    </div>
+
+    <!-- DASHBOARD PROJECT -->
+    <div class="project-panel active" id="proj-dashboard">
+      <div class="project-preview">
+        <div class="db-layout">
+          <div class="db-sidebar">
+            <div class="db-logo">⚡ App</div>
+            <nav class="db-nav">
+              <div class="db-nav-item active">📊 Dashboard</div>
+              <div class="db-nav-item">📦 Products</div>
+              <div class="db-nav-item">👥 Users</div>
+              <div class="db-nav-item">📈 Analytics</div>
+              <div class="db-nav-item">⚙ Settings</div>
+            </nav>
+          </div>
+          <div class="db-main">
+            <div class="db-topbar">
+              <span class="db-page-title">Dashboard Overview</span>
+              <div class="db-topbar-right">
+                <span class="db-search">🔍 Search...</span>
+                <span class="db-avatar">JD</span>
+              </div>
+            </div>
+            <div class="db-stats-row">
+              <div class="db-stat-card">
+                <div class="dsc-icon">💰</div>
+                <div class="dsc-val">$84,230</div>
+                <div class="dsc-label">Revenue</div>
+              </div>
+              <div class="db-stat-card">
+                <div class="dsc-icon">👥</div>
+                <div class="dsc-val">12,450</div>
+                <div class="dsc-label">Users</div>
+              </div>
+              <div class="db-stat-card">
+                <div class="dsc-icon">📦</div>
+                <div class="dsc-val">3,120</div>
+                <div class="dsc-label">Orders</div>
+              </div>
+              <div class="db-stat-card">
+                <div class="dsc-icon">⭐</div>
+                <div class="dsc-val">98.2%</div>
+                <div class="dsc-label">Uptime</div>
+              </div>
+            </div>
+            <div class="db-content-grid">
+              <div class="db-chart">📉 Revenue Chart Area</div>
+              <div class="db-recent">
+                <div class="db-widget-title">Recent Orders</div>
+                <div class="db-order">#1024 — $240 — ✅</div>
+                <div class="db-order">#1023 — $89 — ⏳</div>
+                <div class="db-order">#1022 — $512 — ✅</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="project-code">
+        <div class="code-display">
+          <pre><code>/* Dashboard Layout */
+.dashboard {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  min-height: 100vh;
+}
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 24px 16px;
+  background: #0f111a;
+}
+.db-main {
+  display: grid;
+  grid-template-rows: 60px auto 1fr;
+  gap: 24px;
+  padding: 24px;
+}
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 16px;
+}</code></pre>
+        </div>
+        <button class="copy-btn large-copy" data-direct="/* Dashboard Layout */
+.dashboard {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  min-height: 100vh;
+}
+.sidebar { display: flex; flex-direction: column; gap: 4px; }
+.stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.content-grid { display: grid; grid-template-columns: 1fr 300px; gap: 16px; }">📋 Copy Full Code</button>
+      </div>
+    </div>
+
+    <!-- ECOMMERCE PROJECT -->
+    <div class="project-panel" id="proj-ecommerce">
+      <div class="project-preview">
+        <div class="ec-layout">
+          <div class="ec-header">
+            <span class="ec-logo">🛒 ShopCo</span>
+            <div class="ec-nav">Home · Products · About · Contact</div>
+            <div class="ec-cart">🛒 Cart (3)</div>
+          </div>
+          <div class="ec-body">
+            <aside class="ec-filters">
+              <div class="ec-filter-title">Filters</div>
+              <div class="ec-filter-group"><b>Category</b>
+                <div>All · Shoes · Bags · Hats</div>
+              </div>
+              <div class="ec-filter-group"><b>Price</b>
+                <div>$0 – $500</div>
+              </div>
+            </aside>
+            <div class="ec-products">
+              <div class="ec-card">
+                <div class="ec-img">👟</div>
+                <div class="ec-name">Air Max 90</div>
+                <div class="ec-price">$120</div>
+              </div>
+              <div class="ec-card">
+                <div class="ec-img">👜</div>
+                <div class="ec-name">Tote Bag</div>
+                <div class="ec-price">$45</div>
+              </div>
+              <div class="ec-card">
+                <div class="ec-img">🧢</div>
+                <div class="ec-name">Cap</div>
+                <div class="ec-price">$30</div>
+              </div>
+              <div class="ec-card">
+                <div class="ec-img">👠</div>
+                <div class="ec-name">Heels</div>
+                <div class="ec-price">$89</div>
+              </div>
+              <div class="ec-card">
+                <div class="ec-img">🎒</div>
+                <div class="ec-name">Backpack</div>
+                <div class="ec-price">$75</div>
+              </div>
+              <div class="ec-card">
+                <div class="ec-img">⌚</div>
+                <div class="ec-name">Watch</div>
+                <div class="ec-price">$199</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="project-code">
+        <div class="code-display">
+          <pre><code>/* E-Commerce Layout */
+.store-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  height: 64px;
+}
+.store-body {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 24px;
+  padding: 24px;
+}
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+}
+.product-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+}</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- BLOG PROJECT -->
+    <div class="project-panel" id="proj-blog">
+      <div class="project-preview">
+        <div class="blog-layout">
+          <header class="blog-header">
+            <span class="blog-title">✍️ DevBlog</span>
+            <nav class="blog-nav">Articles · Tags · About · Newsletter</nav>
+          </header>
+          <div class="blog-body">
+            <main class="blog-main">
+              <div class="blog-featured">
+                <div class="blog-feat-meta">⚡ CSS · 5 min read</div>
+                <div class="blog-feat-title">Why CSS Grid Changed Everything</div>
+                <div class="blog-feat-excerpt">Explore how CSS Grid revolutionized the way we think about web layout…
+                </div>
+              </div>
+              <div class="blog-list">
+                <div class="blog-post-row">
+                  <div class="bpr-dot"></div>
+                  <div><b>Flexbox vs Grid</b> — 3 min read</div>
+                </div>
+                <div class="blog-post-row">
+                  <div class="bpr-dot bpr-2"></div>
+                  <div><b>Container Queries in 2024</b> — 4 min</div>
+                </div>
+                <div class="blog-post-row">
+                  <div class="bpr-dot bpr-3"></div>
+                  <div><b>Subgrid Deep Dive</b> — 6 min read</div>
+                </div>
+              </div>
+            </main>
+            <aside class="blog-sidebar">
+              <div class="blog-widget"><b>About Me</b><br />Frontend dev & CSS nerd 🎨</div>
+              <div class="blog-widget"><b>Popular Tags</b><br /><span class="blog-tag">CSS</span> <span
+                  class="blog-tag">Grid</span> <span class="blog-tag">Flex</span></div>
+            </aside>
+          </div>
+        </div>
+      </div>
+      <div class="project-code">
+        <div class="code-display">
+          <pre><code>/* Blog Layout */
+.blog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 32px;
+  border-bottom: 1px solid #eee;
+}
+.blog-body {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 40px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+.blog-featured {
+  display: grid;
+  gap: 12px;
+  padding: 28px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.1);
+}</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- LANDING PAGE PROJECT -->
+    <div class="project-panel" id="proj-landing">
+      <div class="project-preview">
+        <div class="lp-layout">
+          <div class="lpl-hero">
+            <div class="lpl-hero-text">
+              <div class="lpl-badge">New Release 🚀</div>
+              <div class="lpl-h1">Build Faster<br />Ship Better</div>
+              <div class="lpl-sub">The ultimate developer toolkit</div>
+              <div class="lpl-btns">
+                <div class="lpl-btn-p">Get Started Free</div>
+                <div class="lpl-btn-s">Watch Demo</div>
+              </div>
+            </div>
+            <div class="lpl-hero-visual">
+              <div class="lpl-window">
+                <div class="lpl-dots"><span></span><span></span><span></span></div>
+                <div class="lpl-code-mock">const hero = () =&gt; &#123;<br />&nbsp;&nbsp;return "awesome";<br />&#125;;
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="lpl-features">
+            <div class="lpl-feat">⚡ Fast</div>
+            <div class="lpl-feat">🔒 Secure</div>
+            <div class="lpl-feat">📦 Modular</div>
+            <div class="lpl-feat">🌐 Scalable</div>
+          </div>
+        </div>
+      </div>
+      <div class="project-code">
+        <div class="code-display">
+          <pre><code>/* Landing Page Layout */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 60px;
+  min-height: 100vh;
+  padding: 80px 60px;
+}
+.hero-cta {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 24px;
+  padding: 60px;
+}</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD GRID PROJECT -->
+    <div class="project-panel" id="proj-card-grid">
+      <div class="project-preview">
+        <div class="cg-layout">
+          <div class="cg-header-row">
+            <span class="cg-title">Team Members</span>
+            <button class="cg-add-btn">+ Add Member</button>
+          </div>
+          <div class="cg-grid">
+            <div class="cg-card">
+              <div class="cg-avatar" style="background:var(--grad-1)">AL</div>
+              <div class="cg-name">Alice Lee</div>
+              <div class="cg-role">Designer</div>
+              <div class="cg-socials">🐦 🔗</div>
+            </div>
+            <div class="cg-card">
+              <div class="cg-avatar" style="background:var(--grad-2)">BM</div>
+              <div class="cg-name">Bob Martinez</div>
+              <div class="cg-role">Developer</div>
+              <div class="cg-socials">🐦 🔗</div>
+            </div>
+            <div class="cg-card">
+              <div class="cg-avatar" style="background:var(--grad-3)">CW</div>
+              <div class="cg-name">Carol Wang</div>
+              <div class="cg-role">PM</div>
+              <div class="cg-socials">🐦 🔗</div>
+            </div>
+            <div class="cg-card">
+              <div class="cg-avatar" style="background:linear-gradient(135deg,#f7c948,#fa8231)">DJ</div>
+              <div class="cg-name">Dan Johnson</div>
+              <div class="cg-role">DevOps</div>
+              <div class="cg-socials">🐦 🔗</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="project-code">
+        <div class="code-display">
+          <pre><code>/* Card Grid Layout */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 24px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 28px;
+  border-radius: 16px;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.card-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- APP SHELL PROJECT -->
+    <div class="project-panel" id="proj-appshell">
+      <div class="project-preview">
+        <div class="app-shell">
+          <div class="ash-top">
+            <div class="ash-logo">📱 MyApp</div>
+            <div class="ash-topnav">Dashboard · Explore · Notifications</div>
+            <div class="ash-user">🔔 👤</div>
+          </div>
+          <div class="ash-body">
+            <div class="ash-sidebar">
+              <div class="ash-menu-item active">🏠 Home</div>
+              <div class="ash-menu-item">💬 Messages</div>
+              <div class="ash-menu-item">📊 Reports</div>
+              <div class="ash-menu-item">⚙ Settings</div>
+            </div>
+            <div class="ash-content">
+              <div class="ash-content-grid">
+                <div class="ash-widget tall">🗓 Calendar</div>
+                <div class="ash-widget">📬 Inbox</div>
+                <div class="ash-widget">📈 Stats</div>
+                <div class="ash-widget wide">📋 Recent Activity</div>
+              </div>
+            </div>
+          </div>
+          <div class="ash-bottom">Footer · Privacy · Terms · © 2024</div>
+        </div>
+      </div>
+      <div class="project-code">
+        <div class="code-display">
+          <pre><code>/* App Shell Layout */
+.app-shell {
+  display: grid;
+  grid-template-rows: 60px 1fr 40px;
+  min-height: 100vh;
+}
+.app-body {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+}
+.app-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+}
+.content-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto auto;
+  gap: 16px;
+  padding: 24px;
+}
+.widget.tall { grid-row: span 2; }
+.widget.wide { grid-column: span 2; }</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="module-complete-btn-wrap">
+      <button class="module-complete-btn" data-module="projects">✅ Mark Projects Complete (+300 XP)</button>
+    </div>
+  </section>
+
+  <!-- ===== CHALLENGES SECTION ===== -->
+  <section id="challenges" class="section">
+    <div class="section-header">
+      <div class="section-tag">Module 04</div>
+      <h2 class="section-title">🎯 Coding <span class="gradient-text">Challenges</span></h2>
+      <p class="section-desc">Replicate the target layout using Grid or Flex. Earn XP for each challenge you complete!
+      </p>
+    </div>
+
+    <div class="challenge-area">
+      <div class="challenge-list">
+        <div class="challenge-item active" data-challenge="0">
+          <div class="ci-num">01</div>
+          <div class="ci-info">
+            <div class="ci-name">Center Everything</div>
+            <div class="ci-diff easy">Easy</div>
+          </div>
+          <div class="ci-xp">+50 XP</div>
+        </div>
+        <div class="challenge-item" data-challenge="1">
+          <div class="ci-num">02</div>
+          <div class="ci-info">
+            <div class="ci-name">3-Column Card Grid</div>
+            <div class="ci-diff medium">Medium</div>
+          </div>
+          <div class="ci-xp">+100 XP</div>
+        </div>
+        <div class="challenge-item" data-challenge="2">
+          <div class="ci-num">03</div>
+          <div class="ci-info">
+            <div class="ci-name">Holy Grail Layout</div>
+            <div class="ci-diff medium">Medium</div>
+          </div>
+          <div class="ci-xp">+150 XP</div>
+        </div>
+        <div class="challenge-item" data-challenge="3">
+          <div class="ci-num">04</div>
+          <div class="ci-info">
+            <div class="ci-name">Sticky Sidebar</div>
+            <div class="ci-diff hard">Hard</div>
+          </div>
+          <div class="ci-xp">+200 XP</div>
+        </div>
+        <div class="challenge-item" data-challenge="4">
+          <div class="ci-num">05</div>
+          <div class="ci-info">
+            <div class="ci-name">Masonry Gallery</div>
+            <div class="ci-diff hard">Hard</div>
+          </div>
+          <div class="ci-xp">+250 XP</div>
+        </div>
+      </div>
+
+      <div class="challenge-workspace">
+        <div class="challenge-header">
+          <div>
+            <h3 id="challenge-title">Challenge 01: Center Everything</h3>
+            <p id="challenge-desc" class="challenge-desc">Make the box perfectly centered — both horizontally and
+              vertically — inside the container.</p>
+          </div>
+          <div class="challenge-header-right">
+            <button class="btn-hint" id="hint-btn">💡 Hint</button>
+            <button class="btn-check" id="check-btn">✅ Check Answer</button>
+          </div>
+        </div>
+
+        <div class="challenge-split">
+          <div class="challenge-pane">
+            <div class="pane-label">🎯 Target</div>
+            <div class="challenge-target" id="challenge-target"></div>
+          </div>
+          <div class="challenge-pane">
+            <div class="pane-label">✏️ Your CSS</div>
+            <textarea id="challenge-css" spellcheck="false" placeholder="Write your CSS here..."></textarea>
+          </div>
+          <div class="challenge-pane">
+            <div class="pane-label">👀 Your Output</div>
+            <div class="challenge-output" id="challenge-output"></div>
+          </div>
+        </div>
+
+        <div class="challenge-result" id="challenge-result"></div>
+        <div class="hint-box" id="hint-box" style="display:none;"></div>
+      </div>
+    </div>
+
+    <div class="module-complete-btn-wrap">
+      <button class="module-complete-btn" data-module="challenges">✅ Mark Challenges Complete (+300 XP)</button>
+    </div>
+  </section>
+
+  <!-- ===== LIVE PLAYGROUND ===== -->
+  <section id="playground" class="section">
+    <div class="section-header">
+      <div class="section-tag">Module 05</div>
+      <h2 class="section-title">Live <span class="gradient-text">Playground</span></h2>
+      <p class="section-desc">Free-build mode — write any CSS and see results instantly. Press <kbd>Ctrl+K</kbd> to jump
+        here.</p>
+    </div>
+
+    <div class="playground-wrap">
+      <div class="playground-editors">
+        <div class="editor-pane">
+          <div class="editor-header">
+            <span class="editor-lang">Container CSS</span>
+            <div class="editor-actions">
+              <button class="reset-btn" id="reset-container">Reset</button>
+            </div>
+          </div>
+          <textarea id="container-css" spellcheck="false">display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 16px;
+padding: 20px;</textarea>
+        </div>
+        <div class="editor-pane">
+          <div class="editor-header">
+            <span class="editor-lang">Item CSS</span>
+            <div class="editor-actions">
+              <button class="reset-btn" id="reset-item">Reset</button>
+            </div>
+          </div>
+          <textarea id="item-css" spellcheck="false">background: linear-gradient(135deg, #7c6ff7, #4ecdc4);
+color: #fff;
+padding: 24px;
+border-radius: 12px;
+font-weight: 700;
+text-align: center;
+display: flex;
+align-items: center;
+justify-content: center;</textarea>
+        </div>
+      </div>
+      <div class="playground-output">
+        <div class="output-header">
+          <span>Live Preview</span>
+          <div class="output-controls">
+            <div class="item-count-wrap">
+              <label>Items:</label>
+              <input type="number" id="item-count" value="6" min="1" max="20" />
+            </div>
+            <button class="copy-btn" id="copy-playground">📋 Copy CSS</button>
+          </div>
+        </div>
+        <div class="playground-preview" id="playground-preview"></div>
+      </div>
+      <div class="playground-presets">
+        <span class="presets-label">Quick Presets:</span>
+        <button class="preset-btn" id="preset-flex">⇔ Flex Row</button>
+        <button class="preset-btn" id="preset-grid3">⊞ Grid 3-col</button>
+        <button class="preset-btn" id="preset-hg">🏛 Holy Grail</button>
+        <button class="preset-btn" id="preset-masonry">🧱 Auto-Fit</button>
+        <button class="preset-btn" id="preset-center">🎯 Perfect Center</button>
+        <button class="preset-btn" id="preset-dashboard">🖥 Dashboard</button>
+      </div>
+    </div>
+
+    <div class="module-complete-btn-wrap">
+      <button class="module-complete-btn" data-module="playground">✅ Mark Playground Complete (+200 XP)</button>
+    </div>
+  </section>
+
+  <!-- ===== CHEAT SHEET ===== -->
+  <section class="section cheat-section">
+    <div class="section-header">
+      <div class="section-tag">Reference</div>
+      <h2 class="section-title">Quick <span class="gradient-text">Cheat Sheet</span></h2>
+    </div>
+    <div class="cheat-sheet">
+      <div class="cs-columns">
+        <div class="cs-col">
+          <h4>Flexbox Container</h4>
+          <div class="cs-table">
+            <div class="cs-row"><code>display: flex</code><span>Enable Flex</span></div>
+            <div class="cs-row"><code>flex-direction</code><span>row | column</span></div>
+            <div class="cs-row"><code>flex-wrap</code><span>nowrap | wrap</span></div>
+            <div class="cs-row"><code>justify-content</code><span>Main axis</span></div>
+            <div class="cs-row"><code>align-items</code><span>Cross axis</span></div>
+            <div class="cs-row"><code>gap</code><span>Spacing</span></div>
+          </div>
+        </div>
+        <div class="cs-col">
+          <h4>Flexbox Item</h4>
+          <div class="cs-table">
+            <div class="cs-row"><code>flex-grow</code><span>Grow factor</span></div>
+            <div class="cs-row"><code>flex-shrink</code><span>Shrink factor</span></div>
+            <div class="cs-row"><code>flex-basis</code><span>Base size</span></div>
+            <div class="cs-row"><code>flex: 1</code><span>grow + shrink + basis</span></div>
+            <div class="cs-row"><code>align-self</code><span>Override align</span></div>
+            <div class="cs-row"><code>order</code><span>Visual order</span></div>
+          </div>
+        </div>
+        <div class="cs-col">
+          <h4>Grid Container</h4>
+          <div class="cs-table">
+            <div class="cs-row"><code>display: grid</code><span>Enable Grid</span></div>
+            <div class="cs-row"><code>grid-template-columns</code><span>Column tracks</span></div>
+            <div class="cs-row"><code>grid-template-rows</code><span>Row tracks</span></div>
+            <div class="cs-row"><code>grid-template-areas</code><span>Named areas</span></div>
+            <div class="cs-row"><code>gap</code><span>Track spacing</span></div>
+            <div class="cs-row"><code>place-items</code><span>Align + justify</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== INFOGRAPHIC CARD LAYOUT LESSON ===== -->
+    <div class="demo-card demo-card-wide reveal" id="infographic-lesson">
+      <div class="demo-card-header">
+        <div class="demo-card-title-row">
+          <h3>📊 Real Project: CSS Grid Infographic Cards</h3>
+          <span class="badge-real">Real-World</span>
+        </div>
+        <p>Build the exact layout used in tech infographics, comparison tables, and feature lists — using <strong>CSS
+            Grid</strong> for a 3-column card structure: icon block, title/subtitle, and feature list. One card
+          template, four entries.</p>
+      </div>
+
+      <div class="tip-box">
+        <span class="tip-icon">📐</span>
+        <strong>The Grid Formula:</strong> Each card is <code>grid-template-columns: 180px 1fr 1fr</code> — a fixed icon
+        column, then two equal content columns. The card stack uses another grid:
+        <code>grid-template-columns: 1fr</code> with a consistent <code>gap</code>.
+      </div>
+
+      <!-- CONTROLS -->
+      <div class="ig-controls-row">
+        <div class="control-group">
+          <label>Layout</label>
+          <div class="btn-group" id="ig-layout-btns">
+            <button class="prop-btn active" data-iglayout="stack">Stack</button>
+            <button class="prop-btn" data-iglayout="grid2">2-Column</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <label>Card Style</label>
+          <div class="btn-group" id="ig-style-btns">
+            <button class="prop-btn active" data-igstyle="rounded">Rounded</button>
+            <button class="prop-btn" data-igstyle="sharp">Sharp</button>
+            <button class="prop-btn" data-igstyle="glass">Glass</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <label>Animate</label>
+          <div class="btn-group" id="ig-anim-btns">
+            <button class="prop-btn active" data-iganim="on">On</button>
+            <button class="prop-btn" data-iganim="off">Off</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- LIVE INFOGRAPHIC -->
+      <div class="ig-wrapper" id="ig-wrapper">
+        <h2 class="ig-main-title">CPU vs GPU vs TPU vs NPU <span class="ig-sub">Modern Processor Architectures</span>
+        </h2>
+
+        <div class="ig-cards" id="ig-cards">
+          <!-- CPU -->
+          <div class="ig-card ig-card-cpu ig-anim">
+            <div class="ig-icon-col" style="background:linear-gradient(135deg,#4fc3f7,#0288d1)">
+              <div class="ig-icon">🧠</div>
+            </div>
+            <div class="ig-name-col">
+              <div class="ig-chip-name" style="color:#29b6f6">CPU</div>
+              <div class="ig-chip-full">Central<br>Processing Unit</div>
+            </div>
+            <div class="ig-features-col">
+              <div class="ig-feat"><span class="ig-feat-icon">⚙️</span>General computing</div>
+              <div class="ig-feat"><span class="ig-feat-icon">🔄</span>Sequential tasks</div>
+              <div class="ig-feat"><span class="ig-feat-icon">🎛️</span>System control</div>
+            </div>
+          </div>
+          <!-- GPU -->
+          <div class="ig-card ig-card-gpu ig-anim">
+            <div class="ig-icon-col" style="background:linear-gradient(135deg,#66bb6a,#2e7d32)">
+              <div class="ig-icon">🖥️</div>
+            </div>
+            <div class="ig-name-col">
+              <div class="ig-chip-name" style="color:#4caf50">GPU</div>
+              <div class="ig-chip-full">Graphics<br>Processing Unit</div>
+            </div>
+            <div class="ig-features-col">
+              <div class="ig-feat"><span class="ig-feat-icon">⚡</span>Parallel processing</div>
+              <div class="ig-feat"><span class="ig-feat-icon">🤖</span>Graphics &amp; AI</div>
+              <div class="ig-feat"><span class="ig-feat-icon">🎬</span>Video rendering</div>
+            </div>
+          </div>
+          <!-- TPU -->
+          <div class="ig-card ig-card-tpu ig-anim">
+            <div class="ig-icon-col" style="background:linear-gradient(135deg,#ffa726,#e65100)">
+              <div class="ig-icon">🔬</div>
+            </div>
+            <div class="ig-name-col">
+              <div class="ig-chip-name" style="color:#ff9800">TPU</div>
+              <div class="ig-chip-full">Tensor<br>Processing Unit</div>
+            </div>
+            <div class="ig-features-col">
+              <div class="ig-feat"><span class="ig-feat-icon">🎓</span>AI training</div>
+              <div class="ig-feat"><span class="ig-feat-icon">📊</span>Tensor operations</div>
+              <div class="ig-feat"><span class="ig-feat-icon">☁️</span>Cloud optimized</div>
+            </div>
+          </div>
+          <!-- NPU -->
+          <div class="ig-card ig-card-npu ig-anim">
+            <div class="ig-icon-col" style="background:linear-gradient(135deg,#ba68c8,#6a1b9a)">
+              <div class="ig-icon">📱</div>
+            </div>
+            <div class="ig-name-col">
+              <div class="ig-chip-name" style="color:#ce93d8">NPU</div>
+              <div class="ig-chip-full">Neural<br>Processing Unit</div>
+            </div>
+            <div class="ig-features-col">
+              <div class="ig-feat"><span class="ig-feat-icon">🔋</span>On-device AI</div>
+              <div class="ig-feat"><span class="ig-feat-icon">💡</span>Low power</div>
+              <div class="ig-feat"><span class="ig-feat-icon">⏱️</span>Real-time inference</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- WHO DOES WHAT ROW -->
+        <div class="ig-who-row">
+          <h3 class="ig-who-title">Who does what?</h3>
+          <div class="ig-who-cards">
+            <div class="ig-who-item">
+              <div class="ig-who-badge" style="background:linear-gradient(135deg,#4fc3f7,#0288d1)">CPU</div>
+              <div class="ig-who-arrow">→</div>
+              <div class="ig-who-label">Thinks</div>
+            </div>
+            <div class="ig-who-item">
+              <div class="ig-who-badge" style="background:linear-gradient(135deg,#66bb6a,#2e7d32)">GPU</div>
+              <div class="ig-who-arrow">→</div>
+              <div class="ig-who-label">Processes fast</div>
+            </div>
+            <div class="ig-who-item">
+              <div class="ig-who-badge" style="background:linear-gradient(135deg,#ffa726,#e65100)">TPU</div>
+              <div class="ig-who-arrow">→</div>
+              <div class="ig-who-label">Trains AI</div>
+            </div>
+            <div class="ig-who-item">
+              <div class="ig-who-badge" style="background:linear-gradient(135deg,#ba68c8,#6a1b9a)">NPU</div>
+              <div class="ig-who-arrow">→</div>
+              <div class="ig-who-label">Runs AI locally</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP-BY-STEP CODE BREAKDOWN -->
+      <div class="gallery-code-breakdown" style="margin-top:20px;">
+        <div class="breakdown-tabs" id="ig-tabs">
+          <button class="breakdown-tab active" data-igtab="card">Card Grid</button>
+          <button class="breakdown-tab" data-igtab="icon">Icon Column</button>
+          <button class="breakdown-tab" data-igtab="stack">Card Stack</button>
+          <button class="breakdown-tab" data-igtab="who">Flow Row</button>
+        </div>
+
+        <div class="breakdown-panel active" id="igtab-card">
+          <div class="code-display">
+            <pre><code>/* ① Each card is a 3-column CSS Grid */
+
+.card {
+  display: grid;
+  grid-template-columns: 160px 160px 1fr;
+  /* icon col | name col | features col */
+
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.14);
+}
+
+/* That's all — Grid places the 3 children
+   into their columns automatically! */</code></pre>
+          </div>
+        </div>
+
+        <div class="breakdown-panel" id="igtab-icon">
+          <div class="code-display">
+            <pre><code>/* ② Icon column — centred content */
+
+.icon-col {
+  /* spans full card height via Grid */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  /* colored background set inline */
+}
+
+.icon-col .emoji {
+  font-size: 3rem;
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3));
+}
+
+/* Name column */
+.name-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 20px 16px;
+  border-right: 1px solid rgba(0,0,0,0.06);
+}
+.chip-name {
+  font-size: 2rem;
+  font-weight: 900;
+  line-height: 1;
+}
+.chip-full {
+  font-size: 0.85rem;
+  color: #666;
+  margin-top: 4px;
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="breakdown-panel" id="igtab-stack">
+          <div class="code-display">
+            <pre><code>/* ③ The outer card stack */
+
+/* Default: stack vertically */
+.card-stack {
+  display: grid;
+  grid-template-columns: 1fr;  /* one column */
+  gap: 16px;
+}
+
+/* Optional: 2-column view */
+@media (min-width: 900px) {
+  .card-stack.two-col {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Staggered enter animation using --i */
+.card {
+  animation: slide-in 0.5s ease both;
+  animation-delay: calc(var(--i) * 0.1s);
+}
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="breakdown-panel" id="igtab-who">
+          <div class="code-display">
+            <pre><code>/* ④ "Who does what?" flow row */
+
+/* Flexbox with centered items and wrapping */
+.who-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+}
+
+/* Each item: badge → arrow → label */
+.who-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.who-badge {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  color: #fff;
+  font-size: 0.8rem;
+}
+
+.who-arrow { color: #999; font-size: 1.4rem; }
+.who-label { font-weight: 600; font-size: 0.9rem; }</code></pre>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end infographic lesson -->
+
+    <!-- ===== FUTURISTIC CALCULATOR LESSON ===== -->
+    <div class="demo-card demo-card-wide reveal" id="calc-lesson">
+      <div class="demo-card-header">
+        <div class="demo-card-title-row">
+          <h3>🔢 Real Project: Futuristic Calculator</h3>
+          <span class="badge-real">Advanced</span>
+        </div>
+        <p>Build a fully working sci-fi calculator using <strong>CSS Grid</strong> for the button layout,
+          <code>rotateX()</code> for the 3D display perspective, neon glow effects, and the <strong>VT323 pixel
+            font</strong>. A real project that combines Grid, transforms, and JavaScript.
+        </p>
+      </div>
+
+      <div class="tip-box">
+        <span class="tip-icon">🎮</span>
+        <strong>Grid Power:</strong> The 4-column button grid uses <code>grid-template-columns: repeat(4, 1fr)</code>.
+        The AC button spans 2 columns with <code>grid-column: span 2</code>. The = button spans 2 rows with
+        <code>grid-row: span 2</code>. One grid, infinite layout control!
+      </div>
+
+      <!-- CONTROLS -->
+      <div class="calc-controls-row">
+        <div class="control-group">
+          <label>Color Theme</label>
+          <div class="btn-group" id="calc-theme-btns">
+            <button class="prop-btn active" data-ctheme="neon">Neon</button>
+            <button class="prop-btn" data-ctheme="cyber">Cyber</button>
+            <button class="prop-btn" data-ctheme="retro">Retro</button>
+            <button class="prop-btn" data-ctheme="matrix">Matrix</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <label>Glow Intensity</label>
+          <div class="btn-group" id="calc-glow-btns">
+            <button class="prop-btn" data-cglow="low">Low</button>
+            <button class="prop-btn active" data-cglow="mid">Mid</button>
+            <button class="prop-btn" data-cglow="high">Max</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <label>Display 3D</label>
+          <div class="btn-group" id="calc-3d-btns">
+            <button class="prop-btn active" data-c3d="on">On</button>
+            <button class="prop-btn" data-c3d="off">Off</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- THE LIVE CALCULATOR -->
+      <div class="calc-stage" id="calc-stage">
+        <div class="calc-body" id="calc-body">
+          <!-- Decorative antenna -->
+          <div class="calc-antenna">
+            <div class="calc-antenna-left"></div>
+            <div class="calc-antenna-right"></div>
+          </div>
+          <!-- Display -->
+          <div class="calc-display" id="calc-display">
+            <div class="calc-display-inner">
+              <div class="calc-prev" id="calc-prev"></div>
+              <div class="calc-curr" id="calc-curr">0</div>
+            </div>
+          </div>
+          <!-- Buttons Grid -->
+          <div class="calc-grid" id="calc-grid">
+            <button class="cbtn cbtn-ac" data-action="clear">AC</button>
+            <button class="cbtn cbtn-op" data-action="sign">+/-</button>
+            <button class="cbtn cbtn-op" data-action="percent">%</button>
+            <button class="cbtn cbtn-fn" data-action="÷">÷</button>
+
+            <button class="cbtn cbtn-num" data-action="7">7</button>
+            <button class="cbtn cbtn-num" data-action="8">8</button>
+            <button class="cbtn cbtn-num" data-action="9">9</button>
+            <button class="cbtn cbtn-fn" data-action="×">×</button>
+
+            <button class="cbtn cbtn-num" data-action="4">4</button>
+            <button class="cbtn cbtn-num" data-action="5">5</button>
+            <button class="cbtn cbtn-num" data-action="6">6</button>
+            <button class="cbtn cbtn-fn" data-action="−">−</button>
+
+            <button class="cbtn cbtn-num" data-action="1">1</button>
+            <button class="cbtn cbtn-num" data-action="2">2</button>
+            <button class="cbtn cbtn-num" data-action="3">3</button>
+            <button class="cbtn cbtn-fn" data-action="+">+</button>
+
+            <button class="cbtn cbtn-num cbtn-zero" data-action="0">0</button>
+            <button class="cbtn cbtn-num" data-action=".">.</button>
+            <button class="cbtn cbtn-equals" data-action="=">=</button>
+          </div>
+          <!-- Bottom bar -->
+          <div class="calc-bar"></div>
+        </div>
+      </div>
+
+      <!-- STEP-BY-STEP CODE BREAKDOWN -->
+      <div class="gallery-code-breakdown" style="margin-top:20px;">
+        <div class="breakdown-tabs" id="calc-tabs">
+          <button class="breakdown-tab active" data-ctab="grid">Button Grid</button>
+          <button class="breakdown-tab" data-ctab="display">Display 3D</button>
+          <button class="breakdown-tab" data-ctab="glow">Neon Glow</button>
+          <button class="breakdown-tab" data-ctab="js">Calculator JS</button>
+        </div>
+
+        <div class="breakdown-panel active" id="ctab-grid">
+          <div class="code-display">
+            <pre><code>/* ① CSS Grid Button Layout */
+
+.calc-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);  /* 4 equal cols */
+  gap: 10px;
+  padding: 16px;
+}
+
+/* AC button spans 2 columns */
+.btn-ac {
+  grid-column: span 2;
+}
+
+/* = button spans 2 rows */
+.btn-equals {
+  grid-row: span 2;
+  background: linear-gradient(160deg, #f4a438, #e07b20);
+}
+
+/* 0 button spans 2 columns */
+.btn-zero {
+  grid-column: span 2;
+}
+
+/* Hover lift effect */
+.btn {
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+.btn:hover   { transform: translateY(-2px); filter: brightness(1.2); }
+.btn:active  { transform: scale(0.93); }</code></pre>
+          </div>
+        </div>
+
+        <div class="breakdown-panel" id="ctab-display">
+          <div class="code-display">
+            <pre><code>/* ② 3D Display with rotateX perspective */
+
+/* The screen wrapper needs perspective */
+.display {
+  perspective: 400px;
+  perspective-origin: 50% 100%;
+  padding: 16px;
+}
+
+/* The display inner tilts backward */
+.display-inner {
+  transform: rotateX(8deg);   /* Tilt top away from viewer */
+  transform-origin: bottom center;
+  background: #0a0e1a;
+  border-radius: 8px;
+  border: 1px solid rgba(180, 60, 255, 0.4);
+  box-shadow:
+    inset 0 0 30px rgba(180, 60, 255, 0.15),
+    0 0 20px rgba(180, 60, 255, 0.3);
+  padding: 12px 16px;
+}
+
+/* Current value text */
+.current-operand {
+  font-family: "VT323", monospace;  /* pixel font */
+  font-size: 3rem;
+  color: #e0e8ff;
+  text-align: right;
+  text-shadow: 0 0 12px rgba(180, 60, 255, 0.8);
+}
+
+/* Previous expression (smaller, dimmer) */
+.previous-operand {
+  font-family: "VT323", monospace;
+  font-size: 1.2rem;
+  color: rgba(200, 180, 255, 0.5);
+  text-align: right;
+  min-height: 1.4em;
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="breakdown-panel" id="ctab-glow">
+          <div class="code-display">
+            <pre><code>/* ③ Neon Glow Techniques */
+
+/* 1. button glow via box-shadow */
+.btn-fn {
+  background: linear-gradient(160deg, #3a1a6e, #6b35c8);
+  box-shadow:
+    0 0 10px rgba(124, 58, 237, 0.5),   /* outer glow */
+    inset 0 1px 0 rgba(255,255,255,0.1); /* top shine */
+  color: #d4aaff;
+}
+.btn-fn:hover {
+  box-shadow: 0 0 20px rgba(124, 58, 237, 0.8);
+}
+
+/* 2. Text glow via text-shadow */
+.current-operand {
+  text-shadow:
+    0 0 8px var(--calc-accent),
+    0 0 20px var(--calc-accent);
+}
+
+/* 3. Screen edge glow */
+.calc-body {
+  box-shadow:
+    0 0 0 1px rgba(180,60,255,0.2),
+    0 0 30px rgba(180,60,255,0.15),
+    0 0 80px rgba(180,60,255,0.08),
+    inset 0 0 30px rgba(0,0,0,0.5);
+}
+
+/* Change the accent with one CSS variable! */
+.theme-cyber  { --calc-accent: #00f5ff; }
+.theme-retro  { --calc-accent: #f4a438; }
+.theme-matrix { --calc-accent: #00ff41; }</code></pre>
+          </div>
+        </div>
+
+        <div class="breakdown-panel" id="ctab-js">
+          <div class="code-display">
+            <pre><code>/* ④ Calculator Logic (simplified) */
+
+let current = '0', previous = '', operator = null;
+
+function updateDisplay() {
+  document.getElementById('curr').textContent = current;
+  document.getElementById('prev').textContent =
+    operator ? `${previous} ${operator}` : '';
+}
+
+function handleNumber(num) {
+  if (current === '0') {
+    current = num;
+  } else {
+    current += num;
+  }
+  updateDisplay();
+}
+
+function handleOperator(op) {
+  previous = current;
+  operator = op;
+  current = '0';
+  updateDisplay();
+}
+
+function calculate() {
+  const a = parseFloat(previous);
+  const b = parseFloat(current);
+  const results = {
+    '÷': a / b,
+    '×': a * b,
+    '−': a - b,
+    '+': a + b,
+  };
+  current = String(results[operator] ?? b);
+  operator = null;
+  previous = '';
+  updateDisplay();
+}
+
+/* listen on all buttons */
+document.querySelectorAll('.btn')
+  .forEach(btn => btn.addEventListener('click', () => {
+    const a = btn.dataset.action;
+    if (!isNaN(a) || a === '.') handleNumber(a);
+    else if (a === '=')         calculate();
+    else if (a === 'clear')     { current='0'; previous=''; operator=null; updateDisplay(); }
+    else                        handleOperator(a);
+  }));</code></pre>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end calc lesson -->
+
+    <!-- ===== 3D PRODUCT CARD TILT LESSON ===== -->
+    <div class="demo-card demo-card-wide reveal" id="tilt-lesson">
+      <div class="demo-card-header">
+        <div class="demo-card-title-row">
+          <h3>👟 Real Project: 3D Product Card Tilt</h3>
+          <span class="badge-real">Real-World</span>
+        </div>
+        <p>Build the <strong>mouse-driven 3D tilt effect</strong> seen on Nike, Apple, and Stripe product cards — using
+          CSS <code>perspective</code> + <code>rotateX/rotateY</code> driven by JavaScript mouse coordinates. No React,
+          no library — just math and CSS transforms.</p>
+      </div>
+
+      <div class="tip-box">
+        <span class="tip-icon">🧮</span>
+        <strong>The Math:</strong> Get cursor position relative to card center → map to -30°…+30° range → apply as
+        <code>rotateY(Xdeg) rotateX(-Ydeg)</code>. That's the entire trick. CSS perspective makes it 3D.
+      </div>
+
+      <!-- CONTROLS -->
+      <div class="tilt-controls-row">
+        <div class="control-group">
+          <label>Tilt Strength</label>
+          <div class="btn-group" id="tilt-strength-btns">
+            <button class="prop-btn" data-tstrength="15">Subtle</button>
+            <button class="prop-btn active" data-tstrength="28">Normal</button>
+            <button class="prop-btn" data-tstrength="45">Extreme</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <label>Glare Effect</label>
+          <div class="btn-group" id="tilt-glare-btns">
+            <button class="prop-btn active" data-tglare="on">On</button>
+            <button class="prop-btn" data-tglare="off">Off</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <label>Float Animation</label>
+          <div class="btn-group" id="tilt-float-btns">
+            <button class="prop-btn active" data-tfloat="on">On</button>
+            <button class="prop-btn" data-tfloat="off">Off</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD DEMO STAGE -->
+      <div class="tilt-stage" id="tilt-stage">
+        <div class="tilt-wrapper" id="tilt-wrapper">
+          <div class="tilt-card" id="tilt-card">
+            <!-- Glare overlay -->
+            <div class="tilt-glare" id="tilt-glare"></div>
+            <!-- Card content -->
+            <div class="tilt-card-inner">
+              <div class="tilt-badge">New Release</div>
+              <div class="tilt-img-wrap">
+                <div class="tilt-shoe" id="tilt-shoe">👟</div>
+                <div class="tilt-shadow"></div>
+              </div>
+              <div class="tilt-info">
+                <div class="tilt-brand">Nike</div>
+                <h3 class="tilt-name">Air Max <span id="tilt-colorname">Beige</span></h3>
+                <p class="tilt-desc">Premium cushioning for everyday comfort. Iconic style meets modern performance.</p>
+                <div class="tilt-footer">
+                  <div class="tilt-swatches" id="tilt-swatches">
+                    <button class="tilt-swatch active" data-color="#c8a882" data-name="Beige"
+                      style="background:#c8a882"></button>
+                    <button class="tilt-swatch" data-color="#222222" data-name="Black"
+                      style="background:#222222"></button>
+                    <button class="tilt-swatch" data-color="#1a56e8" data-name="Blue"
+                      style="background:#1a56e8"></button>
+                    <button class="tilt-swatch" data-color="#e83a1a" data-name="Red"
+                      style="background:#e83a1a"></button>
+                    <button class="tilt-swatch" data-color="#ffffff" data-name="White"
+                      style="background:#ffffff;border:1.5px solid #ddd"></button>
+                  </div>
+                  <div class="tilt-price-row">
+                    <div class="tilt-price">$199<span>.00</span></div>
+                    <button class="tilt-add-btn" id="tilt-add-btn">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="tilt-hint">👆 Move your mouse over the card to see the 3D tilt effect</p>
+      </div>
+
+      <!-- STEP-BY-STEP CODE BREAKDOWN -->
+      <div class="gallery-code-breakdown" style="margin-top:20px;">
+        <div class="breakdown-tabs" id="tilt-tabs">
+          <button class="breakdown-tab active" data-ttab="css">CSS Setup</button>
+          <button class="breakdown-tab" data-ttab="math">Tilt Math</button>
+          <button class="breakdown-tab" data-ttab="glare">Glare Effect</button>
+          <button class="breakdown-tab" data-ttab="spring">Spring Physics</button>
+        </div>
+
+        <div class="breakdown-panel active" id="ttab-css">
+          <div class="code-display">
+            <pre><code>/* ① CSS Setup — all you need for 3D */
+
+/* Wrapper sets perspective distance */
+.wrapper {
+  perspective: 1400px;        /* 3D viewport */
+  perspective-origin: 50% 45%; /* eye position */
+}
+
+/* The card itself gets the transform */
+.card {
+  transform-style: preserve-3d;
+  transform: rotateX(0deg) rotateY(0deg);
+
+  /* Spring-like smooth return on mouse leave */
+  transition: transform 0.65s cubic-bezier(0.23, 1, 0.32, 1);
+
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  cursor: crosshair;
+}
+
+/* Elements "pop out" with positive translateZ */
+.card-image {
+  transform: translateZ(40px);  /* floating above card */
+}
+.card-badge {
+  transform: translateZ(30px);
+}
+.card-title {
+  transform: translateZ(20px);
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="breakdown-panel" id="ttab-math">
+          <div class="code-display">
+            <pre><code>/* ② The Tilt Math in JavaScript */
+
+const card    = document.querySelector('.card');
+const wrapper = document.querySelector('.wrapper');
+const MAX_TILT = 28; // degrees
+
+wrapper.addEventListener('mousemove', (e) => {
+  const rect = card.getBoundingClientRect();
+
+  /* Step 1: cursor position inside card (0 → 1) */
+  const xNorm = (e.clientX - rect.left)  / rect.width;
+  const yNorm = (e.clientY - rect.top)   / rect.height;
+
+  /* Step 2: center around 0 (-0.5 → +0.5) */
+  const xCentered = xNorm - 0.5;
+  const yCentered = yNorm - 0.5;
+
+  /* Step 3: multiply by max tilt */
+  const rotateY =  xCentered * MAX_TILT; // left-right
+  const rotateX = -yCentered * MAX_TILT; // up-down (inverted!)
+
+  /* Step 4: apply transform */
+  card.style.transform =
+    `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+});
+
+/* Smooth return to flat on mouse leave */
+wrapper.addEventListener('mouseleave', () => {
+  card.style.transition =
+    'transform 0.65s cubic-bezier(0.23, 1, 0.32, 1)';
+  card.style.transform = 'rotateX(0deg) rotateY(0deg)';
+});
+
+/* Remove transition on mouse enter (instant response) */
+wrapper.addEventListener('mouseenter', () => {
+  card.style.transition = 'none';
+});</code></pre>
+          </div>
+        </div>
+
+        <div class="breakdown-panel" id="ttab-glare">
+          <div class="code-display">
+            <pre><code>/* ③ Glare (light reflection) Effect */
+
+/* HTML: a div absolutely positioned on top of card */
+/* &lt;div class="glare"&gt;&lt;/div&gt; */
+
+.glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none; /* don't block clicks */
+
+  /* A radial gradient that moves with the mouse */
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 255, 255, 0.25) 0%,
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+/* Show glare when card is active */
+.card:hover .glare { opacity: 1; }
+
+/* Update glare position in JS: */
+wrapper.addEventListener('mousemove', (e) => {
+  const rect = card.getBoundingClientRect();
+  const x = ((e.clientX - rect.left) / rect.width)  * 100;
+  const y = ((e.clientY - rect.top)  / rect.height) * 100;
+
+  glare.style.background = `radial-gradient(
+    circle at ${x}% ${y}%,
+    rgba(255,255,255,0.28) 0%,
+    transparent 55%
+  )`;
+});</code></pre>
+          </div>
+        </div>
+
+        <div class="breakdown-panel" id="ttab-spring">
+          <div class="code-display">
+            <pre><code>/* ④ Spring Physics for Butter-smooth Animation */
+
+/* Instead of instant jumps, lerp (linear interpolate)
+   toward the target each frame */
+
+let currentRotX = 0, currentRotY = 0;
+let targetRotX  = 0, targetRotY  = 0;
+let animFrame;
+
+const SPRING = 0.12; /* 0.05 = slow/springy, 0.2 = fast/snappy */
+
+function animate() {
+  /* Move current a fraction of the way to target */
+  currentRotX += (targetRotX - currentRotX) * SPRING;
+  currentRotY += (targetRotY - currentRotY) * SPRING;
+
+  card.style.transform =
+    `rotateX(${currentRotX}deg) rotateY(${currentRotY}deg)`;
+
+  animFrame = requestAnimationFrame(animate);
+}
+
+wrapper.addEventListener('mousemove', (e) => {
+  const rect   = card.getBoundingClientRect();
+  const xNorm  = (e.clientX - rect.left)  / rect.width  - 0.5;
+  const yNorm  = (e.clientY - rect.top)   / rect.height - 0.5;
+  targetRotY   =  xNorm * 28;
+  targetRotX   = -yNorm * 28;
+});
+
+wrapper.addEventListener('mouseenter', () => {
+  cancelAnimationFrame(animFrame);
+  animate();   /* start spring loop */
+});
+
+wrapper.addEventListener('mouseleave', () => {
+  targetRotX = targetRotY = 0; /* spring back to flat */
+  setTimeout(() => cancelAnimationFrame(animFrame), 800);
+});</code></pre>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end tilt lesson -->
+
+    <!-- ===== FINGERPRINT SCANNER LESSON ===== -->
+    <div class="demo-card demo-card-wide reveal" id="fp-lesson">
+      <div class="demo-card-header">
+        <div class="demo-card-title-row">
+          <h3>🔍 Real Project: CSS Fingerprint Scanner</h3>
+          <span class="badge-real">Pure CSS</span>
+        </div>
+        <p>Build a cinematic biometric scanner using <strong>only CSS</strong> — a sweeping scan line, glowing ring
+          pulses, and a blinking status display. All done with <code>::before</code>, <code>::after</code>,
+          <code>@keyframes</code>, and <code>filter: drop-shadow()</code>.
+        </p>
+      </div>
+
+      <div class="tip-box">
+        <span class="tip-icon">✨</span>
+        <strong>The Glow Secret:</strong> <code>filter: drop-shadow(0 0 6px #0ef)</code> makes any element glow in its
+        own color — no extra elements needed. Stack multiple <code>drop-shadow()</code> calls for intense neon effects.
+        It works on SVG, images, text, and divs!
+      </div>
+
+      <!-- CONTROLS -->
+      <div class="fp-controls-row">
+        <div class="control-group">
+          <label>Scan State</label>
+          <div class="btn-group" id="fp-state-btns">
+            <button class="prop-btn active" data-fpstate="scanning">Scanning</button>
+            <button class="prop-btn" data-fpstate="approved">Approved ✓</button>
+            <button class="prop-btn" data-fpstate="denied">Denied ✗</button>
+            <button class="prop-btn" data-fpstate="idle">Idle</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <label>Glow Color</label>
+          <div class="btn-group" id="fp-color-btns">
+            <button class="prop-btn active" data-fpcolor="cyan">Cyan</button>
+            <button class="prop-btn" data-fpcolor="green">Green</button>
+            <button class="prop-btn" data-fpcolor="red">Red</button>
+            <button class="prop-btn" data-fpcolor="gold">Gold</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <label>Speed</label>
+          <div class="btn-group" id="fp-speed-btns">
+            <button class="prop-btn" data-fpspeed="1.5s">Fast</button>
+            <button class="prop-btn active" data-fpspeed="3s">Normal</button>
+            <button class="prop-btn" data-fpspeed="6s">Slow</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- THE LIVE SCANNER -->
+      <div class="fp-stage" id="fp-stage">
+        <div class="fp-wrap" id="fp-wrap">
+          <div class="fp-scan-box" id="fp-scan-box">
+            <!-- The fingerprint SVG lines -->
+            <div class="fp-print" id="fp-print">
+              <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" class="fp-svg">
+                <path d="M50 10 C28 10 12 26 12 48 C12 72 28 90 50 90 C72 90 88 72 88 48 C88 26 72 10 50 10Z"
+                  fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+                <path d="M50 20 C33 20 20 33 20 50 C20 68 33 80 50 80 C67 80 80 68 80 50 C80 33 67 20 50 20Z"
+                  fill="none" stroke="currentColor" stroke-width="2.5" />
+                <path d="M50 30 C38 30 28 40 28 52 C28 64 38 74 50 74 C62 74 72 64 72 52" fill="none"
+                  stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+                <path d="M50 40 C43 40 36 46 36 54 C36 62 43 68 50 68 C57 68 64 62 64 54 C64 46 57 40 50 40Z"
+                  fill="none" stroke="currentColor" stroke-width="2.5" />
+                <path d="M50 50 C47 50 44 53 44 56 C44 60 47 63 50 63 C53 63 56 60 56 56" fill="none"
+                  stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+                <circle cx="50" cy="50" r="2" fill="currentColor" />
+              </svg>
+              <!-- Scan line -->
+              <div class="fp-scanline" id="fp-scanline"></div>
+              <!-- Ring pulses -->
+              <div class="fp-ring fp-ring-1"></div>
+              <div class="fp-ring fp-ring-2"></div>
+              <div class="fp-ring fp-ring-3"></div>
+            </div>
+            <!-- Corner brackets -->
+            <div class="fp-corner fp-tl"></div>
+            <div class="fp-corner fp-tr"></div>
+            <div class="fp-corner fp-bl"></div>
+            <div class="fp-corner fp-br"></div>
+          </div>
+
+          <!-- Status display -->
+          <div class="fp-status" id="fp-status">
+            <div class="fp-status-dots">
+              <span class="fp-dot"></span><span class="fp-dot"></span><span class="fp-dot"></span>
+            </div>
+            <div class="fp-status-text" id="fp-status-text">SCANNING...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP-BY-STEP CODE BREAKDOWN -->
+      <div class="gallery-code-breakdown" style="margin-top:20px;">
+        <div class="breakdown-tabs" id="fp-tabs">
+          <button class="breakdown-tab active" data-fptab="scanline">Scan Line</button>
+          <button class="breakdown-tab" data-fptab="rings">Ring Pulses</button>
+          <button class="breakdown-tab" data-fptab="glow">Neon Glow</button>
+          <button class="breakdown-tab" data-fptab="corners">Corners</button>
+        </div>
+
+        <div class="breakdown-panel active" id="fptab-scanline">
+          <div class="code-display">
+            <pre><code>/* ① The Scan Line — keyframe animation */
+
+.fingerprint {
+  position: relative;  /* needed for scan line positioning */
+  width: 160px;
+  height: 160px;
+}
+
+/* The scan line is a ::after pseudo-element */
+.fingerprint::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;                       /* thin horizontal line */
+  border-radius: 2px;
+
+  /* Gradient: fade out at edges */
+  background: linear-gradient(
+    to right,
+    transparent 0%,   /* invisible at left edge */
+    #0ef 30%,         /* glow in center */
+    #0ef 70%,
+    transparent 100%  /* invisible at right edge */
+  );
+
+  /* Neon glow on the line itself */
+  filter:
+    drop-shadow(0 0 4px #0ef)
+    drop-shadow(0 0 16px #0ef);
+
+  /* Sweep down and back up, infinitely */
+  animation: scan-sweep 3s ease-in-out infinite;
+}
+
+@keyframes scan-sweep {
+  0%   { top: 0%;   opacity: 1; }   /* start at top */
+  45%  { top: 95%;  opacity: 0.8; } /* sweeps to bottom */
+  50%  { opacity: 0; }              /* brief invisible flip */
+  55%  { top: 5%;   opacity: 0.8; } /* back to near top */
+  100% { top: 0%;   opacity: 1; }   /* reset */
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="breakdown-panel" id="fptab-rings">
+          <div class="code-display">
+            <pre><code>/* ② Expanding ring pulses */
+
+/* Three rings, staggered with animation-delay */
+.ring {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  border: 2px solid #0ef;
+  opacity: 0;
+
+  animation: ring-pulse 3s ease-out infinite;
+}
+
+.ring:nth-child(1) { animation-delay: 0s; }
+.ring:nth-child(2) { animation-delay: 1s; }   /* 1s later */
+.ring:nth-child(3) { animation-delay: 2s; }   /* 2s later */
+
+@keyframes ring-pulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.6);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.2); /* expand */
+    opacity: 0;                                   /* fade out */
+  }
+}
+
+/* The key: THREE rings with staggered delays
+   creates a continuous wave effect from
+   just one @keyframes rule! */</code></pre>
+          </div>
+        </div>
+
+        <div class="breakdown-panel" id="fptab-glow">
+          <div class="code-display">
+            <pre><code>/* ③ CSS Neon Glow Techniques */
+
+/* filter: drop-shadow() — the universal glow tool */
+
+/* Basic glow (use on any element!) */
+.glowing-element {
+  filter: drop-shadow(0 0 6px #0ef);
+}
+
+/* Intense layered glow (stack multiple) */
+.intense-glow {
+  filter:
+    drop-shadow(0 0 4px #0ef)    /* tight inner glow */
+    drop-shadow(0 0 14px #0ef)   /* medium halo */
+    drop-shadow(0 0 30px #0ef);  /* wide ambient */
+}
+
+/* Glow on SVG paths — works great! */
+.fp-svg {
+  color: #0ef;  /* SVG stroke uses 'color' via currentColor */
+  filter:
+    drop-shadow(0 0 5px #0ef)
+    drop-shadow(0 0 15px rgba(0,239,255,0.5));
+  animation: fp-breathe 2s ease-in-out infinite;
+}
+
+/* Breathing/pulse glow animation */
+@keyframes fp-breathe {
+  0%, 100% {
+    filter: drop-shadow(0 0 5px #0ef) drop-shadow(0 0 15px rgba(0,239,255,0.3));
+  }
+  50% {
+    filter: drop-shadow(0 0 10px #0ef) drop-shadow(0 0 30px #0ef);
+  }
+}
+
+/* Change color with CSS variable */
+.scanner { --fp-accent: #0ef; }
+.scanner.approved { --fp-accent: #43e97b; }
+.scanner.denied   { --fp-accent: #ff4444; }</code></pre>
+          </div>
+        </div>
+
+        <div class="breakdown-panel" id="fptab-corners">
+          <div class="code-display">
+            <pre><code>/* ④ Corner bracket decorations */
+
+/* 4 absolute-positioned corner markers */
+.corner {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-color: #0ef;
+  border-style: solid;
+}
+
+/* Only show 2 sides on each corner */
+.corner.top-left     { top: 0;    left: 0;  border-width: 2px 0 0 2px; }
+.corner.top-right    { top: 0;    right: 0; border-width: 2px 2px 0 0; }
+.corner.bottom-left  { bottom: 0; left: 0;  border-width: 0 0 2px 2px; }
+.corner.bottom-right { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
+
+/* Animate them on scan start */
+.corner {
+  transition: all 0.4s ease;
+}
+.scanning .corner {
+  width: 30px; height: 30px;  /* expand during scan */
+  box-shadow:
+    0 0 8px #0ef,             /* outer glow */
+    inset 0 0 4px #0ef;       /* inner glow */
+}
+
+/* Approved state: all green */
+.approved .corner { border-color: #43e97b; box-shadow: 0 0 10px #43e97b; }
+/* Denied state: all red + shake */
+.denied .corner   { border-color: #ff4444; box-shadow: 0 0 10px #ff4444; }</code></pre>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end fp lesson -->
+
+    <!-- ===== APPLE PRODUCT SHOWCASE LESSON ===== -->
+    <div class="demo-card demo-card-wide reveal" id="showcase-lesson">
+      <div class="demo-card-header">
+        <div class="demo-card-title-row">
+          <h3>🎧 Real Project: Apple-Style Product Showcase</h3>
+          <span class="badge-real">Real-World</span>
+        </div>
+        <p>Build the product landing layout used by Apple, Sony, and Bose — a two-column <strong>Flexbox</strong> design
+          with bold background color, animated product image, price display, and color variant switcher. Pure HTML, CSS,
+          and JS.</p>
+      </div>
+
+      <div class="tip-box">
+        <span class="tip-icon">🍎</span>
+        <strong>Apple's Layout Secret:</strong> The entire page is just <code>display: flex; align-items: center;</code>
+        with a text column and an image column. The "wow factor" comes from the bold background color, large typography,
+        and the product image that floats slightly above the surface using <code>filter: drop-shadow()</code>.
+      </div>
+
+      <!-- CONTROLS -->
+      <div class="showcase-controls-row">
+        <div class="control-group">
+          <label>Color Variant</label>
+          <div class="btn-group" id="sc-color-btns">
+            <button class="prop-btn active" data-sccolor="#4a7c59" data-scname="Midnight Forest">Forest</button>
+            <button class="prop-btn" data-sccolor="#c8a8b0" data-scname="Pink Sand">Pink</button>
+            <button class="prop-btn" data-sccolor="#1c2b3a" data-scname="Midnight Blue">Blue</button>
+            <button class="prop-btn" data-sccolor="#e8e0d4" data-scname="Starlight">White</button>
+            <button class="prop-btn" data-sccolor="#2a2a2a" data-scname="Space Black">Black</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <label>Product View</label>
+          <div class="btn-group" id="sc-view-btns">
+            <button class="prop-btn active" data-scview="right">Image Right</button>
+            <button class="prop-btn" data-scview="left">Image Left</button>
+            <button class="prop-btn" data-scview="center">Centered</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <label>Animation</label>
+          <div class="btn-group" id="sc-anim-btns">
+            <button class="prop-btn active" data-scanim="on">Float On</button>
+            <button class="prop-btn" data-scanim="off">Static</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- THE LIVE SHOWCASE CARD -->
+      <div class="sc-outer" id="sc-outer">
+        <div class="sc-card" id="sc-card">
+          <!-- LEFT TEXT -->
+          <div class="sc-text-col">
+            <div class="sc-brand">
+              <span class="sc-apple-logo">&#63743;</span> AirPods Max
+            </div>
+            <h2 class="sc-product-name" id="sc-product-name">
+              Apple AirPods Max<br>
+              <span class="sc-subtitle">Wireless Over-Ear</span><br>
+              <span class="sc-subtitle">Headphones.</span>
+            </h2>
+            <p class="sc-desc">
+              Stunning sound meets stunning design. Computational audio brings pro-level listening to everything you do.
+            </p>
+            <div class="sc-price-block">
+              <div class="sc-price">$779<span class="sc-cents">.99</span></div>
+              <div class="sc-variant-tag" id="sc-variant-tag">Midnight Forest</div>
+            </div>
+            <div class="sc-actions">
+              <button class="sc-buy-btn" id="sc-buy-btn">Buy Now</button>
+              <button class="sc-learn-btn">Learn More</button>
+            </div>
+            <div class="sc-socials">
+              <span class="sc-social-icon">𝕏</span>
+              <span class="sc-social-icon">ⓕ</span>
+              <span class="sc-social-icon">📸</span>
+            </div>
+          </div>
+          <!-- RIGHT IMAGE -->
+          <div class="sc-img-col" id="sc-img-col">
+            <div class="sc-product-img" id="sc-product-img">🎧</div>
+            <div class="sc-img-glow" id="sc-img-glow"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP-BY-STEP CODE BREAKDOWN -->
+      <div class="gallery-code-breakdown" style="margin-top:20px;">
+        <div class="breakdown-tabs" id="sc-tabs">
+          <button class="breakdown-tab active" data-sctab="layout">Flex Layout</button>
+          <button class="breakdown-tab" data-sctab="type">Typography</button>
+          <button class="breakdown-tab" data-sctab="img">Image Effect</button>
+          <button class="breakdown-tab" data-sctab="theme">Color Theme</button>
+        </div>
+
+        <div class="breakdown-panel active" id="sctab-layout">
+          <div class="code-display">
+            <pre><code>/* ① Two-column Flexbox layout */
+
+/* The card = simple flex container */
+.product-card {
+  display: flex;
+  align-items: center;           /* vertically centered */
+  justify-content: space-between;
+  gap: 40px;
+
+  min-height: 420px;
+  padding: 60px 80px;
+  border-radius: 28px;
+  overflow: hidden;
+
+  background-color: var(--bg-color);  /* bold color */
+  transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Text column: takes up natural space */
+.text-col {
+  flex: 1;
+  max-width: 380px;
+}
+
+/* Image column: fixed size, centered */
+.img-col {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* Flip layout to put image on left */
+.card.img-left {
+  flex-direction: row-reverse;
+}
+
+/* Center layout: column with centered text */
+.card.centered {
+  flex-direction: column;
+  text-align: center;
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="breakdown-panel" id="sctab-type">
+          <div class="code-display">
+            <pre><code>/* ② Apple-style Typography */
+
+/* Brand label */
+.brand {
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 16px;
+}
+
+/* Giant product name */
+.product-name {
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -1.5px;     /* tight for impact */
+  color: #ffffff;
+  margin: 0 0 16px;
+}
+
+/* Lighter subtitle within the name */
+.product-name .subtitle {
+  font-weight: 400;           /* lighter than the main name */
+  letter-spacing: -0.5px;
+}
+
+/* Description */
+.desc {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.7;
+  max-width: 320px;
+  margin-bottom: 28px;
+}
+
+/* Price — large and bold */
+.price {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -1px;
+}
+.price .cents {
+  font-size: 1.1rem;
+  font-weight: 400;
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="breakdown-panel" id="sctab-img">
+          <div class="code-display">
+            <pre><code>/* ③ Floating Product Image Effect */
+
+/* The emoji or image */
+.product-img {
+  font-size: 10rem;
+  line-height: 1;
+
+  /* Floating animation */
+  animation: product-float 4s ease-in-out infinite;
+
+  /* Drop shadow creates the depth illusion */
+  filter:
+    drop-shadow(0 30px 40px rgba(0,0,0,0.4))
+    drop-shadow(0 10px 20px rgba(0,0,0,0.25));
+
+  transition: filter 0.4s ease;
+}
+.product-img:hover {
+  filter:
+    drop-shadow(0 40px 60px rgba(0,0,0,0.5))
+    drop-shadow(0 15px 30px rgba(0,0,0,0.3));
+  transform: scale(1.04) rotate(-5deg);
+}
+
+/* The float keyframe */
+@keyframes product-float {
+  0%, 100% {
+    transform: translateY(0) rotate(-8deg);
+  }
+  50% {
+    transform: translateY(-18px) rotate(-5deg);
+  }
+}
+
+/* Subtle glow circle behind image */
+.img-glow {
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255,255,255,0.1) 0%,
+    transparent 70%
+  );
+  z-index: 0;
+  animation: glow-pulse 4s ease-in-out infinite;
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="breakdown-panel" id="sctab-theme">
+          <div class="code-display">
+            <pre><code>/* ④ Color Variant Theming */
+
+/* Use CSS custom properties for easy theming */
+.product-card {
+  --bg-color: #4a7c59;    /* Forest Green (default) */
+  background-color: var(--bg-color);
+  transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* JavaScript changes the variable on click */
+btn.addEventListener('click', () => {
+  card.style.setProperty('--bg-color', btn.dataset.color);
+  /* The CSS transition handles the smooth change! */
+});
+
+/* For light backgrounds, flip text to dark */
+.product-card.light-bg .product-name { color: #111; }
+.product-card.light-bg .desc         { color: rgba(0,0,0,0.6); }
+.product-card.light-bg .brand        { color: rgba(0,0,0,0.5); }
+.product-card.light-bg .price        { color: #111; }
+
+/* Buy button adapts too */
+.buy-btn {
+  background: rgba(255,255,255,0.95);
+  color: var(--bg-color);   /* button text = card bg color */
+  transition: background 0.3s, color 0.3s;
+}
+.buy-btn:hover {
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}</code></pre>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end showcase lesson -->
+
+    <!-- ===== CAPSTONE: SaaS APP LANDING PAGE ===== -->
+    <div class="demo-card demo-card-wide reveal" id="landing-lesson">
+      <div class="demo-card-header">
+        <div class="demo-card-title-row">
+          <h3>🚀 Capstone: SaaS App Landing Page</h3>
+          <span class="badge-real">Capstone Project</span>
+        </div>
+        <p>Combine everything you've learned into one complete landing page — <strong>Flexbox navbar</strong>,
+          <strong>CSS Grid hero</strong>, features grid, and app overview section. This is the exact structure behind
+          real SaaS websites like Stripe, Linear, and Notion.
+        </p>
+      </div>
+
+      <div class="tip-box">
+        <span class="tip-icon">🏗️</span>
+        <strong>The Blueprint:</strong> Every modern landing page is built in <em>named sections</em> — each section is
+        independently laid out with Grid or Flexbox. The page flows vertically with
+        <code>display: grid; grid-template-rows: auto 1fr auto</code> for the overall structure.
+      </div>
+
+      <!-- CONTROLS -->
+      <div class="landing-controls-row">
+        <div class="control-group">
+          <label>Active Section</label>
+          <div class="btn-group" id="lp-section-btns">
+            <button class="prop-btn active" data-lpsec="hero">Hero</button>
+            <button class="prop-btn" data-lpsec="trust">Trust Bar</button>
+            <button class="prop-btn" data-lpsec="features">Features</button>
+            <button class="prop-btn" data-lpsec="overview">Overview</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <label>Accent Color</label>
+          <div class="btn-group" id="lp-color-btns">
+            <button class="prop-btn active" data-lpcolor="purple">Purple</button>
+            <button class="prop-btn" data-lpcolor="blue">Blue</button>
+            <button class="prop-btn" data-lpcolor="green">Green</button>
+            <button class="prop-btn" data-lpcolor="orange">Orange</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- THE LIVE LANDING PAGE -->
+      <div class="lp-outer" id="lp-outer">
+
+        <!-- NAVBAR -->
+        <nav class="lp-nav" id="lp-nav">
+          <div class="lp-logo">
+            <span class="lp-logo-icon">🧠</span>
+            <span class="lp-logo-text">ApeTech</span>
+          </div>
+          <ul class="lp-nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Features</a></li>
+            <li><a href="#">Pricing</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+          <button class="lp-nav-cta">Get Started</button>
+        </nav>
+
+        <!-- HERO SECTION -->
+        <section class="lp-section lp-hero" id="lp-hero">
+          <div class="lp-hero-text">
+            <div class="lp-hero-badge">🏆 #1 Rated App Platform 2025</div>
+            <h1 class="lp-hero-title">Awesome App<br><span class="lp-hero-accent">Landing Page</span></h1>
+            <p class="lp-hero-desc">Our software platform and custom development allow healthcare institutions to create
+              comprehensive cross-platform solutions that ensure positive patient experiences.</p>
+            <div class="lp-hero-btns">
+              <button class="lp-primary-btn">
+                <span>📱</span> App Store
+              </button>
+              <button class="lp-secondary-btn">
+                <span>▶</span> Watch Demo
+              </button>
+            </div>
+            <div class="lp-hero-stats">
+              <div class="lp-stat">
+                <div class="lp-stat-num">50K+</div>
+                <div class="lp-stat-label">Users</div>
+              </div>
+              <div class="lp-stat-divider"></div>
+              <div class="lp-stat">
+                <div class="lp-stat-num">4.9★</div>
+                <div class="lp-stat-label">Rating</div>
+              </div>
+              <div class="lp-stat-divider"></div>
+              <div class="lp-stat">
+                <div class="lp-stat-num">99%</div>
+                <div class="lp-stat-label">Uptime</div>
+              </div>
+            </div>
+          </div>
+          <div class="lp-hero-phones">
+            <div class="lp-phone lp-phone-back">
+              <div class="lp-phone-screen">
+                <div class="lp-phone-status-bar"></div>
+                <div class="lp-phone-chart">
+                  <div class="lp-chart-bar" style="height:30%"></div>
+                  <div class="lp-chart-bar" style="height:60%"></div>
+                  <div class="lp-chart-bar" style="height:45%"></div>
+                  <div class="lp-chart-bar" style="height:80%"></div>
+                  <div class="lp-chart-bar" style="height:55%"></div>
+                </div>
+                <div class="lp-phone-text-row">
+                  <div class="lp-ph-line w70"></div>
+                  <div class="lp-ph-dot"></div>
+                </div>
+                <div class="lp-phone-text-row">
+                  <div class="lp-ph-line w50"></div>
+                </div>
+              </div>
+            </div>
+            <div class="lp-phone lp-phone-front">
+              <div class="lp-phone-screen">
+                <div class="lp-phone-status-bar"></div>
+                <div class="lp-phone-big-num">300</div>
+                <div class="lp-phone-chart">
+                  <div class="lp-chart-bar" style="height:40%"></div>
+                  <div class="lp-chart-bar" style="height:70%"></div>
+                  <div class="lp-chart-bar" style="height:55%"></div>
+                  <div class="lp-chart-bar" style="height:90%"></div>
+                  <div class="lp-chart-bar lp-active-bar" style="height:65%"></div>
+                </div>
+                <div class="lp-phone-text-row">
+                  <div class="lp-ph-line w80"></div>
+                </div>
+                <div class="lp-phone-text-row">
+                  <div class="lp-ph-line w60"></div>
+                  <div class="lp-ph-dot lp-accent-dot"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TRUST BAR -->
+        <section class="lp-section lp-trust" id="lp-trust">
+          <span class="lp-trust-label">Trusted by the world's most innovative companies</span>
+          <div class="lp-trust-logos">
+            <span class="lp-trust-logo">LOREMIND</span>
+            <span class="lp-trust-logo">⚛ FourCover</span>
+            <span class="lp-trust-logo">✦ Fastrack</span>
+            <span class="lp-trust-logo">◎ GLOBERAND</span>
+            <span class="lp-trust-logo">⌘ Nexcore</span>
+          </div>
+        </section>
+
+        <!-- FEATURES GRID -->
+        <section class="lp-section lp-features" id="lp-features">
+          <div class="lp-feat-card">
+            <div class="lp-feat-icon">⚡</div>
+            <h4 class="lp-feat-title">Easy To Use</h4>
+            <p class="lp-feat-desc">Simple drag-and-drop interface. No coding required to get started.</p>
+          </div>
+          <div class="lp-feat-card">
+            <div class="lp-feat-icon">🎨</div>
+            <h4 class="lp-feat-title">Awesome Design</h4>
+            <p class="lp-feat-desc">Beautiful templates crafted by professional designers for any industry.</p>
+          </div>
+          <div class="lp-feat-card">
+            <div class="lp-feat-icon">🔧</div>
+            <h4 class="lp-feat-title">Easy To Customize</h4>
+            <p class="lp-feat-desc">Fully customizable with CSS variables and a visual theme editor.</p>
+          </div>
+          <div class="lp-feat-card">
+            <div class="lp-feat-icon">🛡️</div>
+            <h4 class="lp-feat-title">24/7 Support</h4>
+            <p class="lp-feat-desc">Round-the-clock support via chat, email, and phone from our team.</p>
+          </div>
+        </section>
+
+        <!-- FEATURE OVERVIEW -->
+        <section class="lp-section lp-overview" id="lp-overview">
+          <div class="lp-overview-phone">
+            <div class="lp-ov-phone">
+              <div class="lp-ov-screen">
+                <div class="lp-ov-logo">🧠<span>ApeTech</span></div>
+                <div class="lp-ov-bar"></div>
+                <div class="lp-ov-bar w60"></div>
+                <div class="lp-ov-icon-row">
+                  <div class="lp-ov-ic">📊</div>
+                  <div class="lp-ov-ic">📅</div>
+                  <div class="lp-ov-ic">💬</div>
+                </div>
+                <div class="lp-ov-bar"></div>
+                <div class="lp-ov-bar w80"></div>
+              </div>
+            </div>
+          </div>
+          <div class="lp-overview-text">
+            <div class="lp-ov-platform-row">
+              <span class="lp-plat-badge">🍎 iOS</span>
+              <span class="lp-plat-badge">🤖 Android</span>
+              <span class="lp-plat-badge">🪟 Windows</span>
+            </div>
+            <h2 class="lp-ov-title">ApeTech<br><span>Feature Overview</span></h2>
+            <p class="lp-ov-desc">ApeTech is a comprehensive, secured and compatible App solution for an organisation.
+              It is a web-based solution for accounting, inventory, sale, purchase and party management.</p>
+            <ul class="lp-ov-list">
+              <li><span class="lp-ov-check">✓</span> Scheduling Big Data</li>
+              <li><span class="lp-ov-check">✓</span> Online Consultations</li>
+              <li><span class="lp-ov-check">✓</span> Live 24/7 Support</li>
+              <li><span class="lp-ov-check">✓</span> Identification &amp; Smart</li>
+            </ul>
+            <button class="lp-primary-btn">Learn More →</button>
+          </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="lp-footer">
+          <div class="lp-footer-grid">
+            <div class="lp-footer-brand">
+              <div class="lp-footer-logo">🧠 ApeTech</div>
+              <p class="lp-footer-tagline">apetech.io<br>partner.apetech.club<br>Roadmap</p>
+            </div>
+            <div class="lp-footer-col">
+              <h5>Legal</h5>
+              <ul>
+                <li>Legal information</li>
+                <li>Processing of personal data</li>
+                <li>Terms of Service</li>
+              </ul>
+            </div>
+            <div class="lp-footer-col">
+              <h5>Company</h5>
+              <ul>
+                <li>About Us</li>
+                <li>Careers</li>
+                <li>Privacy Policy</li>
+              </ul>
+            </div>
+            <div class="lp-footer-col">
+              <h5>Connect</h5>
+              <div class="lp-footer-socials">
+                <span>𝕏</span><span>ⓕ</span><span>in</span><span>📸</span>
+              </div>
+              <p class="lp-footer-copy">©2025 ApeTech. All rights reserved.</p>
+            </div>
+          </div>
+        </footer>
+
+      </div><!-- end lp-outer -->
+
+      <!-- STEP-BY-STEP CODE BREAKDOWN -->
+      <div class="gallery-code-breakdown" style="margin-top:20px;">
+        <div class="breakdown-tabs" id="lp-tabs">
+          <button class="breakdown-tab active" data-lptab="navbar">Navbar</button>
+          <button class="breakdown-tab" data-lptab="hero">Hero Grid</button>
+          <button class="breakdown-tab" data-lptab="features">Features</button>
+          <button class="breakdown-tab" data-lptab="phone">Phone Mock</button>
+          <button class="breakdown-tab" data-lptab="footer">Grid Footer</button>
+        </div>
+
+        <div class="breakdown-panel active" id="lptab-navbar">
+          <div class="code-display">
+            <pre><code>/* ① Flexbox Navbar — the universal pattern */
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* logo | links | cta */
+  padding: 16px 48px;
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  position: sticky;
+  top: 0; z-index: 100;
+}
+
+/* Nav links: horizontal flex list */
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+  margin: 0; padding: 0;
+}
+.nav-links a {
+  color: rgba(255,255,255,0.75);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: #fff; }
+
+/* CTA button stays right-most */
+.nav-cta {
+  margin-left: auto;  /* push to far right even without space-between */
+  background: var(--lp-accent);
+  color: #fff;
+  border: none;
+  border-radius: 24px;
+  padding: 10px 24px;
+  font-weight: 700;
+  cursor: pointer;
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="breakdown-panel" id="lptab-hero">
+          <div class="code-display">
+            <pre><code>/* ② Hero Section — CSS Grid 2-column */
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;  /* text | phones */
+  align-items: center;
+  gap: 60px;
+  padding: 80px 48px;
+
+  /* Gradient background */
+  background: linear-gradient(
+    135deg,
+    var(--lp-accent) 0%,
+    rgba(130,80,255,0.6) 50%,
+    transparent 100%
+  );
+}
+
+/* On mobile: stack vertically */
+@media (max-width: 768px) {
+  .hero {
+    grid-template-columns: 1fr; /* single column */
+    text-align: center;
+  }
+  .phones { display: none; } /* hide phones on mobile */
+}
+
+/* Phone mock column: relative positioning */
+.phones-col {
+  position: relative;
+  height: 360px;
+}
+
+/* Overlapping phones using absolute positioning */
+.phone-back  { position: absolute; right: 80px; top: 20px;  z-index: 1; }
+.phone-front { position: absolute; right: 0;    top: 0;     z-index: 2; }
+
+/* The CSS Grid does the column split;
+   absolute positioning handles the art direction */</code></pre>
+          </div>
+        </div>
+
+        <div class="breakdown-panel" id="lptab-features">
+          <div class="code-display">
+            <pre><code>/* ③ Features Grid — auto-fill responsive cards */
+
+/* 4 columns on desktop, auto-fit on mobile */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  padding: 48px;
+  background: #fff;
+}
+
+/* Auto-fit: wraps automatically at any screen size */
+@media (max-width: 900px) {
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 520px) {
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Feature card */
+.feat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 28px 24px;
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid #eee;
+
+  /* Hover lift */
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.feat-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.09);
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="breakdown-panel" id="lptab-phone">
+          <div class="code-display">
+            <pre><code>/* ④ CSS Phone Mockup — no images needed! */
+
+/* The phone frame */
+.phone {
+  width: 130px;
+  height: 240px;
+  background: #1a1a2e;
+  border-radius: 22px;
+  padding: 8px;
+  border: 2px solid rgba(255,255,255,0.12);
+  box-shadow:
+    0 24px 64px rgba(0,0,0,0.4),
+    inset 0 1px 0 rgba(255,255,255,0.1);
+}
+
+/* The screen (inner rounded rect) */
+.phone-screen {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(160deg, #0f172a, #1e293b);
+  border-radius: 16px;
+  overflow: hidden;
+  padding: 10px 8px;
+}
+
+/* Fake chart bars inside the screen */
+.chart-bars {
+  display: flex;
+  align-items: flex-end;  /* bars grow up from bottom */
+  gap: 4px;
+  height: 80px;
+}
+.bar {
+  flex: 1;
+  border-radius: 3px 3px 0 0;
+  background: var(--lp-accent);
+  opacity: 0.7;
+}
+.bar.active {
+  opacity: 1;
+  box-shadow: 0 0 8px var(--lp-accent);
+}
+
+/* Back phone: rotated slightly for depth */
+.phone-back  { transform: rotate(-8deg) translateX(-20px); }
+.phone-front { transform: rotate(-2deg); }</code></pre>
+          </div>
+        </div>
+
+        <div class="breakdown-panel" id="lptab-footer">
+          <div class="code-display">
+            <pre><code>/* ⑤ Multi-Column Grid Footer */
+
+.lp-footer {
+  background: #07060f;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 36px 40px;
+}
+
+/* The footer grid — brand column is 2× wider */
+.lp-footer-grid {
+  display: grid;
+  grid-template-columns: 2fr repeat(3, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+/* 2fr = brand column takes twice the space of each link column */
+/* repeat(3, 1fr) = 3 equal columns for Legal, Company, Connect */
+
+/* Column heading labels */
+.lp-footer-col h5 {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+  margin: 0 0 12px;
+}
+
+/* Link list: flex column with even gap */
+.lp-footer-col ul {
+  list-style: none;
+  padding: 0; margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.lp-footer-col li {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.48);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.lp-footer-col li:hover { color: #fff; }
+
+/* Responsive: drop to 2 columns on mobile */
+@media (max-width: 700px) {
+  .lp-footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}</code></pre>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end landing lesson -->
+
+    <!-- ===== ECLIPSE DARK SaaS PAGE LESSON ===== -->
+    <div class="demo-card demo-card-wide reveal" id="eclipse-lesson">
+      <div class="demo-card-header">
+        <div class="demo-card-title-row">
+          <h3>🌐 Advanced: Dark SaaS Ecosystem Page</h3>
+          <span class="badge-real">Advanced</span>
+        </div>
+        <p>Build the dark neon SaaS product page (Eclipse-style) — featuring <strong>radial gradient orb
+            backgrounds</strong>, a frosted-glass sign-up form, feature-card grid, CSS laptop mockup with dashboard,
+          animated count-up stats, and a multi-column grid footer.</p>
+      </div>
+
+      <div class="tip-box">
+        <span class="tip-icon">🔮</span>
+        <strong>Neon Orb Background Secret:</strong> Stack multiple <code>radial-gradient()</code> calls as
+        <code>background-image</code> layers. Each orb is just a radial gradient positioned differently. The "glow"
+        depth effect is created by using semi-transparent colours that blend into the dark base.
+      </div>
+
+      <!-- CONTROLS -->
+      <div class="eclipse-controls-row">
+        <div class="control-group">
+          <label>Orb Color</label>
+          <div class="btn-group" id="ec-orb-btns">
+            <button class="prop-btn active" data-ecorb="purple">Purple</button>
+            <button class="prop-btn" data-ecorb="cyan">Cyan</button>
+            <button class="prop-btn" data-ecorb="rose">Rose</button>
+            <button class="prop-btn" data-ecorb="gold">Gold</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <label>Stats Animation</label>
+          <div class="btn-group" id="ec-anim-btns">
+            <button class="prop-btn active" data-ecanim="on">Count Up</button>
+            <button class="prop-btn" data-ecanim="off">Static</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- THE LIVE ECLIPSE PAGE -->
+      <div class="ec-outer" id="ec-outer">
+
+        <!-- NAVBAR -->
+        <nav class="ec-nav">
+          <div class="ec-nav-logo">
+            <span class="ec-logo-orb">🌐</span>
+            <span class="ec-logo-name">Eclipse</span>
+          </div>
+          <ul class="ec-nav-links">
+            <li><a href="#">Features</a></li>
+            <li><a href="#">Pricing</a></li>
+            <li><a href="#">Integrations</a></li>
+            <li><a href="#" class="ec-nav-en">🌐 English</a></li>
+          </ul>
+          <div class="ec-nav-right">
+            <button class="ec-btn-ghost">Login</button>
+            <button class="ec-btn-primary">Sign Up</button>
+          </div>
+        </nav>
+
+        <!-- HERO -->
+        <section class="ec-hero">
+          <!-- Orb backgrounds -->
+          <div class="ec-orb ec-orb-1"></div>
+          <div class="ec-orb ec-orb-2"></div>
+          <div class="ec-orb ec-orb-3"></div>
+
+          <div class="ec-hero-left">
+            <div class="ec-hero-kicker">One Platform. Infinite Possibilities.</div>
+            <h1 class="ec-hero-title">GLOBAL HUB –<br>ONE APP,<br><span class="ec-hero-yellow">ONE ECOSYSTEM</span></h1>
+            <p class="ec-hero-sub"><span class="ec-badge-free">7 DAYS TRY FOR FREE</span></p>
+            <div class="ec-hero-cta-row">
+              <button class="ec-cta-pill">Messenger</button>
+              <button class="ec-cta-pill">Task Manager</button>
+              <button class="ec-cta-pill">Video Conf.</button>
+            </div>
+            <p class="ec-hero-desc">Why choose separately? Streamline your workflow, boost collaboration, and reduce
+              your costs with Eclipse.</p>
+            <div class="ec-form-row">
+              <input class="ec-email-input" type="email" placeholder="Email" id="ec-email" />
+              <button class="ec-btn-primary" id="ec-signup-btn">Sign Up</button>
+            </div>
+            <p class="ec-form-note">By submitting the form you agree to our Terms &amp; Privacy Policy.</p>
+          </div>
+
+          <div class="ec-hero-right">
+            <div class="ec-phone-mockup">
+              <div class="ec-phone-notch"></div>
+              <div class="ec-phone-inner">
+                <div class="ec-pm-header">
+                  <div class="ec-pm-avatar">🧑</div>
+                  <div class="ec-pm-title-col">
+                    <div class="ec-pm-t1">Global Hub</div>
+                    <div class="ec-pm-t2">3 members active</div>
+                  </div>
+                  <div class="ec-pm-dot"></div>
+                </div>
+                <div class="ec-pm-msgs">
+                  <div class="ec-msg ec-msg-in">
+                    <div class="ec-msg-bubble">Hey, project update?</div>
+                  </div>
+                  <div class="ec-msg ec-msg-out">
+                    <div class="ec-msg-bubble">All done! 🎉 Deployed.</div>
+                  </div>
+                  <div class="ec-msg ec-msg-in">
+                    <div class="ec-msg-bubble">Amazing! Check the stats 📊</div>
+                  </div>
+                </div>
+                <div class="ec-pm-input-row">
+                  <div class="ec-pm-input-box">Type a message...</div>
+                  <div class="ec-pm-send">➤</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ALL-IN-ONE SECTION -->
+        <section class="ec-aio">
+          <h2 class="ec-aio-title">ALL-IN-ONE ECOSYSTEM<br>FOR MODERN TEAMS</h2>
+          <div class="ec-feat-grid">
+            <div class="ec-feat-card">
+              <div class="ec-feat-ic">💬</div>
+              <h4>Messenger</h4>
+              <p>Secure communication, file sharing, and smart notifications integrated with all system modules.</p>
+            </div>
+            <div class="ec-feat-card ec-feat-card-center">
+              <div class="ec-feat-ic">✅</div>
+              <h4>Task Manager</h4>
+              <p>Flexible project and task management with progress tracking and clear accountability.</p>
+            </div>
+            <div class="ec-feat-card">
+              <div class="ec-feat-ic">📹</div>
+              <h4>Video Conferences</h4>
+              <p>Scale calls and webinars directly inside the platform, with no third-party tools required.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- STATS SECTION -->
+        <section class="ec-stats-section">
+          <div class="ec-stats-laptop">
+            <div class="ec-laptop">
+              <div class="ec-laptop-screen">
+                <div class="ec-dash-header">
+                  <span class="ec-dash-logo">🌐 Eclipse Dashboard</span>
+                  <div class="ec-dash-dots"><span></span><span></span><span></span></div>
+                </div>
+                <div class="ec-dash-grid">
+                  <div class="ec-dash-card">
+                    <div class="ec-dash-bar" style="height:55%"></div><span>Tasks</span>
+                  </div>
+                  <div class="ec-dash-card">
+                    <div class="ec-dash-bar" style="height:80%"></div><span>Messages</span>
+                  </div>
+                  <div class="ec-dash-card">
+                    <div class="ec-dash-bar" style="height:40%"></div><span>Calls</span>
+                  </div>
+                  <div class="ec-dash-card">
+                    <div class="ec-dash-bar" style="height:90%"></div><span>Users</span>
+                  </div>
+                </div>
+              </div>
+              <div class="ec-laptop-hinge"></div>
+              <div class="ec-laptop-base"></div>
+            </div>
+            <div class="ec-laptop-glow"></div>
+          </div>
+          <div class="ec-stats-text">
+            <p class="ec-stats-intro">Join over 5,000 teams already streamlining their communication and workflows with
+              Eclipse.</p>
+            <div class="ec-stat-rows">
+              <div class="ec-stat-row">
+                <div class="ec-stat-big" data-target="99.9" data-suffix="%" id="ec-stat-1">99.9%</div>
+                <div class="ec-stat-desc">uptime guaranteed</div>
+              </div>
+              <div class="ec-stat-row">
+                <div class="ec-stat-big" data-target="3" data-suffix=" min" id="ec-stat-2">3 min</div>
+                <div class="ec-stat-desc">setup in under</div>
+              </div>
+              <div class="ec-stat-row">
+                <div class="ec-stat-big" data-target="20" data-suffix="+" id="ec-stat-3">20+</div>
+                <div class="ec-stat-desc">countries trusted</div>
+              </div>
+            </div>
+            <button class="ec-cta-main">7 days – Try for Free →</button>
+          </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="ec-footer">
+          <div class="ec-footer-grid">
+            <div class="ec-footer-brand">
+              <div class="ec-footer-logo">🌐 Eclipse</div>
+              <p class="ec-footer-tagline">eclipse.io<br>partner.eclipse.club<br>Roadmap</p>
+            </div>
+            <div class="ec-footer-col">
+              <h5>Legal</h5>
+              <ul>
+                <li>Legal information</li>
+                <li>Processing of personal data</li>
+                <li>Terms of Service</li>
+              </ul>
+            </div>
+            <div class="ec-footer-col">
+              <h5>Anti-corruption</h5>
+              <ul>
+                <li>Procedures for ordering services</li>
+                <li>Payment rules</li>
+                <li>Privacy Policy</li>
+              </ul>
+            </div>
+            <div class="ec-footer-col">
+              <h5>Connect</h5>
+              <div class="ec-footer-socials">
+                <span>𝕏</span><span>ⓕ</span><span>in</span><span>📸</span>
+              </div>
+              <p class="ec-footer-copy">©2025 Eclipse. All rights reserved.</p>
+            </div>
+          </div>
+        </footer>
+
+      </div><!-- end ec-outer -->
+
+      <!-- CODE BREAKDOWN TABS -->
+      <div class="gallery-code-breakdown" style="margin-top:20px;">
+        <div class="breakdown-tabs" id="ec-tabs">
+          <button class="breakdown-tab active" data-ectab="orbs">Neon Orbs</button>
+          <button class="breakdown-tab" data-ectab="glass">Glass Form</button>
+          <button class="breakdown-tab" data-ectab="laptop">Laptop Mock</button>
+          <button class="breakdown-tab" data-ectab="footer">Grid Footer</button>
+        </div>
+
+        <div class="breakdown-panel active" id="ectab-orbs">
+          <div class="code-display">
+            <pre><code>/* ① Neon Orb Background — layered radial-gradients */
+
+.hero {
+  position: relative;
+  background-color: #09081a;  /* dark base */
+  overflow: hidden;           /* clip orbs at edges */
+}
+
+/* Each orb is an absolute div with a radial gradient */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);       /* soft glow edge */
+  pointer-events: none;
+  z-index: 0;
+}
+
+.orb-1 {
+  width: 600px; height: 600px;
+  top: -200px; left: -100px;
+  background: radial-gradient(
+    circle,
+    rgba(130, 50, 255, 0.45) 0%,
+    transparent 65%
+  );
+  animation: orb-drift 12s ease-in-out infinite;
+}
+.orb-2 {
+  width: 400px; height: 400px;
+  top: 40%; right: -80px;
+  background: radial-gradient(
+    circle,
+    rgba(80, 30, 200, 0.35) 0%,
+    transparent 60%
+  );
+  animation: orb-drift 9s ease-in-out infinite reverse;
+}
+
+@keyframes orb-drift {
+  0%, 100% { transform: translate(0, 0) scale(1);    }
+  33%       { transform: translate(30px, -20px) scale(1.08); }
+  66%       { transform: translate(-20px, 30px) scale(0.95); }
+}
+
+/* Content must be above orbs */
+.hero-content { position: relative; z-index: 1; }</code></pre>
+          </div>
+        </div>
+
+        <div class="breakdown-panel" id="ectab-glass">
+          <div class="code-display">
+            <pre><code>/* ② Frosted Glass Form — backdrop-filter magic */
+
+/* The form container */
+.signup-form {
+  display: flex;
+  gap: 10px;
+  padding: 6px 6px 6px 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 32px;
+
+  /* THE key: blur the content BEHIND this element */
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);  /* Safari */
+}
+
+/* Ghost input inside the frosted container */
+.email-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #fff;
+  font-size: 0.9rem;
+  padding: 8px 0;
+}
+.email-input::placeholder { color: rgba(255,255,255,0.4); }
+
+/* Pill CTA button */
+.cta-button {
+  background: linear-gradient(135deg, #7c3aed, #4f46e5);
+  color: #fff;
+  border: none;
+  border-radius: 24px;
+  padding: 10px 24px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.2s, transform 0.15s;
+}
+.cta-button:hover {
+  opacity: 0.9;
+  transform: scale(1.03);
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="breakdown-panel" id="ectab-laptop">
+          <div class="code-display">
+            <pre><code>/* ③ CSS Laptop Mockup — no images needed! */
+
+.laptop {
+  position: relative;
+  width: 320px;
+}
+
+/* The screen (top part) */
+.laptop-screen {
+  width: 100%;
+  background: #0f0f1a;
+  border-radius: 12px 12px 0 0;
+  border: 5px solid #2a2a45;
+  border-bottom: none;
+  padding: 12px;
+  min-height: 180px;
+  overflow: hidden;
+}
+
+/* The hinge (thin line between screen and base) */
+.laptop-hinge {
+  height: 5px;
+  background: linear-gradient(to right, #1a1a30, #3a3a60, #1a1a30);
+  margin: 0;
+}
+
+/* The base (keyboard section) */
+.laptop-base {
+  height: 14px;
+  background: linear-gradient(to bottom, #2a2a45, #1a1a30);
+  border-radius: 0 0 16px 16px;
+
+  /* The "trackpad" indentation */
+  position: relative;
+}
+.laptop-base::after {
+  content: '';
+  position: absolute;
+  bottom: 3px; left: 50%;
+  transform: translateX(-50%);
+  width: 60px; height: 5px;
+  border-radius: 2px;
+  background: rgba(255,255,255,0.08);
+}
+
+/* Glow circle behind laptop */
+.laptop-glow {
+  position: absolute;
+  bottom: -40px; left: 50%;
+  transform: translateX(-50%);
+  width: 280px; height: 60px;
+  background: var(--ec-accent);
+  filter: blur(30px);
+  opacity: 0.35;
+  border-radius: 50%;
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="breakdown-panel" id="ectab-footer">
+          <div class="code-display">
+            <pre><code>/* ④ Multi-Column Grid Footer */
+
+.footer {
+  background: #060614;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 48px;
+}
+
+/* The footer grid — auto-fit adjusts on any screen */
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr repeat(3, 1fr);
+  gap: 40px;
+  align-items: start;
+}
+
+/* First column (brand): 2x wider */
+/* The 2fr in grid-template-columns handles this! */
+
+/* Footer link lists */
+.footer-col h5 {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 16px;
+}
+.footer-col ul {
+  list-style: none;
+  padding: 0; margin: 0;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.footer-col li {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.55);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.footer-col li:hover { color: #fff; }
+
+/* Responsive: stack to 2 columns on mobile */
+@media (max-width: 700px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}</code></pre>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end eclipse lesson -->
+
+    <!-- ===== FURNI INTERIOR DESIGN LANDING PAGE LESSON ===== -->
+    <div class="demo-card demo-card-wide reveal" id="furni-lesson">
+      <div class="demo-card-header">
+        <div class="demo-card-title-row">
+          <h3>🛋️ Advanced: Interior Design Landing Page</h3>
+          <span class="badge-real">Real-World</span>
+        </div>
+        <p>Build the <strong>Furni</strong> furniture & interior design landing page — combining a
+          <strong>CSS Grid hero</strong>, horizontal product card scroll, a 4-column feature grid,
+          alternating image-text split sections, and a multi-column footer. Pure Grid + Flex.
+        </p>
+      </div>
+
+      <div class="tip-box">
+        <span class="tip-icon">🛋️</span>
+        <strong>Layout Blueprint:</strong> This page layers <em>three</em> different grid patterns on top of each other:
+        a 2-column hero, an <code>auto-fit</code> product grid, and a <code>repeat(4, 1fr)</code> features grid.
+        Nesting grids inside grids is the key to complex real-world layouts.
+      </div>
+
+      <!-- CONTROLS -->
+      <div class="furni-controls-row">
+        <div class="control-group">
+          <label>Active Section</label>
+          <div class="btn-group" id="furni-sec-btns">
+            <button class="prop-btn active" data-furnisec="hero">Hero</button>
+            <button class="prop-btn" data-furnisec="products">Products</button>
+            <button class="prop-btn" data-furnisec="features">Features</button>
+            <button class="prop-btn" data-furnisec="split">Split</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <label>Accent Color</label>
+          <div class="btn-group" id="furni-color-btns">
+            <button class="prop-btn active" data-furnicolor="green">Forest</button>
+            <button class="prop-btn" data-furnicolor="amber">Amber</button>
+            <button class="prop-btn" data-furnicolor="slate">Slate</button>
+            <button class="prop-btn" data-furnicolor="rose">Rose</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- THE LIVE FURNI PAGE -->
+      <div class="furni-outer" id="furni-outer">
+
+        <!-- NAVBAR -->
+        <nav class="furni-nav">
+          <div class="furni-logo">Furni</div>
+          <ul class="furni-nav-links">
+            <li><a href="#" class="furni-nav-active">Home</a></li>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Contact Us</a></li>
+          </ul>
+          <div class="furni-nav-icons">
+            <span class="furni-nav-icon">👤</span>
+            <span class="furni-nav-icon">🛒</span>
+          </div>
+        </nav>
+
+        <!-- HERO -->
+        <section class="furni-hero" id="furni-hero">
+          <div class="furni-hero-text">
+            <h1 class="furni-hero-title">Modern Interior<br>Design Studio</h1>
+            <p class="furni-hero-desc">There are many variations of passages of Lorem Ipsum available,
+              but the majority have suffered alteration in some form.</p>
+            <div class="furni-hero-btns">
+              <button class="furni-btn-primary">Shop Now</button>
+              <button class="furni-btn-outline">Explore</button>
+            </div>
+          </div>
+          <div class="furni-hero-img">
+            <div class="furni-sofa-wrap">
+              <div class="furni-sofa">
+                <div class="furni-sofa-back"></div>
+                <div class="furni-sofa-seat"></div>
+                <div class="furni-sofa-arm furni-sofa-arm-l"></div>
+                <div class="furni-sofa-arm furni-sofa-arm-r"></div>
+                <div class="furni-sofa-leg furni-sofa-leg-l"></div>
+                <div class="furni-sofa-leg furni-sofa-leg-r"></div>
+                <div class="furni-cushion furni-cushion-1"></div>
+                <div class="furni-cushion furni-cushion-2"></div>
+              </div>
+              <div class="furni-dots-bg"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PRODUCTS SECTION -->
+        <section class="furni-products" id="furni-products">
+          <div class="furni-products-left">
+            <h2 class="furni-section-title">Crafted with<br>excellent material.</h2>
+            <p class="furni-section-desc">There are many variations of passages of Lorem Ipsum available,
+              but the majority have suffered alteration.</p>
+            <button class="furni-btn-primary">Explore</button>
+          </div>
+          <div class="furni-products-grid" id="furni-products-grid">
+            <div class="furni-prod-card furni-prod-featured">
+              <div class="furni-prod-img">
+                <div class="furni-chair furni-chair-round"></div>
+              </div>
+              <div class="furni-prod-info">
+                <p class="furni-prod-name">Nordic Chair</p>
+                <p class="furni-prod-price">$50.00</p>
+              </div>
+              <button class="furni-cart-btn">＋</button>
+            </div>
+            <div class="furni-prod-card">
+              <div class="furni-prod-img">
+                <div class="furni-chair furni-chair-modern"></div>
+              </div>
+              <div class="furni-prod-info">
+                <p class="furni-prod-name">Havex Arm Chair</p>
+                <p class="furni-prod-price">$75.00</p>
+              </div>
+            </div>
+            <div class="furni-prod-card">
+              <div class="furni-prod-img">
+                <div class="furni-chair furni-chair-lounge"></div>
+              </div>
+              <div class="furni-prod-info">
+                <p class="furni-prod-name">Ergonomic Chair</p>
+                <p class="furni-prod-price">$43.00</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- WHY CHOOSE US -->
+        <section class="furni-features" id="furni-features">
+          <div class="furni-features-text">
+            <h2 class="furni-section-title">Why Choose Us</h2>
+            <p class="furni-section-desc">There are many variations of passages of Lorem Ipsum available,
+              but the majority have suffered alteration in some form.</p>
+            <div class="furni-feat-dot"></div>
+          </div>
+          <div class="furni-features-grid">
+            <div class="furni-feat-card">
+              <div class="furni-feat-icon">🚚</div>
+              <h4>Fast &amp; Free Shipping</h4>
+              <p>There are many variations of passages of Lorem Ipsum available, but the majority have suffered.</p>
+            </div>
+            <div class="furni-feat-card">
+              <div class="furni-feat-icon">🛍️</div>
+              <h4>Easy to Shop</h4>
+              <p>There are many variations of passages of Lorem Ipsum available, but the majority have suffered.</p>
+            </div>
+            <div class="furni-feat-card">
+              <div class="furni-feat-icon">🎧</div>
+              <h4>24/7 Support</h4>
+              <p>There are many variations of passages of Lorem Ipsum available, but the majority have suffered.</p>
+            </div>
+            <div class="furni-feat-card">
+              <div class="furni-feat-icon">↩️</div>
+              <h4>Hassle Free Returns</h4>
+              <p>There are many variations of passages of Lorem Ipsum available, but the majority have suffered.</p>
+            </div>
+          </div>
+          <div class="furni-features-img">
+            <div class="furni-room-mock"></div>
+          </div>
+        </section>
+
+        <!-- SPLIT SECTION -->
+        <section class="furni-split" id="furni-split">
+          <div class="furni-split-imgs">
+            <div class="furni-split-img furni-split-img-1"></div>
+            <div class="furni-split-img furni-split-img-2"></div>
+            <div class="furni-dots-grid"></div>
+          </div>
+          <div class="furni-split-text">
+            <h2 class="furni-section-title">We Help You Make<br>Modern Interior Design</h2>
+            <p class="furni-section-desc">There are many variations of passages of Lorem Ipsum available,
+              but the majority have suffered alteration in some form, by injected humour.</p>
+            <ul class="furni-split-list">
+              <li><span class="furni-check">✓</span> Ridus ommolore veruptatem vel ius.</li>
+              <li><span class="furni-check">✓</span> Udiom consequatia aliquid distinctio.</li>
+              <li><span class="furni-check">✓</span> Veritatis quis autemnessun sentes.</li>
+              <li><span class="furni-check">✓</span> Ratione aliquid distinctio rem sit.</li>
+            </ul>
+            <button class="furni-btn-primary">Explore</button>
+          </div>
+        </section>
+
+        <!-- FURNI FOOTER -->
+        <footer class="furni-footer">
+          <div class="furni-footer-grid">
+            <div class="furni-footer-brand">
+              <div class="furni-footer-logo">Furni</div>
+              <p class="furni-footer-desc">Subscribe to get the latest news, updates and special offers delivered
+                directly in your inbox.</p>
+              <div class="furni-subscribe-row">
+                <input class="furni-email-input" type="email" placeholder="Enter your email" />
+                <button class="furni-btn-primary furni-sub-btn">Subscribe</button>
+              </div>
+            </div>
+            <div class="furni-footer-col">
+              <h5>Browse</h5>
+              <ul>
+                <li>Furniture</li>
+                <li>Chairs</li>
+                <li>Tables</li>
+                <li>Sofas</li>
+                <li>Lighting</li>
+              </ul>
+            </div>
+            <div class="furni-footer-col">
+              <h5>Support</h5>
+              <ul>
+                <li>FAQs</li>
+                <li>Track Order</li>
+                <li>Returns</li>
+                <li>Warranty</li>
+                <li>Contact</li>
+              </ul>
+            </div>
+            <div class="furni-footer-col">
+              <h5>Connect</h5>
+              <div class="furni-socials">
+                <span>𝕏</span><span>ⓕ</span><span>📸</span><span>in</span>
+              </div>
+              <p class="furni-copy">©2025 Furni. All rights reserved.</p>
+            </div>
+          </div>
+        </footer>
+
+      </div><!-- end furni-outer -->
+
+      <!-- CODE BREAKDOWN TABS -->
+      <div class="gallery-code-breakdown" style="margin-top:20px;">
+        <div class="breakdown-tabs" id="furni-tabs">
+          <button class="breakdown-tab active" data-furnitab="hero">Hero Layout</button>
+          <button class="breakdown-tab" data-furnitab="products">Product Grid</button>
+          <button class="breakdown-tab" data-furnitab="features">Features Grid</button>
+          <button class="breakdown-tab" data-furnitab="split">Split Section</button>
+          <button class="breakdown-tab" data-furnitab="footer">Grid Footer</button>
+        </div>
+
+        <div class="breakdown-panel active" id="furnitab-hero">
+          <div class="code-display">
+            <pre><code>/* ① Hero — 2-column CSS Grid */
+
+.furni-outer {
+  font-family: 'Inter', sans-serif;
+  background: #fff;
+  overflow: hidden;
+}
+
+/* Flexbox navbar */
+.furni-nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 16px 48px;
+  background: #fff;
+  border-bottom: 1px solid #f0f0f0;
+}
+.furni-nav-links {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+  margin: 0 auto; /* center the links */
+  padding: 0;
+}
+.furni-nav-icons {
+  display: flex;
+  gap: 16px;
+  margin-left: auto;
+}
+
+/* Hero: 2-column Grid — text | imagery */
+.furni-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 32px;
+  padding: 60px 48px;
+  background: var(--furni-accent);   /* dark green */
+  color: #fff;
+  min-height: 340px;
+}
+
+/* On mobile: stack */
+@media (max-width: 768px) {
+  .furni-hero { grid-template-columns: 1fr; }
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="breakdown-panel" id="furnitab-products">
+          <div class="code-display">
+            <pre><code>/* ② Products — side text + auto-fit card grid */
+
+.furni-products {
+  display: grid;
+  grid-template-columns: 280px 1fr;   /* fixed text | fluid cards */
+  gap: 40px;
+  padding: 60px 48px;
+  align-items: center;
+}
+
+/* The card grid column uses auto-fill */
+.furni-products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: end;   /* cards align to bottom — featured card is taller */
+}
+
+/* Featured (center) card: visually elevated */
+.furni-prod-featured {
+  transform: translateY(-16px);   /* lifts above siblings */
+  box-shadow: 0 20px 48px rgba(0,0,0,0.12);
+  position: relative;
+}
+
+/* Product card base */
+.furni-prod-card {
+  background: #f9f9f9;
+  border-radius: 12px;
+  padding: 16px;
+  border: 1px solid #efefef;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.furni-prod-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.09);
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="breakdown-panel" id="furnitab-features">
+          <div class="code-display">
+            <pre><code>/* ③ Features — text + 4-col grid + image */
+
+/* Outer: 3 columns (text, grid, image) */
+.furni-features {
+  display: grid;
+  grid-template-columns: 280px 1fr 260px;
+  gap: 40px;
+  padding: 60px 48px;
+  background: #f9f7f4;
+  align-items: start;
+}
+
+/* The 4-column features grid */
+.furni-features-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2×2 on this width */
+  gap: 20px;
+}
+
+/* Feature card */
+.furni-feat-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid #efefef;
+  transition: box-shadow 0.25s;
+}
+.furni-feat-card:hover {
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+.furni-feat-icon {
+  font-size: 1.6rem;
+  margin-bottom: 10px;
+}
+
+.furni-feat-card h4 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #222;
+  margin: 0 0 6px;
+}
+
+.furni-feat-card p {
+  font-size: 0.75rem;
+  color: #888;
+  line-height: 1.6;
+  margin: 0;
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="breakdown-panel" id="furnitab-split">
+          <div class="code-display">
+            <pre><code>/* ④ Split Section — image mosaic + text */
+
+/* 2-column: images | text */
+.furni-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  padding: 60px 48px;
+  align-items: center;
+}
+
+/* Image mosaic: 2 photos overlapping */
+.furni-split-imgs {
+  position: relative;
+  height: 280px;
+}
+.furni-split-img {
+  position: absolute;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Big image: left, full height */
+.furni-split-img-1 {
+  width: 58%;
+  height: 100%;
+  left: 0; top: 0;
+}
+
+/* Small image: right, floating */
+.furni-split-img-2 {
+  width: 44%;
+  height: 65%;
+  right: 0;
+  bottom: 0;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.15);
+}
+
+/* Checklist */
+.furni-split-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 16px 0 24px;
+}
+.furni-check {
+  display: inline-flex;
+  width: 18px; height: 18px;
+  background: var(--furni-accent);
+  color: #fff;
+  border-radius: 50%;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6rem;
+  font-weight: 800;
+  margin-right: 8px;
+  flex-shrink: 0;
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="breakdown-panel" id="furnitab-footer">
+          <div class="code-display">
+            <pre><code>/* ⑤ Grid Footer — brand + 3 columns */
+
+.furni-footer {
+  background: #1a1a2e;
+  padding: 48px;
+}
+
+/* 4-column grid: wide brand | 3 equal link cols */
+.furni-footer-grid {
+  display: grid;
+  grid-template-columns: 2fr repeat(3, 1fr);
+  gap: 40px;
+  align-items: start;
+}
+
+/* Brand column: email subscribe form */
+.furni-subscribe-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+.furni-email-input {
+  flex: 1;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 6px;
+  padding: 9px 14px;
+  color: #fff;
+  font-size: 0.8rem;
+  outline: none;
+}
+
+/* Column headings */
+.furni-footer-col h5 {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  margin: 0 0 14px;
+}
+
+/* Link lists */
+.furni-footer-col ul {
+  list-style: none;
+  padding: 0; margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.furni-footer-col li {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.5);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.furni-footer-col li:hover { color: #fff; }
+
+/* Responsive: 2-column on mobile */
+@media (max-width: 700px) {
+  .furni-footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}</code></pre>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end furni lesson -->
+
+  </section>
+
+
+
+
+
+
+
+
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">Dev<span class="logo-accent">Layout</span> Academy</span>
+      </div>
+      <p class="footer-tagline">Master CSS layout by building real-world projects.</p>
+      <p class="footer-copy">Built with pure HTML, CSS &amp; JavaScript · <span id="footer-year"></span></p>
+    </div>
+  </footer>
+
+  <!-- ===== TOAST ===== -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script22.js"></script>
+</body>
+
+</html>

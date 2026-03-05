@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>CSS Animation Bible – Abigail</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="academy.css">
+</head>
+
+<body>
+
+    <nav class="main-nav" id="main-nav"></nav>
+
+    <header class="hero">
+        <h1>🎨 CSS <span class="grad">Animation</span> Bible</h1>
+        <p class="sub">Real-world examples + live demos + code — all in one place</p>
+    </header>
+
+    <main>
+
+        <!-- ① TRANSITIONS -->
+        <section class="sec">
+            <h2 class="sec-title">① CSS Transitions</h2>
+            <p class="sec-desc">Smooth property changes on hover or interaction</p>
+            <div class="grid">
+
+                <div class="card">
+                    <div class="head"><span class="tag">ease</span><span class="badge">🧭 Navbar link</span></div>
+                    <div class="demo">
+                        <div class="box t-ease">Hover →</div>
+                    </div>
+                    <pre class="code">.nav-link {
+  transition: color .4s ease;
+}
+.nav-link:hover { color: #a78bfa; }</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">linear</span><span class="badge">📊 Progress bar</span></div>
+                    <div class="demo">
+                        <div class="box t-linear">Hover →</div>
+                    </div>
+                    <pre class="code">.bar {
+  transition: width .8s linear;
+}
+.bar:hover { width: 100%; }</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">ease-in</span><span class="badge">🚪 Modal close</span></div>
+                    <div class="demo">
+                        <div class="box t-easein">Hover →</div>
+                    </div>
+                    <pre class="code">.modal {
+  transition: opacity .5s ease-in;
+}
+.modal.hide { opacity: 0; }</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">ease-out</span><span class="badge">📋 Dropdown open</span></div>
+                    <div class="demo">
+                        <div class="box t-easeout">Hover →</div>
+                    </div>
+                    <pre class="code">.dropdown {
+  transition: transform .4s ease-out;
+}
+.dropdown.open { transform: translateY(0); }</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">ease-in-out</span><span class="badge">🗂 Accordion</span></div>
+                    <div class="demo">
+                        <div class="box t-easeinout">Hover →</div>
+                    </div>
+                    <pre class="code">.panel {
+  transition: height .5s ease-in-out;
+}
+.panel.open { height: 200px; }</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">cubic-bezier</span><span class="badge">🛒 Spring button</span>
+                    </div>
+                    <div class="demo">
+                        <div class="box t-cubic">Hover →</div>
+                    </div>
+                    <pre class="code">.btn {
+  transition: transform .4s
+    cubic-bezier(.34,1.56,.64,1);
+}
+.btn:hover { transform: scale(1.15); }</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">steps()</span><span class="badge">🎮 Sprite walk</span></div>
+                    <div class="demo">
+                        <div class="box t-steps">Hover →</div>
+                    </div>
+                    <pre class="code">.sprite {
+  transition: background-pos
+    .6s steps(6, end);
+}</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">delay</span><span class="badge">💬 Tooltip</span></div>
+                    <div class="demo">
+                        <div class="box t-delay">Hover →</div>
+                    </div>
+                    <pre class="code">.tooltip {
+  opacity: 0;
+  transition: opacity .3s ease .5s;
+}
+.target:hover .tooltip { opacity: 1; }</pre>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ② 2D TRANSFORMS -->
+        <section class="sec">
+            <h2 class="sec-title">② 2D Transforms</h2>
+            <p class="sec-desc">Move, scale, rotate and skew elements in 2D space</p>
+            <div class="grid">
+
+                <div class="card">
+                    <div class="head"><span class="tag">translateX</span><span class="badge">🔔 Slide
+                            notification</span></div>
+                    <div class="demo">
+                        <div class="box tr-tx">→</div>
+                    </div>
+                    <pre class="code">.toast {
+  transform: translateX(-120%);
+}
+.toast.show { transform: translateX(0); }</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">translateY</span><span class="badge">📝 Float label</span></div>
+                    <div class="demo">
+                        <div class="box tr-ty">↓</div>
+                    </div>
+                    <pre class="code">.label {
+  transform: translateY(0);
+  transition: .3s;
+}
+input:focus ~ .label {
+  transform: translateY(-20px);
+}</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">scale</span><span class="badge">🖼 Gallery zoom</span></div>
+                    <div class="demo">
+                        <div class="box tr-scale">⤢</div>
+                    </div>
+                    <pre class="code">.gallery-img {
+  transition: transform .3s;
+}
+.gallery-img:hover {
+  transform: scale(1.08);
+}</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">scaleX</span><span class="badge">📈 Bar chart fill</span></div>
+                    <div class="demo">
+                        <div class="box tr-scalex">↔</div>
+                    </div>
+                    <pre class="code">.bar-fill {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .6s ease;
+}
+.bar-fill.active { transform: scaleX(1); }</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">rotate</span><span class="badge">⚙️ Settings icon</span></div>
+                    <div class="demo">
+                        <div class="box tr-rotate">↻</div>
+                    </div>
+                    <pre class="code">.settings-icon {
+  transition: transform .5s;
+}
+.settings-icon:hover {
+  transform: rotate(90deg);
+}</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">skewX</span><span class="badge">🏷 Sale banner</span></div>
+                    <div class="demo">
+                        <div class="box tr-skewx">▱</div>
+                    </div>
+                    <pre class="code">.badge-sale {
+  transform: skewX(-15deg);
+  background: #f472b6;
+  padding: 4px 16px;
+}</pre>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ③ 3D TRANSFORMS -->
+        <section class="sec">
+            <h2 class="sec-title">③ 3D Transforms</h2>
+            <p class="sec-desc">Depth, perspective and spatial rotation for modern UIs</p>
+            <div class="grid">
+
+                <div class="card">
+                    <div class="head"><span class="tag">rotateX</span><span class="badge">📖 Page turn</span></div>
+                    <div class="demo">
+                        <div class="box tr-rotatex">Flip X</div>
+                    </div>
+                    <pre class="code">.page {
+  transition: transform .6s;
+  transform-origin: top;
+}
+.page:hover {
+  transform: perspective(400px) rotateX(30deg);
+}</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">rotateY</span><span class="badge">💳 Flip card</span></div>
+                    <div class="demo">
+                        <div class="box tr-rotatey">Flip Y</div>
+                    </div>
+                    <pre class="code">.card-inner {
+  transform-style: preserve-3d;
+  transition: transform .7s;
+}
+.card:hover .card-inner {
+  transform: rotateY(180deg);
+}</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">3D Flip Card</span><span class="badge">🃏 Flashcard app</span>
+                    </div>
+                    <div class="demo">
+                        <div class="flip-card">
+                            <div class="flip-inner">
+                                <div class="flip-front">FRONT</div>
+                                <div class="flip-back">BACK ✓</div>
+                            </div>
+                        </div>
+                    </div>
+                    <pre class="code">.flip-front, .flip-back {
+  backface-visibility: hidden;
+}
+.flip-back {
+  transform: rotateY(180deg);
+}</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">perspective tilt</span><span class="badge">🎯 Hero card</span>
+                    </div>
+                    <div class="demo">
+                        <div class="box tr-perspective">Deep</div>
+                    </div>
+                    <pre class="code">.hero-card:hover {
+  transform:
+    perspective(600px)
+    rotateX(8deg) rotateY(8deg);
+}</pre>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ④ SLIDE ANIMATIONS -->
+        <section class="sec">
+            <h2 class="sec-title">④ Slide Animations</h2>
+            <p class="sec-desc">Directional entrance and exit with @keyframes</p>
+            <div class="grid">
+
+                <div class="card">
+                    <div class="head"><span class="tag">slide-right</span><span class="badge">📂 Sidebar open</span>
+                    </div>
+                    <div class="demo">
+                        <div class="anim-box a-slide-right">→ Sidebar</div>
+                    </div>
+                    <pre class="code">@keyframes slideRight {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(0); }
+}
+.sidebar { animation: slideRight .4s ease; }</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">slide-left</span><span class="badge">🗑 Swipe dismiss</span>
+                    </div>
+                    <div class="demo">
+                        <div class="anim-box a-slide-left">← Dismiss</div>
+                    </div>
+                    <pre class="code">@keyframes slideLeft {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+.notification { animation: slideLeft .4s; }</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">slide-up</span><span class="badge">📱 Bottom sheet</span></div>
+                    <div class="demo">
+                        <div class="anim-box a-slide-up">↑ Sheet</div>
+                    </div>
+                    <pre class="code">@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+.sheet { animation: slideUp .5s ease-out; }</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">slide-down</span><span class="badge">📋 Dropdown menu</span>
+                    </div>
+                    <div class="demo">
+                        <div class="anim-box a-slide-down">↓ Menu</div>
+                    </div>
+                    <pre class="code">@keyframes slideDown {
+  from { transform: translateY(-20px); opacity:0; }
+  to   { transform: translateY(0); opacity:1; }
+}
+.menu { animation: slideDown .3s ease-out; }</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">hover slide →</span><span class="badge">🚀 CTA button</span>
+                    </div>
+                    <div class="demo">
+                        <div class="anim-box hover-slide">Buy Now →</div>
+                    </div>
+                    <pre class="code">.cta-btn {
+  transition: transform .4s
+    cubic-bezier(.34,1.56,.64,1);
+}
+.cta-btn:hover { transform: translateX(8px); }</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">bounce slide</span><span class="badge">🔔 Toast</span></div>
+                    <div class="demo">
+                        <div class="anim-box a-bounce-slide">Toast!</div>
+                    </div>
+                    <pre class="code">@keyframes bounceSlide {
+  0%  { transform: translateX(-80px); }
+  60% { transform: translateX(12px); }
+  100%{ transform: translateX(0); }
+}
+.toast { animation: bounceSlide .6s; }</pre>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ⑤ FADE -->
+        <section class="sec">
+            <h2 class="sec-title">⑤ Fade Animations</h2>
+            <p class="sec-desc">Opacity-based show and hide effects</p>
+            <div class="grid">
+
+                <div class="card">
+                    <div class="head"><span class="tag">fadeIn</span><span class="badge">🪟 Modal open</span></div>
+                    <div class="demo">
+                        <div class="anim-box a-fadein">Modal</div>
+                    </div>
+                    <pre class="code">@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.modal { animation: fadeIn .4s ease; }</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">fade + up</span><span class="badge">🃏 Scroll reveal</span>
+                    </div>
+                    <div class="demo">
+                        <div class="anim-box a-fadeup">↑ Reveal</div>
+                    </div>
+                    <pre class="code">@keyframes fadeUp {
+  from { opacity:0; transform:translateY(30px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.card { animation: fadeUp .6s ease both; }</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">pulse fade</span><span class="badge">🔴 Unread badge</span>
+                    </div>
+                    <div class="demo">
+                        <div class="anim-box a-pulsefade">● Badge</div>
+                    </div>
+                    <pre class="code">@keyframes pulseFade {
+  0%,100% { opacity: 1; }
+  50%      { opacity: 0.2; }
+}
+.badge { animation: pulseFade 1.5s infinite; }</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">blink</span><span class="badge">⏺ Recording dot</span></div>
+                    <div class="demo">
+                        <div class="anim-box a-blink">● REC</div>
+                    </div>
+                    <pre class="code">@keyframes blink {
+  50% { opacity: 0; }
+}
+.rec-dot {
+  animation: blink 1s step-end infinite;
+}</pre>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ⑥ SCALE -->
+        <section class="sec">
+            <h2 class="sec-title">⑥ Scale &amp; Zoom</h2>
+            <p class="sec-desc">Growing, shrinking and attention-grabbing effects</p>
+            <div class="grid">
+
+                <div class="card">
+                    <div class="head"><span class="tag">zoom in</span><span class="badge">🖼 Image lightbox</span></div>
+                    <div class="demo">
+                        <div class="anim-box a-zoomin">Zoom</div>
+                    </div>
+                    <pre class="code">@keyframes zoomIn {
+  from { transform:scale(.5); opacity:0; }
+  to   { transform:scale(1);  opacity:1; }
+}
+.lightbox { animation: zoomIn .4s ease; }</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">heartbeat</span><span class="badge">❤️ Like button</span></div>
+                    <div class="demo">
+                        <div class="anim-box a-heartbeat">❤️</div>
+                    </div>
+                    <pre class="code">@keyframes heartbeat {
+  0%,100% { transform: scale(1); }
+  14%,42% { transform: scale(1.3); }
+}
+.like-btn.liked {
+  animation: heartbeat .8s ease;
+}</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">rubber band</span><span class="badge">⚠️ Form error</span></div>
+                    <div class="demo">
+                        <div class="anim-box a-rubber">Error!</div>
+                    </div>
+                    <pre class="code">@keyframes rubber {
+  30% { transform: scaleX(1.4) scaleY(.7); }
+  60% { transform: scaleX(.8) scaleY(1.2); }
+}
+.input.error { animation: rubber .6s; }</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">pop</span><span class="badge">✅ Success check</span></div>
+                    <div class="demo">
+                        <div class="anim-box a-pop">✓ Done</div>
+                    </div>
+                    <pre class="code">@keyframes pop {
+  0%  { transform: scale(0); }
+  70% { transform: scale(1.2); }
+  100%{ transform: scale(1); }
+}
+.success-icon { animation: pop .5s ease; }</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">hover grow</span><span class="badge">👤 Avatar hover</span>
+                    </div>
+                    <div class="demo">
+                        <div class="anim-box hover-grow">Avatar</div>
+                    </div>
+                    <pre class="code">.avatar {
+  transition: transform .3s
+    cubic-bezier(.34,1.56,.64,1);
+}
+.avatar:hover { transform: scale(1.15); }</pre>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ⑦ ROTATE -->
+        <section class="sec">
+            <h2 class="sec-title">⑦ Rotate &amp; Spin</h2>
+            <p class="sec-desc">Rotational animations for icons, loaders and accents</p>
+            <div class="grid">
+
+                <div class="card">
+                    <div class="head"><span class="tag">spin ∞</span><span class="badge">⏳ Loading state</span></div>
+                    <div class="demo">
+                        <div class="anim-box a-spin">⚙️</div>
+                    </div>
+                    <pre class="code">@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.spinner {
+  animation: spin 1s linear infinite;
+}</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">swing</span><span class="badge">🔔 Notification bell</span>
+                    </div>
+                    <div class="demo">
+                        <div class="anim-box a-swing">🔔</div>
+                    </div>
+                    <pre class="code">@keyframes swing {
+  0%,100% { transform: rotate(-15deg); }
+  50%      { transform: rotate(15deg); }
+}
+.bell { animation: swing 1s ease infinite; }</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">wobble</span><span class="badge">❌ Wrong input</span></div>
+                    <div class="demo">
+                        <div class="anim-box a-wobble">Wrong!</div>
+                    </div>
+                    <pre class="code">@keyframes wobble {
+  25%  { transform: translateX(-10px) rotate(-5deg); }
+  75%  { transform: translateX(10px) rotate(5deg); }
+}
+.invalid { animation: wobble .6s; }</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">hover spin</span><span class="badge">⚙️ Settings icon</span>
+                    </div>
+                    <div class="demo">
+                        <div class="anim-box hover-spin">⚙️</div>
+                    </div>
+                    <pre class="code">.gear-icon {
+  transition: transform .5s ease;
+}
+.gear-icon:hover {
+  transform: rotate(180deg);
+}</pre>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ⑧ BOUNCE -->
+        <section class="sec">
+            <h2 class="sec-title">⑧ Bounce &amp; Spring</h2>
+            <p class="sec-desc">Playful physics-based motion</p>
+            <div class="grid">
+
+                <div class="card">
+                    <div class="head"><span class="tag">bounce ∞</span><span class="badge">⬇ Scroll hint</span></div>
+                    <div class="demo">
+                        <div class="anim-box a-bounce">↓</div>
+                    </div>
+                    <pre class="code">@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  40%     { transform: translateY(-20px); }
+  60%     { transform: translateY(-8px); }
+}
+.scroll-arrow { animation: bounce 1.4s infinite; }</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">float</span><span class="badge">🪁 Hero illustration</span>
+                    </div>
+                    <div class="demo">
+                        <div class="anim-box a-float">🪁 Float</div>
+                    </div>
+                    <pre class="code">@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50%     { transform: translateY(-14px); }
+}
+.hero-img { animation: float 3s ease-in-out infinite; }</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">shake</span><span class="badge">🔐 Wrong password</span></div>
+                    <div class="demo">
+                        <div class="anim-box a-shake">Wrong!</div>
+                    </div>
+                    <pre class="code">@keyframes shake {
+  20%,60% { transform: translateX(-8px); }
+  40%,80% { transform: translateX(8px); }
+}
+.login-form.error { animation: shake .5s; }</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">jello</span><span class="badge">🍮 Validation</span></div>
+                    <div class="demo">
+                        <div class="anim-box a-jello">Jello!</div>
+                    </div>
+                    <pre class="code">@keyframes jello {
+  30% { transform: skewX(-12deg) skewY(-12deg); }
+  50% { transform: skewX(6deg) skewY(6deg); }
+}
+.field.invalid { animation: jello .8s; }</pre>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ⑨ COLOR -->
+        <section class="sec">
+            <h2 class="sec-title">⑨ Color &amp; Gradient Animations</h2>
+            <p class="sec-desc">Animated backgrounds, hues and glows</p>
+            <div class="grid">
+
+                <div class="card">
+                    <div class="head"><span class="tag">gradient shift</span><span class="badge">🌅 Hero
+                            background</span></div>
+                    <div class="demo">
+                        <div class="anim-box a-grad">Hero BG</div>
+                    </div>
+                    <pre class="code">@keyframes gradShift {
+  0%,100% { background-position: 0% 50%; }
+  50%     { background-position: 100% 50%; }
+}
+.hero {
+  background: linear-gradient(270deg, #a78bfa, #f472b6);
+  background-size: 400%;
+  animation: gradShift 5s ease infinite;
+}</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">neon glow</span><span class="badge">🎮 Gaming CTA</span></div>
+                    <div class="demo">
+                        <div class="anim-box a-neon">⚡ PLAY</div>
+                    </div>
+                    <pre class="code">@keyframes neonGlow {
+  50% {
+    box-shadow: 0 0 30px #a78bfa,
+                0 0 60px #f472b6;
+  }
+}
+.play-btn { animation: neonGlow 1.5s infinite; }</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">color cycle</span><span class="badge">🟢 Live status</span>
+                    </div>
+                    <div class="demo">
+                        <div class="anim-box a-color">● Live</div>
+                    </div>
+                    <pre class="code">@keyframes colorCycle {
+  0%  { background: #34d399; }
+  50% { background: #60a5fa; }
+  100%{ background: #34d399; }
+}
+.status-dot { animation: colorCycle 2s infinite; }</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">aurora</span><span class="badge">🎨 Agency banner</span></div>
+                    <div class="demo">
+                        <div class="anim-box a-aurora">Aurora</div>
+                    </div>
+                    <pre class="code">@keyframes aurora {
+  0%,100% { background-position: 0% 50%; }
+  50%     { background-position: 100% 50%; }
+}
+.banner {
+  background: linear-gradient(120deg,
+    #f472b6, #a78bfa, #60a5fa, #34d399);
+  background-size: 400%;
+  animation: aurora 6s ease infinite;
+}</pre>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ⑩ TEXT -->
+        <section class="sec">
+            <h2 class="sec-title">⑩ Text Animations</h2>
+            <p class="sec-desc">Typewriter, wave, shimmer, glitch and more</p>
+            <div class="grid">
+
+                <div class="card wide">
+                    <div class="head"><span class="tag">typewriter</span><span class="badge">🖥 Hero headline</span>
+                    </div>
+                    <div class="demo">
+                        <div class="typewriter">Hello, I am Abigail!</div>
+                    </div>
+                    <pre class="code">@keyframes typewrite {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+.headline {
+  overflow: hidden; white-space: nowrap;
+  border-right: 2px solid #a78bfa;
+  animation: typewrite 3s steps(20) infinite;
+}</pre>
+                </div>
+
+                <div class="card wide">
+                    <div class="head"><span class="tag">wave text</span><span class="badge">🎉 Celebration</span></div>
+                    <div class="demo">
+                        <div class="wave-text">
+                            <span style="--i:0">W</span><span style="--i:1">a</span>
+                            <span style="--i:2">v</span><span style="--i:3">e</span>
+                            <span style="--i:4"> </span><span style="--i:5">T</span>
+                            <span style="--i:6">e</span><span style="--i:7">x</span>
+                            <span style="--i:8">t</span><span style="--i:9">!</span>
+                        </div>
+                    </div>
+                    <pre class="code">@keyframes waveChar {
+  0%,100% { transform: translateY(0); }
+  50%     { transform: translateY(-12px); }
+}
+span { animation: waveChar 1.2s ease infinite;
+       animation-delay: calc(var(--i) * .08s); }</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">gradient text</span><span class="badge">✨ Brand logo</span>
+                    </div>
+                    <div class="demo">
+                        <div class="text-demo grad-text">✨ Premium</div>
+                    </div>
+                    <pre class="code">.logo {
+  background: linear-gradient(135deg,
+    #a78bfa, #60a5fa, #f472b6);
+  background-size: 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shineMove 2s linear infinite;
+}</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">shimmer</span><span class="badge">🥇 Gold badge</span></div>
+                    <div class="demo">
+                        <div class="text-demo shimmer-text">✦ GOLD ✦</div>
+                    </div>
+                    <pre class="code">@keyframes shimmer {
+  0%   { background-position: 100%; }
+  100% { background-position: -100%; }
+}
+.gold-badge {
+  background: linear-gradient(90deg,
+    #888, #fff 50%, #888);
+  background-size: 300%;
+  animation: shimmer 2s linear infinite;
+}</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">glitch</span><span class="badge">🤖 Cyber / Tech UI</span></div>
+                    <div class="demo">
+                        <div class="text-demo glitch" data-text="GLITCH">GLITCH</div>
+                    </div>
+                    <pre class="code">.glitch::before {
+  content: attr(data-text);
+  color: #f472b6;
+  animation: glitch1 2s infinite;
+}
+.glitch::after {
+  color: #60a5fa;
+  animation: glitch2 2s infinite;
+}</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">letter-spacing</span><span class="badge">🎬 Cinematic
+                            reveal</span></div>
+                    <div class="demo">
+                        <div class="text-demo a-letterspacing">EXPAND</div>
+                    </div>
+                    <pre class="code">@keyframes expandLetters {
+  0%,100% { letter-spacing: 0px; }
+  50%     { letter-spacing: 14px; }
+}
+.title {
+  animation: expandLetters 2.5s ease-in-out infinite;
+}</pre>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ⑪ FILTERS -->
+        <section class="sec">
+            <h2 class="sec-title">⑪ CSS Filters</h2>
+            <p class="sec-desc">Visual effects applied directly via CSS — hover to see</p>
+            <div class="grid">
+
+                <div class="card">
+                    <div class="head"><span class="tag">blur</span><span class="badge">🪟 Frosted glass</span></div>
+                    <div class="demo">
+                        <div class="filter-box f-blur">Blur</div>
+                    </div>
+                    <pre class="code">.glass-header {
+  backdrop-filter: blur(12px);
+  background: rgba(255,255,255,.1);
+}
+/* Or on hover: */
+.img:hover { filter: blur(4px); }</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">brightness</span><span class="badge">💡 Image hover</span></div>
+                    <div class="demo">
+                        <div class="filter-box f-bright">Bright</div>
+                    </div>
+                    <pre class="code">.product-img {
+  transition: filter .3s;
+}
+.product-img:hover {
+  filter: brightness(1.3);
+}</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">grayscale</span><span class="badge">🚫 Disabled state</span>
+                    </div>
+                    <div class="demo">
+                        <div class="filter-box f-grayscale">Gray</div>
+                    </div>
+                    <pre class="code">.team-photo {
+  filter: grayscale(1);
+  transition: filter .4s;
+}
+.team-photo:hover { filter: grayscale(0); }</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">sepia</span><span class="badge">📷 Vintage photo</span></div>
+                    <div class="demo">
+                        <div class="filter-box f-sepia">Sepia</div>
+                    </div>
+                    <pre class="code">.vintage-gallery img {
+  filter: sepia(1) contrast(1.1);
+  transition: filter .4s;
+}
+.vintage-gallery img:hover {
+  filter: sepia(0);
+}</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">invert</span><span class="badge">🌙 Dark mode hint</span></div>
+                    <div class="demo">
+                        <div class="filter-box f-invert">Invert</div>
+                    </div>
+                    <pre class="code">.dark-mode img {
+  filter: invert(1) hue-rotate(180deg);
+}
+/* Useful for SVG icons too */</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">drop-shadow</span><span class="badge">✨ PNG logo glow</span>
+                    </div>
+                    <div class="demo">
+                        <div class="filter-box f-dropshadow">Glow</div>
+                    </div>
+                    <pre class="code">.logo-png {
+  transition: filter .3s;
+}
+.logo-png:hover {
+  filter:
+    drop-shadow(0 0 12px #a78bfa)
+    drop-shadow(0 0 24px #f472b6);
+}</pre>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ⑫ CLIP-PATH -->
+        <section class="sec">
+            <h2 class="sec-title">⑫ Clip-Path Shapes</h2>
+            <p class="sec-desc">Animate and reveal elements with clipping shapes</p>
+            <div class="grid">
+
+                <div class="card">
+                    <div class="head"><span class="tag">circle reveal</span><span class="badge">👤 Avatar reveal</span>
+                    </div>
+                    <div class="demo">
+                        <div class="clip-box c-circle">Avatar</div>
+                    </div>
+                    <pre class="code">.avatar {
+  clip-path: circle(0%);
+  transition: clip-path .5s ease;
+}
+.avatar.loaded { clip-path: circle(50%); }</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">wipe right</span><span class="badge">🎬 Hero reveal</span></div>
+                    <div class="demo">
+                        <div class="clip-box c-wipe">Wipe →</div>
+                    </div>
+                    <pre class="code">@keyframes wipe {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0% 0 0); }
+}
+.hero-img { animation: wipe .8s ease-out; }</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">morph shape</span><span class="badge">🫧 Blob background</span>
+                    </div>
+                    <div class="demo">
+                        <div class="clip-box c-morph">Blob</div>
+                    </div>
+                    <pre class="code">@keyframes morph {
+  0%,100% { clip-path: polygon(
+    25% 0%,75% 0%,100% 50%,75% 100%,
+    25% 100%,0% 50%); }
+  50% { clip-path: polygon(
+    0% 15%,50% 0%,100% 15%,
+    100% 85%,50% 100%,0% 85%); }
+}
+.blob { animation: morph 4s ease infinite; }</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">diamond</span><span class="badge">💎 Premium badge</span></div>
+                    <div class="demo">
+                        <div class="clip-box c-diamond">PRO</div>
+                    </div>
+                    <pre class="code">.pro-badge {
+  clip-path: polygon(
+    50% 0%, 100% 50%,
+    50% 100%, 0% 50%
+  );
+  background: linear-gradient(135deg,#a78bfa,#f472b6);
+}</pre>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ⑬ LOADERS -->
+        <section class="sec">
+            <h2 class="sec-title">⑬ Loaders &amp; Spinners</h2>
+            <p class="sec-desc">Pure CSS loading indicators for every UI state</p>
+            <div class="grid">
+
+                <div class="card">
+                    <div class="head"><span class="tag">ring spinner</span><span class="badge">⏳ API loading</span>
+                    </div>
+                    <div class="demo">
+                        <div class="loader loader-ring"></div>
+                    </div>
+                    <pre class="code">.spinner {
+  width: 40px; height: 40px;
+  border: 4px solid rgba(167,139,250,.2);
+  border-top-color: #a78bfa;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">dot bounce</span><span class="badge">💬 Typing indicator</span>
+                    </div>
+                    <div class="demo">
+                        <div class="loader-dots">
+                            <span></span><span></span><span></span>
+                        </div>
+                    </div>
+                    <pre class="code">.dot {
+  animation: dotBounce 1.2s ease infinite;
+}
+.dot:nth-child(2) { animation-delay: .2s; }
+.dot:nth-child(3) { animation-delay: .4s; }
+@keyframes dotBounce {
+  50% { transform: translateY(-18px); }
+}</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">bar wave</span><span class="badge">🎵 Music playing</span></div>
+                    <div class="demo">
+                        <div class="loader-bars">
+                            <span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                    </div>
+                    <pre class="code">@keyframes barWave {
+  0%,100% { transform: scaleY(1); }
+  50%     { transform: scaleY(0.3); }
+}
+.bar { animation: barWave 1.2s ease infinite;
+       animation-delay: calc(var(--i) * .1s); }</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">skeleton</span><span class="badge">📄 Content loading</span>
+                    </div>
+                    <div class="demo">
+                        <div style="display:flex;flex-direction:column;gap:8px">
+                            <div class="skeleton" style="width:130px;height:14px"></div>
+                            <div class="skeleton" style="width:100px;height:14px"></div>
+                            <div class="skeleton" style="width:120px;height:14px"></div>
+                        </div>
+                    </div>
+                    <pre class="code">@keyframes skeleton {
+  0%   { background-position: 100%; }
+  100% { background-position: -100%; }
+}
+.skeleton {
+  background: linear-gradient(90deg,
+    #1a1a2e 25%, #2a2a4e 50%, #1a1a2e 75%);
+  background-size: 200%;
+  animation: skeleton 1.5s infinite;
+}</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">progress bar</span><span class="badge">⬇ Download</span></div>
+                    <div class="demo">
+                        <div class="progress-wrap">
+                            <div class="progress-bar"></div>
+                        </div>
+                    </div>
+                    <pre class="code">@keyframes progress {
+  0%   { width: 0%; }
+  100% { width: 100%; }
+}
+.progress-fill {
+  animation: progress 2s ease-in-out infinite;
+  background: linear-gradient(90deg, #a78bfa, #f472b6);
+}</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">orbit</span><span class="badge">🌌 Space app</span></div>
+                    <div class="demo">
+                        <div class="loader-orbit">
+                            <div class="orbit-center"></div>
+                            <div class="orbit-moon"></div>
+                        </div>
+                    </div>
+                    <pre class="code">.orbit-moon {
+  position: absolute;
+  top: 0; left: 50%;
+  transform-origin: 0 22px;
+  animation: spin 1s linear infinite;
+}
+.orbit-center { /* planet */ }</pre>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ⑭ BACKGROUNDS -->
+        <section class="sec">
+            <h2 class="sec-title">⑭ Background Effects</h2>
+            <p class="sec-desc">Animated backgrounds that create atmosphere</p>
+            <div class="grid">
+
+                <div class="card">
+                    <div class="head"><span class="tag">animated gradient</span><span class="badge">🌅 Hero
+                            section</span></div>
+                    <div class="demo">
+                        <div class="bg-box bg-animgrad"></div>
+                    </div>
+                    <pre class="code">.hero {
+  background: linear-gradient(270deg,
+    #a78bfa, #60a5fa, #f472b6);
+  background-size: 600%;
+  animation: gradShift 5s ease infinite;
+}</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">moving stripes</span><span class="badge">🚧 Warning
+                            banner</span></div>
+                    <div class="demo">
+                        <div class="bg-box bg-stripes"></div>
+                    </div>
+                    <pre class="code">.warning {
+  background: repeating-linear-gradient(
+    45deg, #fbbf24 0px, #fbbf24 10px,
+    #000 10px, #000 20px);
+  animation: stripeMove 1s linear infinite;
+  background-size: 28px 28px;
+}</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">glassmorphism</span><span class="badge">💻 iOS-style card</span>
+                    </div>
+                    <div class="demo">
+                        <div class="bg-glass-wrap">
+                            <div class="bg-glass">Glass Card</div>
+                        </div>
+                    </div>
+                    <pre class="code">.glass-card {
+  background: rgba(255,255,255,.1);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 16px;
+}</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">radial pulse</span><span class="badge">📡 Radar / Sonar</span>
+                    </div>
+                    <div class="demo">
+                        <div class="bg-box bg-radpulse"></div>
+                    </div>
+                    <pre class="code">@keyframes radPulse {
+  0%,100% { background-size: 50% 50%; }
+  50%     { background-size: 100% 100%; }
+}
+.radar {
+  background: radial-gradient(
+    circle, #a78bfa, transparent);
+  animation: radPulse 2s ease-in-out infinite;
+}</pre>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ⑮ HOVER EFFECTS -->
+        <section class="sec">
+            <h2 class="sec-title">⑮ Hover &amp; Button Effects</h2>
+            <p class="sec-desc">Interactive hover effects for buttons, links and cards</p>
+            <div class="grid">
+
+                <div class="card">
+                    <div class="head"><span class="tag">underline grow</span><span class="badge">🧭 Nav links</span>
+                    </div>
+                    <div class="demo"><button class="hvr hvr-underline">Hover Me</button></div>
+                    <pre class="code">.nav-link::after {
+  content: '';
+  width: 0; height: 2px;
+  background: #a78bfa;
+  display: block;
+  transition: width .3s ease;
+}
+.nav-link:hover::after { width: 100%; }</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">fill slide</span><span class="badge">🛒 CTA button</span></div>
+                    <div class="demo"><button class="hvr hvr-fill">Buy Now</button></div>
+                    <pre class="code">.btn::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: #a78bfa;
+  transform: translateX(-100%);
+  transition: transform .4s ease;
+}
+.btn:hover::before { transform: translateX(0); }</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">sheen sweep</span><span class="badge">💳 Premium card</span>
+                    </div>
+                    <div class="demo"><button class="hvr hvr-sheen">✦ Premium</button></div>
+                    <pre class="code">.card::before {
+  content: '';
+  background: linear-gradient(110deg,
+    transparent 30%,
+    rgba(255,255,255,.2) 50%,
+    transparent 70%);
+  transform: translateX(-100%);
+  transition: transform .5s;
+}
+.card:hover::before { transform: translateX(100%); }</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">ripple click</span><span class="badge">📱 Material Design</span>
+                    </div>
+                    <div class="demo"><button class="hvr hvr-ripple" onclick="rippleEffect(event,this)">Click
+                            Me</button></div>
+                    <pre class="code">/* JS: append <span> on click */
+@keyframes ripple {
+  to { width: 200px; height: 200px; opacity: 0; }
+}
+.ripple-ring {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,.35);
+  animation: ripple .7s ease-out forwards;
+}</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">lift + shadow</span><span class="badge">🃏 Product card</span>
+                    </div>
+                    <div class="demo"><button class="hvr hvr-lift">Hover Up</button></div>
+                    <pre class="code">.product-card {
+  transition: transform .3s, box-shadow .3s;
+}
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0,0,0,.3);
+}</pre>
+                </div>
+
+                <div class="card">
+                    <div class="head"><span class="tag">glow pulse</span><span class="badge">🎮 Gaming button</span>
+                    </div>
+                    <div class="demo"><button class="hvr hvr-glow">⚡ PLAY</button></div>
+                    <pre class="code">@keyframes neonGlow {
+  50% {
+    box-shadow:
+      0 0 20px #a78bfa,
+      0 0 40px #f472b6;
+  }
+}
+.game-btn { animation: neonGlow 1.5s infinite; }</pre>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ⑯ CHEATSHEET -->
+        <section class="sec">
+            <h2 class="sec-title">⑯ CSS Animation Properties — Cheatsheet</h2>
+            <p class="sec-desc">Every property you can use</p>
+            <div class="cheatsheet">
+                <div class="cheat-group">
+                    <h3>animation-*</h3>
+                    <code>animation-name: myAnim;</code>
+                    <code>animation-duration: 1s;</code>
+                    <code>animation-timing-function: ease;</code>
+                    <code>animation-delay: .5s;</code>
+                    <code>animation-iteration-count: infinite;</code>
+                    <code>animation-direction: alternate;</code>
+                    <code>animation-fill-mode: both;</code>
+                    <code>animation-play-state: paused;</code>
+                </div>
+                <div class="cheat-group">
+                    <h3>transition-*</h3>
+                    <code>transition-property: transform;</code>
+                    <code>transition-duration: .4s;</code>
+                    <code>transition-timing-function: ease;</code>
+                    <code>transition-delay: .2s;</code>
+                </div>
+                <div class="cheat-group">
+                    <h3>transform functions</h3>
+                    <code>translate(x, y)</code>
+                    <code>translateX / Y / Z</code>
+                    <code>scale(x, y)</code>
+                    <code>rotate(deg)</code>
+                    <code>rotateX / Y / Z</code>
+                    <code>skew(x, y)</code>
+                    <code>perspective(n)</code>
+                </div>
+                <div class="cheat-group">
+                    <h3>timing functions</h3>
+                    <code>ease — default smooth</code>
+                    <code>linear — constant speed</code>
+                    <code>ease-in — slow start</code>
+                    <code>ease-out — slow end</code>
+                    <code>ease-in-out — slow both</code>
+                    <code>cubic-bezier(n,n,n,n)</code>
+                    <code>steps(n, start|end)</code>
+                </div>
+                <div class="cheat-group">
+                    <h3>filter functions</h3>
+                    <code>blur(px)</code>
+                    <code>brightness(%)</code>
+                    <code>contrast(%)</code>
+                    <code>grayscale(%)</code>
+                    <code>hue-rotate(deg)</code>
+                    <code>invert(%)</code>
+                    <code>saturate(%)</code>
+                    <code>sepia(%)</code>
+                    <code>drop-shadow()</code>
+                </div>
+                <div class="cheat-group">
+                    <h3>fill-mode values</h3>
+                    <code>none — default</code>
+                    <code>forwards — keep end state</code>
+                    <code>backwards — apply delay state</code>
+                    <code>both — forwards + backwards</code>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>✨ CSS Animation Bible — Built by <strong>Abigail</strong></p>
+    </footer>
+
+    <script src="academy.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

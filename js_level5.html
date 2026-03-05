@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Level 5: Advanced JavaScript — EthioPro Academy</title>
+    <link rel="stylesheet" href="academy.css">
+    <style>
+        :root {
+            --level-color: #f43f5e;
+            --level-color-faint: rgba(244, 63, 94, .18);
+            --level-gradient: linear-gradient(135deg, #f43f5e, #f59e0b);
+            --badge-bg: rgba(244, 63, 94, .15);
+            --badge-color: #f43f5e;
+        }
+
+        .js-out {
+            background: #0d1117;
+            border: 1px solid rgba(244, 63, 94, .3);
+            border-radius: 10px;
+            padding: 14px 16px;
+            font-family: 'Fira Code', monospace;
+            font-size: .82rem;
+            color: #e6edf3;
+            min-height: 52px;
+            line-height: 1.8;
+            white-space: pre-wrap;
+        }
+
+        .js-log {
+            display: block;
+            border-bottom: 1px solid rgba(255, 255, 255, .05);
+            padding: 2px 0;
+        }
+
+        .val-str {
+            color: #a5d6ff;
+        }
+
+        .val-num {
+            color: #79c0ff;
+        }
+
+        .val-bool {
+            color: #ff7b72;
+        }
+
+        .val-obj {
+            color: #ffa657;
+        }
+
+        .val-null {
+            color: #8b949e;
+        }
+
+        .val-ok {
+            color: #34d399;
+        }
+
+        .promise-step {
+            padding: 10px 16px;
+            border-radius: 10px;
+            border: 2px solid;
+            margin-bottom: 8px;
+            font-family: 'Fira Code', monospace;
+            font-size: .82rem;
+            transition: .5s;
+            opacity: .3;
+        }
+
+        .promise-step.done {
+            opacity: 1;
+        }
+
+        .ps-pending {
+            border-color: #fbbf24;
+            color: #fbbf24;
+            background: rgba(251, 191, 36, .07);
+        }
+
+        .ps-resolve {
+            border-color: #34d399;
+            color: #34d399;
+            background: rgba(52, 211, 153, .07);
+        }
+
+        .ps-reject {
+            border-color: #f87171;
+            color: #f87171;
+            background: rgba(248, 113, 113, .07);
+        }
+
+        .method-tab {
+            padding: 6px 14px;
+            border-radius: 8px;
+            border: 1px solid rgba(244, 63, 94, .3);
+            background: transparent;
+            color: rgba(240, 240, 255, .5);
+            cursor: pointer;
+            font-size: .78rem;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .method-tab.active {
+            background: rgba(244, 63, 94, .15);
+            color: #fda4af;
+            border-color: rgba(244, 63, 94, .5);
+        }
+
+        .fetch-status {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: .72rem;
+            font-weight: 700;
+            font-family: 'Fira Code', monospace;
+        }
+
+        .fetch-ok {
+            background: rgba(52, 211, 153, .15);
+            color: #34d399;
+        }
+
+        .fetch-err {
+            background: rgba(248, 113, 113, .15);
+            color: #f87171;
+        }
+
+        .fetch-loading {
+            background: rgba(251, 191, 36, .15);
+            color: #fbbf24;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="main-nav" id="main-nav"></nav>
+    <header class="page-hero">
+        <h1>🔴 <span>Advanced JavaScript</span></h1>
+        <p>Promises, async/await, Fetch API, error handling, ES6+ classes, and closures</p>
+        <div class="level-pills">
+            <a href="#promises">Promises</a><a href="#async">Async/Await</a>
+            <a href="#fetch">Fetch API</a><a href="#errors">Error Handling</a><a href="#classes">Classes & ES6+</a>
+        </div>
+    </header>
+    <main class="page-body">
+
+        <!-- PROMISES -->
+        <article class="topic-card" id="promises">
+            <div class="tc-head">
+                <h2 class="tc-title">🤝 Promises</h2><span class="tc-badge">new Promise · resolve · reject · .then ·
+                    .catch · .finally · Promise.all</span>
+            </div>
+            <p class="tc-desc">A Promise represents an asynchronous operation that will eventually succeed (resolve) or
+                fail (reject). Chain <code>.then()</code> for success and <code>.catch()</code> for errors.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:10px;align-items:stretch">
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+                        <label class="ac-label">Delay: <input class="ac-input" id="prom-delay" type="number"
+                                value="1500" min="500" max="4000" step="100" style="width:80px">ms</label>
+                        <label class="ac-label"><input type="checkbox" id="prom-fail"> Force reject (simulate
+                            error)</label>
+                        <button class="ac-btn" onclick="runPromise()" id="prom-btn">▶ Run Promise</button>
+                    </div>
+                    <div id="prom-steps">
+                        <div class="promise-step ps-pending" id="ps1">⏳ Pending — Promise created, waiting for async
+                            work…</div>
+                        <div class="promise-step ps-resolve" id="ps2">✅ Resolved — .then() callback fires with data
+                        </div>
+                        <div class="promise-step ps-reject" id="ps3" style="display:none">❌ Rejected — .catch() callback
+                            fires with error</div>
+                        <div class="promise-step ps-pending" id="ps4"
+                            style="border-color:#a855f7;color:#d8b4fe;background:rgba(168,85,247,.07)">🏁 .finally()
+                            always runs — resolved OR rejected</div>
+                    </div>
+                    <div class="js-out" id="prom-out"></div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code" id="prom-code"></pre>
+                </div>
+            </div>
+            <div class="tc-deep">
+                <div class="tc-explain">
+                    <h4>🔍 The Microtask Queue</h4>
+                    <p>Promises use a <strong>microtask queue</strong>, which is processed before the next macrotask
+                        (setTimeout, setInterval). When a Promise resolves, its <code>.then()</code> callback is placed
+                        in the microtask queue. The engine processes <em>all</em> microtasks before checking the timer
+                        queue. This is why Promise callbacks always run before <code>setTimeout(fn, 0)</code> even
+                        though 0ms sounds immediate.</p>
+                </div>
+                <div class="tc-explain">
+                    <h4>📦 Promise States & Methods</h4>
+                    <ul>
+                        <li><strong>Pending</strong> → <strong>Fulfilled</strong> (resolve) or <strong>Rejected</strong>
+                            (reject) — one-way transition</li>
+                        <li><code>Promise.all(arr)</code> — wait for all; rejects if any one rejects</li>
+                        <li><code>Promise.allSettled(arr)</code> — wait for all; returns results for every promise
+                            (success or fail)</li>
+                        <li><code>Promise.race(arr)</code> — resolves/rejects with the first to settle</li>
+                        <li><code>Promise.any(arr)</code> — resolves with first success, ignores rejections</li>
+                        <li><code>Promise.resolve(val)</code> — creates an already-resolved promise</li>
+                    </ul>
+                </div>
+                <div class="tc-callout warn">
+                    <span class="icon">⚠️</span>
+                    <div><strong>Unhandled Rejections:</strong> A rejected promise without a <code>.catch()</code>
+                        handler causes an <code>UnhandledPromiseRejection</code> error — in Node.js, this crashes the
+                        process. Always attach <code>.catch()</code> or wrap in <code>try/catch</code> (with
+                        async/await). Use <code>window.addEventListener('unhandledrejection', ...)</code> as a global
+                        safety net.</div>
+                </div>
+                <div class="tc-realworld">
+                    <h4>🌍 Real-World Usage</h4>
+                    <p>Loading spinner: show spinner before <code>new Promise()</code>, hide in <code>.finally()</code>.
+                        Parallel data loading: <code>Promise.all([loadUser(), loadPosts(), loadNotifications()])</code>.
+                        Race with timeout:
+                        <code>Promise.race([fetch(url), new Promise((_,r) => setTimeout(r, 5000, 'Timeout'))])</code>.
+                        Sequential queue of tasks that each start after the previous finishes.</p>
+                </div>
+            </div>
+        </article>
+
+        <!-- ASYNC/AWAIT -->
+        <article class="topic-card" id="async">
+            <div class="tc-head">
+                <h2 class="tc-title">⚡ Async / Await</h2><span class="tc-badge">async function · await · try/catch ·
+                    sequential · parallel</span>
+            </div>
+            <p class="tc-desc"><code>async/await</code> is syntactic sugar over Promises — it makes asynchronous code
+                look synchronous. Always wrap <code>await</code> calls in <code>try/catch</code>.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:10px;align-items:stretch">
+                    <div style="display:flex;gap:8px;flex-wrap:wrap">
+                        <button class="method-tab active" onclick="showAsync('sequential',this)">Sequential</button>
+                        <button class="method-tab" onclick="showAsync('parallel',this)">Parallel (Promise.all)</button>
+                        <button class="method-tab" onclick="showAsync('trycatch',this)">try/catch</button>
+                        <button class="method-tab" onclick="showAsync('chain',this)">vs .then() chain</button>
+                    </div>
+                    <button class="ac-btn" id="async-run-btn" onclick="runAsyncDemo()">▶ Simulate async flow</button>
+                    <div id="async-steps" style="min-height:80px"></div>
+                    <div class="js-out" id="async-out"></div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code" id="async-code"></pre>
+                </div>
+            </div>
+            <div class="tc-deep">
+                <div class="tc-explain">
+                    <h4>✨ Under the Hood: async/await</h4>
+                    <p><code>async function</code> always returns a Promise. <code>await</code> <em>pauses</em> the
+                        function's execution and yields control back to the event loop. The code after
+                        <code>await</code> is wrapped in a hidden <code>.then()</code> callback. This means
+                        <strong>async/await doesn't block the thread</strong> — other events can fire while the function
+                        is waiting. It's purely syntactic sugar that eliminates callback nesting ("callback hell").</p>
+                </div>
+                <div class="tc-explain">
+                    <h4>🚀 Sequential vs Parallel Execution</h4>
+                    <ul>
+                        <li><strong>Sequential:</strong> each await waits for the previous to complete — total time =
+                            sum of all waits</li>
+                        <li><strong>Parallel:</strong> start all promises first, then await them all:
+                            <code>await Promise.all([...promises])</code> — total = longest single wait</li>
+                        <li>Common mistake: sequential await when operations don't depend on each other</li>
+                        <li>Pattern for parallel: <code>const [a, b] = await Promise.all([fetchA(), fetchB()])</code>
+                        </li>
+                        <li>For-await-of: iterates async iterable sources (streaming APIs, generators)</li>
+                    </ul>
+                </div>
+                <div class="tc-callout danger">
+                    <span class="icon">🚫</span>
+                    <div><strong>await in Loops:</strong>
+                        <code>for (const id of ids) { const data = await fetch(id); }</code> runs sequentially — each
+                        request waits for the previous. Use <code>Promise.all(ids.map(id => fetch(id)))</code> to run
+                        all in parallel. <code>forEach</code> with async callbacks doesn't work correctly — use a proper
+                        for-of loop.</div>
+                </div>
+                <div class="tc-realworld">
+                    <h4>🌍 Real-World Usage</h4>
+                    <p>Login flow:
+                        <code>async function login(credentials) { const token = await authenticate(credentials); const user = await fetchProfile(token); store.setUser(user); }</code>.
+                        Parallel image loading: <code>await Promise.all(images.map(img => preload(img)))</code>.
+                        Sequential payment steps: validate card → charge → send receipt (each depends on the previous).
+                        React data fetching inside useEffect or server components.</p>
+                </div>
+            </div>
+        </article>
+
+        <!-- FETCH API -->
+        <article class="topic-card" id="fetch">
+            <div class="tc-head">
+                <h2 class="tc-title">🌐 Fetch API</h2><span class="tc-badge">fetch · GET · POST · headers · JSON ·
+                    status codes · abort</span>
+            </div>
+            <p class="tc-desc">The Fetch API makes HTTP requests from the browser. Always check <code>response.ok</code>
+                before parsing. Use <code>AbortController</code> to cancel pending requests.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:10px;align-items:stretch">
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+                        <select class="ac-input" id="fetch-endpoint" style="flex:1;padding:8px">
+                            <option value="https://jsonplaceholder.typicode.com/posts/1">GET /posts/1 (single post)
+                            </option>
+                            <option value="https://jsonplaceholder.typicode.com/users/1">GET /users/1 (user profile)
+                            </option>
+                            <option value="https://jsonplaceholder.typicode.com/todos/1">GET /todos/1 (todo item)
+                            </option>
+                            <option value="https://jsonplaceholder.typicode.com/posts">POST /posts (create)</option>
+                        </select>
+                        <button class="ac-btn" id="fetch-btn" onclick="runFetch()">🌐 Fetch</button>
+                    </div>
+                    <div id="fetch-status-bar" style="display:flex;gap:8px;align-items:center;min-height:26px"></div>
+                    <div class="js-out" id="fetch-out" style="max-height:160px;overflow:auto">Click Fetch to make a real
+                        API request…</div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code" id="fetch-code"></pre>
+                </div>
+            </div>
+            <div class="tc-deep">
+                <div class="tc-explain">
+                    <h4>🌐 The Fetch API Explained</h4>
+                    <p>Fetch returns a Promise that resolves with a <code>Response</code> object when headers are
+                        received — <strong>not when the body is fully loaded</strong>. You must call
+                        <code>response.json()</code>, <code>response.text()</code>, or <code>response.blob()</code> to
+                        read the body (which also returns a Promise). Critically, <strong>Fetch only rejects on network
+                            failure</strong>, not on HTTP error codes (404, 500). Always check <code>response.ok</code>
+                        or <code>response.status</code>.</p>
+                </div>
+                <div class="tc-explain">
+                    <h4>🔒 AbortController & Request Options</h4>
+                    <ul>
+                        <li><code>AbortController</code> lets you cancel in-flight requests:
+                            <code>const ac = new AbortController(); fetch(url, {signal: ac.signal}); ac.abort()</code>
+                        </li>
+                        <li>Common request options: <code>method</code>, <code>headers</code>, <code>body</code>,
+                            <code>signal</code>, <code>credentials</code>, <code>mode</code></li>
+                        <li>For JSON POST: always set <code>Content-Type: application/json</code> header</li>
+                        <li>For cookies/sessions: add <code>credentials: 'include'</code></li>
+                        <li>Response methods: <code>.json()</code>, <code>.text()</code>, <code>.blob()</code>,
+                            <code>.arrayBuffer()</code>, <code>.formData()</code></li>
+                    </ul>
+                </div>
+                <div class="tc-callout warn">
+                    <span class="icon">⚠️</span>
+                    <div><strong>CORS Errors:</strong> When fetching from a different origin (domain, port, or
+                        protocol), the browser enforces <strong>Cross-Origin Resource Sharing</strong> rules. The server
+                        must send correct <code>Access-Control-Allow-Origin</code> headers. You can't fix CORS from the
+                        client — it's a server-side setting. Common fix: use a backend proxy or ensure your API server
+                        sets CORS headers correctly.</div>
+                </div>
+                <div class="tc-realworld">
+                    <h4>🌍 Real-World Usage</h4>
+                    <p>Load-as-you-type search: debounce + AbortController to cancel previous request when user types
+                        again. REST CRUD: GET (list), POST (create), PUT (update), DELETE. Authentication: POST
+                        credentials, store JWT token, add <code>Authorization: Bearer {token}</code> header to all
+                        subsequent requests. Streaming: <code>response.body.getReader()</code> for streaming large files
+                        or AI text generation.</p>
+                </div>
+            </div>
+        </article>
+
+        <!-- ERROR HANDLING -->
+        <article class="topic-card" id="errors">
+            <div class="tc-head">
+                <h2 class="tc-title">🛡 Error Handling</h2><span class="tc-badge">try · catch · finally · throw · Error
+                    types · custom errors</span>
+            </div>
+            <p class="tc-desc">Use <code>try/catch/finally</code> to gracefully handle runtime errors. You can
+                <code>throw</code> any value — best practice is to throw an <code>Error</code> object with a message.
+            </p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:10px;align-items:stretch">
+                    <div style="display:flex;gap:8px;flex-wrap:wrap">
+                        <button class="method-tab active" onclick="showErr('trycatch',this)">try/catch</button>
+                        <button class="method-tab" onclick="showErr('custom',this)">Custom Errors</button>
+                        <button class="method-tab" onclick="showErr('types',this)">Error Types</button>
+                        <button class="method-tab" onclick="showErr('async',this)">async errors</button>
+                    </div>
+                    <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap">
+                        <div style="flex:1;min-width:160px">
+                            <div class="demo-label">Divide A</div><input class="ac-input" id="err-a" type="number"
+                                value="10" style="width:100%">
+                        </div>
+                        <div>
+                            <div class="demo-label" style="text-align:center">÷</div>
+                        </div>
+                        <div style="flex:1;min-width:160px">
+                            <div class="demo-label">by B</div><input class="ac-input" id="err-b" type="number" value="0"
+                                style="width:100%">
+                        </div>
+                        <button class="ac-btn" onclick="runTryCatch()">▶ Execute</button>
+                    </div>
+                    <div class="js-out" id="err-out"></div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code" id="err-code"></pre>
+                </div>
+            </div>
+            <div class="tc-deep">
+                <div class="tc-explain">
+                    <h4>🛡️ The Error Object</h4>
+                    <p>All caught errors have <code>name</code>, <code>message</code>, and <code>stack</code>
+                        properties. <code>err.stack</code> is a string containing the full call stack trace — invaluable
+                        for debugging. You can create custom errors by extending the <code>Error</code> class, setting
+                        <code>this.name</code> to your class name. Use <code>instanceof</code> to distinguish error
+                        types and respond accordingly.</p>
+                </div>
+                <div class="tc-explain">
+                    <h4>📊 Built-in Error Types</h4>
+                    <ul>
+                        <li><code>TypeError</code> — wrong type: <code>null.property</code>, calling non-function</li>
+                        <li><code>ReferenceError</code> — variable doesn't exist: <code>undeclaredVar</code></li>
+                        <li><code>SyntaxError</code> — invalid code syntax (usually in <code>eval()</code> or
+                            JSON.parse)</li>
+                        <li><code>RangeError</code> — value out of valid range: <code>new Array(-1)</code>,
+                            <code>recursion depth exceeded</code></li>
+                        <li><code>URIError</code> — invalid URI: <code>decodeURI('%')</code></li>
+                        <li><code>EvalError</code> — rare, related to <code>eval()</code> function</li>
+                    </ul>
+                </div>
+                <div class="tc-callout tip">
+                    <span class="icon">💡</span>
+                    <div><strong>Custom Error Pattern:</strong>
+                        <code>class NetworkError extends Error { constructor(status, url) { super(`HTTP ${status} for ${url}`); this.name = 'NetworkError'; this.status = status; } }</code>.
+                        Now you can
+                        <code>catch(err) { if (err instanceof NetworkError && err.status === 401) redirectToLogin(); }</code>
+                        — clean, type-safe error handling.</div>
+                </div>
+                <div class="tc-realworld">
+                    <h4>🌍 Real-World Usage</h4>
+                    <p>API client library: create <code>ApiError</code>, <code>NetworkError</code>,
+                        <code>ValidationError</code> subclasses. Each layer re-throws appropriate error types. Global
+                        error boundary: <code>window.onerror</code> and <code>window.onunhandledrejection</code> to log
+                        to error monitoring services (Sentry, Datadog). retry logic:
+                        <code>catch(err) { if (err.status >= 500) retry(3 times) else throw }</code>.</p>
+                </div>
+            </div>
+        </article>
+
+        <!-- CLASSES & ES6+ -->
+        <article class="topic-card" id="classes">
+            <div class="tc-head">
+                <h2 class="tc-title">🏛 Classes & Modern JS</h2><span class="tc-badge">class · extends · constructor ·
+                    static · private · optional chaining · nullish</span>
+            </div>
+            <p class="tc-desc">ES6 classes are syntactic sugar over prototype-based inheritance. Use
+                <code>extends</code> for inheritance. Private fields (<code>#</code>) are truly encapsulated (ES2022).
+            </p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:10px;align-items:stretch">
+                    <div style="display:flex;gap:8px;flex-wrap:wrap">
+                        <button class="method-tab active" onclick="showClass('basic',this)">Basic Class</button>
+                        <button class="method-tab" onclick="showClass('inherit',this)">Inheritance</button>
+                        <button class="method-tab" onclick="showClass('private',this)">Private Fields</button>
+                        <button class="method-tab" onclick="showClass('modern',this)">Optional Chaining</button>
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                        <div>
+                            <div class="demo-label">Name</div><input class="ac-input" id="cls-name" value="Abigail"
+                                oninput="runClass()" style="width:100%">
+                        </div>
+                        <div>
+                            <div class="demo-label">Level</div><input class="ac-input" id="cls-level" type="number"
+                                value="5" oninput="runClass()" style="width:100%">
+                        </div>
+                    </div>
+                    <div class="js-out" id="class-out"></div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code" id="class-code"></pre>
+                </div>
+            </div>
+            <div class="tc-deep">
+                <div class="tc-explain">
+                    <h4>🏛️ Classes vs Prototypes</h4>
+                    <p>ES6 <code>class</code> syntax is <strong>pure syntactic sugar</strong> — under the hood, it's
+                        still prototype-based inheritance. <code>class Foo {}</code> creates a function <code>Foo</code>
+                        whose <code>prototype</code> has the methods. <code>new Foo()</code> creates an object with
+                        <code>[[Prototype]]</code> pointing to <code>Foo.prototype</code>. The class syntax is much
+                        cleaner and less error-prone than manually setting up prototypes. Use classes for complex
+                        stateful entities; use plain objects/functions for simpler structures.</p>
+                </div>
+                <div class="tc-explain">
+                    <h4>✨ Modern JS Cheat Sheet</h4>
+                    <ul>
+                        <li><code>?.</code> optional chaining — <code>user?.address?.city</code> returns undefined
+                            instead of throwing</li>
+                        <li><code>??</code> nullish coalescing — <code>value ?? 'default'</code> (only triggers for
+                            null/undefined, not 0 or "")</li>
+                        <li><code>??=</code> nullish assignment — <code>x ??= 5</code> assigns only if x is
+                            null/undefined</li>
+                        <li><code>||=</code> logical OR assignment — <code>x ||= 5</code> assigns if x is falsy</li>
+                        <li><code>&&=</code> logical AND assignment — <code>x &&= fn()</code> calls fn() only if x is
+                            truthy</li>
+                        <li><code>#field</code> private class fields — truly inaccessible outside the class (ES2022)
+                        </li>
+                        <li><code>static</code> methods — called on the class, not instances; great for factory methods
+                        </li>
+                    </ul>
+                </div>
+                <div class="tc-callout tip">
+                    <span class="icon">💡</span>
+                    <div><strong>Getters & Setters:</strong>
+                        <code>get fullName() { return `${this.first} ${this.last}` }</code> and
+                        <code>set fullName(val) { [this.first, this.last] = val.split(' ') }</code>. They look like
+                        properties from the outside but run code. Perfect for computed, validated, or derived values
+                        without changing the interface.</div>
+                </div>
+                <div class="tc-realworld">
+                    <h4>🌍 Real-World Usage</h4>
+                    <p>Game entities: <code>class Character extends Entity</code> with private <code>#health</code>,
+                        getter/setter for <code>health</code> with validation. API client:
+                        <code>class ApiClient { #baseUrl; #token; async get(path) {...} }</code>. Optional chaining for
+                        API responses: <code>data?.items?.[0]?.title ?? 'No title'</code>. Nullish coalescing for
+                        settings: <code>fontSize = userSettings.fontSize ?? systemSettings.fontSize ?? 16</code>.</p>
+                </div>
+            </div>
+        </article>
+
+    </main>
+    <footer class="page-footer">
+        <p>🔴 Level 5: Advanced JS — <strong>EthioPro Academy</strong></p>
+    </footer>
+    <script src="academy.js"></script>
+    <script>
+        'use strict';
+        // ── PROMISES ──
+        let _promRunning = false;
+        window.runPromise = function () {
+            if (_promRunning) return;
+            _promRunning = true;
+            const delay = +document.getElementById('prom-delay').value || 1500;
+            const fail = document.getElementById('prom-fail').checked;
+            const btn = document.getElementById('prom-btn');
+            btn.disabled = true; btn.textContent = '⏳ Running…';
+            ['ps1', 'ps2', 'ps3', 'ps4'].forEach(id => {
+                const el = document.getElementById(id); el.classList.remove('done');
+                if (id === 'ps2' || id === 'ps3') el.style.display = fail && id === 'ps2' ? 'none' : !fail && id === 'ps3' ? 'none' : 'block';
+            });
+            document.getElementById('ps1').classList.add('done');
+            document.getElementById('prom-out').innerHTML = `<span class="js-log">⏳ Promise pending… (waiting ${delay}ms)</span>`;
+            document.getElementById('prom-code').textContent = `const myPromise = new Promise((resolve, reject) => {\n  setTimeout(() => {\n    if (success) resolve({ data: "🎉 Done!", time: ${delay} });\n    else reject(new Error("Something went wrong!"));\n  }, ${delay});\n});\n\nmyPromise\n  .then(data => console.log("✅", data))\n  .catch(err => console.error("❌", err.message))\n  .finally(() => console.log("🏁 Always runs"));`;
+            setTimeout(() => {
+                if (fail) {
+                    document.getElementById('ps3').style.display = 'block';
+                    document.getElementById('ps3').classList.add('done');
+                    document.getElementById('prom-out').innerHTML = `<span class="js-log">⏳ Promise pending… (${delay}ms)</span><span class="js-log" style="color:#f87171">❌ Rejected: "Network timeout"</span><span class="js-log">.catch(err) fired with Error object</span>`;
+                } else {
+                    document.getElementById('ps2').classList.add('done');
+                    document.getElementById('prom-out').innerHTML = `<span class="js-log">⏳ Promise pending… (${delay}ms)</span><span class="js-log" style="color:#34d399">✅ Resolved: {data:"🎉 Done!",time:${delay}}</span><span class="js-log">.then(data) fired</span>`;
+                }
+                setTimeout(() => {
+                    document.getElementById('ps4').classList.add('done');
+                    document.getElementById('prom-out').innerHTML += `<span class="js-log" style="color:#d8b4fe">🏁 .finally() ran</span>`;
+                    btn.disabled = false; btn.textContent = '▶ Run Promise'; _promRunning = false;
+                }, 400);
+            }, delay);
+        };
+
+        // ── ASYNC/AWAIT ──
+        const asyncCfg = {
+            sequential: {
+                code: `async function loadProfile(userId) {\n  try {\n    const user = await fetchUser(userId);     // waits\n    const posts = await fetchPosts(user.id);  // waits for above\n    const stats = await fetchStats(user.id);  // sequential\n    return { user, posts, stats };\n  } catch (err) {\n    console.error("Failed:", err.message);\n  }\n}`,
+                simulate: async function* () {
+                    yield '🔄 Calling fetchUser(1)… awaiting';
+                    await delay(800);
+                    yield '✅ user = {id:1, name:"Abigail"}';
+                    yield '🔄 Calling fetchPosts(1)… awaiting';
+                    await delay(600);
+                    yield '✅ posts = [{id:10,...}, {id:11,...}]';
+                    yield '🔄 Calling fetchStats(1)… awaiting';
+                    await delay(500);
+                    yield '✅ stats = {views:1420, likes:98}';
+                    yield '🏁 All done! Total ≈ 1900ms (sequential)';
+                }
+            },
+            parallel: {
+                code: `async function loadProfile(userId) {\n  // Run all 3 in PARALLEL:\n  const [user, posts, stats] = await Promise.all([\n    fetchUser(userId),\n    fetchPosts(userId),\n    fetchStats(userId)\n  ]);\n  return { user, posts, stats };\n  // Total = longest individual wait, not sum!
+}`,
+                simulate: async function* () {
+                    yield '🚀 Starting fetchUser, fetchPosts, fetchStats — ALL at once!';
+                    await delay(900);
+                    yield '✅ fetchUser done (800ms)';
+                    yield '✅ fetchPosts done (900ms)';
+                    yield '✅ fetchStats done (850ms)';
+                    yield '🏁 Promise.all resolved! Total ≈ 900ms (parallel is FASTER)';
+                }
+            },
+            trycatch: {
+                code: `async function safeLoad(id) {\n  try {\n    const resp = await fetch(\`/api/user/\${id}\`);\n    if (!resp.ok) throw new Error(\`HTTP \${resp.status}\`);\n    const data = await resp.json();\n    return data;\n  } catch (err) {\n    console.error("Error:", err.message);\n    return null; // graceful fallback\n  } finally {\n    console.log("request finished"); // always\n  }\n}`,
+                simulate: async function* () {
+                    yield '📡 fetch("/api/user/99")…';
+                    await delay(700);
+                    yield '⚠ status 404 — throw new Error("HTTP 404")';
+                    yield '📌 catch(err) { console.error("HTTP 404") }';
+                    yield '🔄 returning null as fallback';
+                    yield '🏁 finally block always runs';
+                }
+            },
+            chain: {
+                code: `// .then() chain — same as async/await but harder to read\nfetchUser(1)\n  .then(user => fetchPosts(user.id))\n  .then(posts => fetchStats(posts[0].userId))\n  .then(stats => console.log(stats))\n  .catch(err => console.error(err))\n  .finally(() => console.log("done"));\n\n// async/await version is much cleaner!`,
+                simulate: async function* () {
+                    yield 'fetchUser(1).then(user =>…)';
+                    await delay(600);
+                    yield '.then(posts =>…) — fetchPosts called';
+                    await delay(500);
+                    yield '.then(stats =>…) — fetchStats called';
+                    yield '.finally() — chain complete';
+                }
+            }
+        };
+        function delay(ms) { return new Promise(r => setTimeout(r, ms)); }
+        let _asyncType = 'sequential';
+        window.showAsync = function (t, btn) {
+            _asyncType = t;
+            document.querySelectorAll('article#async .method-tab').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            document.getElementById('async-code').textContent = asyncCfg[t].code;
+            document.getElementById('async-steps').innerHTML = '';
+            document.getElementById('async-out').innerHTML = '<span class="js-log val-null">// Click "Simulate async flow" to run</span>';
+        };
+        window.runAsyncDemo = async function () {
+            const btn = document.getElementById('async-run-btn');
+            btn.disabled = true; btn.textContent = '⏳ Running…';
+            const steps = document.getElementById('async-steps');
+            const out = document.getElementById('async-out');
+            steps.innerHTML = ''; out.innerHTML = '';
+            const gen = asyncCfg[_asyncType].simulate();
+            for await (const msg of gen) {
+                const el = document.createElement('div');
+                el.className = 'promise-step ps-resolve'; el.style.opacity = '1'; el.style.marginBottom = '4px';
+                el.textContent = msg; steps.appendChild(el);
+                out.innerHTML += `<span class="js-log">${msg}</span>`;
+                await delay(50);
+            }
+            btn.disabled = false; btn.textContent = '▶ Simulate async flow';
+        };
+        showAsync('sequential', document.querySelector('article#async .method-tab'));
+
+        // ── FETCH ──
+        let _fetchCtrl = null;
+        window.runFetch = async function () {
+            const url = document.getElementById('fetch-endpoint').value;
+            const isPost = url.includes('/posts') && url.endsWith('/posts');
+            const btn = document.getElementById('fetch-btn');
+            const bar = document.getElementById('fetch-status-bar');
+            const out = document.getElementById('fetch-out');
+            if (_fetchCtrl) _fetchCtrl.abort();
+            _fetchCtrl = new AbortController();
+            btn.disabled = true;
+            bar.innerHTML = `<span class="fetch-status fetch-loading">⏳ Fetching…</span><span style="font-size:.78rem;color:rgba(255,255,255,.4)">${isPost ? 'POST' : 'GET'} ${url}</span>`;
+            out.innerHTML = '<span class="js-log val-null">// Loading…</span>';
+            document.getElementById('fetch-code').textContent = isPost ? `const resp = await fetch("${url}", {\n  method: "POST",\n  headers: { "Content-Type": "application/json" },\n  body: JSON.stringify({ title:"My Post", body:"Hello!" })\n});\nconst data = await resp.json();` : `const resp = await fetch("${url}");\nif (!resp.ok) throw new Error(\`HTTP \${resp.status}\`);\nconst data = await resp.json();\nconsole.log(data);`;
+            try {
+                const opts = isPost ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ title: 'My Post', body: 'Hello World', userId: 1 }), signal: _fetchCtrl.signal } : { signal: _fetchCtrl.signal };
+                const resp = await fetch(url, opts);
+                const data = await resp.json();
+                bar.innerHTML = `<span class="fetch-status fetch-ok">✅ ${resp.status} ${resp.statusText}</span><span style="font-size:.78rem;color:rgba(255,255,255,.4)">${url}</span>`;
+                const pretty = JSON.stringify(data, null, 2).slice(0, 500) + (JSON.stringify(data).length > 500 ? '\n…' : '');
+                out.innerHTML = `<span class="js-log val-str">${pretty.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</span>`;
+            } catch (e) {
+                if (e.name !== 'AbortError') { bar.innerHTML = `<span class="fetch-status fetch-err">❌ ${e.message}</span>`; out.innerHTML = `<span class="js-log" style="color:#f87171">Error: ${e.message}</span>`; }
+            } finally { btn.disabled = false; }
+        };
+
+        // ── ERROR HANDLING ──
+        const errCfg = {
+            trycatch: { code: `function divideBy(a, b) {\n  if (b === 0) throw new Error("Cannot divide by zero!");\n  return a / b;\n}\n\ntry {\n  const result = divideBy(10, 0);\n  console.log(result); // never reached\n} catch (err) {\n  console.error(err.message); // "Cannot divide by zero!"\n} finally {\n  console.log("Always runs");\n}` },
+            custom: { code: `// Custom Error class\nclass ValidationError extends Error {\n  constructor(field, message) {\n    super(message);\n    this.name = "ValidationError";\n    this.field = field;\n  }\n}\n\ntry {\n  if (!email.includes("@"))\n    throw new ValidationError("email", "Invalid format!");\n} catch (err) {\n  if (err instanceof ValidationError)\n    console.log(\`Field \${err.field}: \${err.message}\`);\n}` },
+            types: { code: `// JavaScript's built-in error types:\ntry { null.property }      // TypeError\ntry { undeclaredVar }      // ReferenceError\ntry { eval("if(") }        // SyntaxError\ntry { decodeURI("%") }     // URIError\n\n// All share the same properties:\nerr.name;     // "TypeError"\nerr.message;  // "Cannot read property of null"\nerr.stack;    // full stack trace string` },
+            async: { code: `// Always use try/catch with async/await:\nasync function fetchData(url) {\n  try {\n    const resp = await fetch(url);\n    if (!resp.ok) throw new Error(\`\${resp.status}\`);\n    return await resp.json();\n  } catch (err) {\n    // Network error OR status error\n    console.error("Fetch failed:", err.message);\n    return null; // safe fallback\n  }\n}` }
+        };
+        let _errType = 'trycatch';
+        window.showErr = function (t, btn) {
+            _errType = t;
+            document.querySelectorAll('article#errors .method-tab').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            document.getElementById('err-code').textContent = errCfg[t].code;
+            runTryCatch();
+        };
+        window.runTryCatch = function () {
+            const a = +document.getElementById('err-a').value;
+            const b = +document.getElementById('err-b').value;
+            const out = document.getElementById('err-out');
+            try {
+                if (b === 0) throw new Error('Cannot divide by zero!');
+                if (isNaN(a) || isNaN(b)) throw new TypeError('Both values must be numbers!');
+                const result = a / b;
+                out.innerHTML = `<span class="js-log">try {</span><span class="js-log">  divideBy(<span class="val-num">${a}</span>, <span class="val-num">${b}</span>) → <span class="val-ok">${result}</span></span><span class="js-log">} catch — NOT reached ✅</span><span class="js-log" style="color:#d8b4fe">} finally { // always runs }</span>`;
+            } catch (err) {
+                out.innerHTML = `<span class="js-log">try {</span><span class="js-log">  throw new ${err.name}("${err.message}")</span><span class="js-log">} catch(err) {</span><span class="js-log" style="color:#f87171">  ❌ ${err.name}: ${err.message}</span><span class="js-log">} finally { <span class="val-null">// always runs, even after error</span> }</span>`;
+            }
+            document.getElementById('err-code').textContent = errCfg[_errType].code;
+        };
+        runTryCatch();
+
+        // ── CLASSES ──
+        const classCfg = {
+            basic: {
+                buildCode: (n, l) => `class Student {\n  constructor(name, level) {\n    this.name = name;\n    this.level = level;\n  }\n  greet() {\n    return \`Hi! I'm \${this.name}, Level \${this.level}\`;\n  }\n  static info() {\n    return "EthioPro Student class";\n  }\n}\n\nconst s = new Student("${n}", ${l});\ns.greet();  // "Hi! I'm ${n}, Level ${l}"\nStudent.info(); // "EthioPro Student class"`,
+                buildOut: (n, l) => `<span class="js-log">new Student("<span class="val-str">${n}</span>", <span class="val-num">${l}</span>)</span><span class="js-log">s.name → <span class="val-str">"${n}"</span></span><span class="js-log">s.level → <span class="val-num">${l}</span></span><span class="js-log">s.greet() → <span class="val-str">"Hi! I'm ${n}, Level ${l}"</span></span><span class="js-log">Student.info() → <span class="val-str">"EthioPro Student class"</span></span>`
+            },
+            inherit: {
+                buildCode: (n, l) => `class Student {\n  constructor(name){this.name=name;}\n  greet(){return \`Hi, I'm \${this.name}\`;}\n}\n\nclass PremiumStudent extends Student {\n  constructor(name, level) {\n    super(name); // call parent constructor\n    this.level = level;\n  }\n  greet() {\n    return super.greet() + \` 🌟 Level \${this.level}\`;\n  }\n}\n\nconst p = new PremiumStudent("${n}", ${l});\np.greet(); // "Hi, I'm ${n} 🌟 Level ${l}"\np instanceof Student; // true`,
+                buildOut: (n, l) => `<span class="js-log">new PremiumStudent extends Student</span><span class="js-log">super("${n}") → parent constructor</span><span class="js-log">p.greet() → <span class="val-str">"Hi, I'm ${n} 🌟 Level ${l}"</span></span><span class="js-log">p instanceof PremiumStudent → <span class="val-bool">true</span></span><span class="js-log">p instanceof Student → <span class="val-bool">true</span></span>`
+            },
+            private: {
+                buildCode: (n, l) => `class Student {\n  #score = 0; // private field (ES2022)\n\n  constructor(name) { this.name = name; }\n\n  addScore(pts) { this.#score += pts; }\n  getScore()    { return this.#score; }\n\n  get rank() {\n    return this.#score >= 90 ? "Expert" : "Learner";\n  }\n}\n\nconst s = new Student("${n}");\ns.addScore(${l * 18});\ns.getScore(); // ${l * 18}\n// s.#score;  ❌ SyntaxError — truly private!`,
+                buildOut: (n, l) => `<span class="js-log">#score = <span class="val-num">0</span> (private — cannot access outside class)</span><span class="js-log">s.addScore(<span class="val-num">${l * 18}</span>)</span><span class="js-log">s.getScore() → <span class="val-num">${l * 18}</span></span><span class="js-log">s.rank → <span class="val-str">"${l * 18 >= 90 ? 'Expert' : 'Learner'}"</span></span><span class="js-log" style="color:#f87171">s.#score → SyntaxError ❌</span>`
+            },
+            modern: {
+                buildCode: (n, l) => `// Optional chaining (?.) — no more TypeError!\nconst user = { name:"${n}", address:null };\nuser?.address?.city;  // undefined (not error!)\nuser?.phone?.number;  // undefined\n\n// Nullish coalescing (??) — only for null/undefined:\nconst score = null;\nconst display = score ?? "Not set yet";\n// "${'{}'}" — because score is null\n\n// Logical assignment:\nlet level = ${l};\nlevel ||= 1;  // assign 1 only if falsy\nlevel &&= 10; // assign 10 only if truthy\nlevel ??= 5;  // assign 5 only if null/undefined`,
+                buildOut: (n, l) => `<span class="js-log">user?.address?.city → <span class="val-null">undefined</span> (safe, no crash)</span><span class="js-log">null ?? "Not set" → <span class="val-str">"Not set"</span></span><span class="js-log">0 ?? "fallback" → <span class="val-num">0</span> (0 is not null/undefined!)</span><span class="js-log">0 || "fallback" → <span class="val-str">"fallback"</span> (0 is falsy)</span><span class="js-log">level(${l}) &&= 10 → <span class="val-num">${l ? 10 : l}</span></span>`
+            }
+        };
+        let _clsType = 'basic';
+        window.showClass = function (t, btn) {
+            _clsType = t;
+            document.querySelectorAll('article#classes .method-tab').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            runClass();
+        };
+        window.runClass = function () {
+            const n = document.getElementById('cls-name').value || 'Learner';
+            const l = +document.getElementById('cls-level').value || 1;
+            const cfg = classCfg[_clsType];
+            document.getElementById('class-out').innerHTML = cfg.buildOut(n, l);
+            document.getElementById('class-code').textContent = cfg.buildCode(n, l);
+        };
+        runClass();
+    </script>
+</body>
+
+</html>

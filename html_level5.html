@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Level 5: Expert HTML — EthioPro Academy</title>
+    <link rel="stylesheet" href="academy.css">
+    <style>
+        :root {
+            --level-color: #8b5cf6;
+            --level-color-faint: rgba(139, 92, 246, .18);
+            --level-gradient: linear-gradient(135deg, #8b5cf6, #ec4899);
+            --badge-bg: rgba(139, 92, 246, .15);
+            --badge-color: #8b5cf6;
+        }
+
+        .html-preview {
+            background: #fff;
+            color: #111;
+            border-radius: 10px;
+            padding: 16px;
+            font-family: sans-serif;
+            font-size: .88rem;
+            line-height: 1.6;
+        }
+
+        .google-preview {
+            background: #fff;
+            border-radius: 10px;
+            padding: 18px 20px;
+            font-family: Arial, sans-serif;
+            font-size: .88rem;
+            line-height: 1.5;
+        }
+
+        .google-title {
+            color: #1a0dab;
+            font-size: 1.1rem;
+            font-weight: 400;
+            margin-bottom: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .google-url {
+            color: #006621;
+            font-size: .78rem;
+            margin-bottom: 4px;
+        }
+
+        .google-desc {
+            color: #545454;
+            font-size: .82rem;
+        }
+
+        .storage-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .storage-table th {
+            background: rgba(139, 92, 246, .2);
+            color: #c4b5fd;
+            padding: 8px 12px;
+            text-align: left;
+            font-size: .75rem;
+        }
+
+        .storage-table td {
+            padding: 7px 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, .06);
+            font-family: 'Fira Code', monospace;
+            font-size: .75rem;
+        }
+
+        .storage-table .del-btn {
+            background: none;
+            border: none;
+            color: #f87171;
+            cursor: pointer;
+            font-size: .85rem;
+        }
+
+        .data-box {
+            padding: 8px 12px;
+            border-radius: 8px;
+            background: rgba(139, 92, 246, .08);
+            border: 1px solid rgba(139, 92, 246, .3);
+            font-family: 'Fira Code', monospace;
+            font-size: .78rem;
+            color: #c4b5fd;
+            word-break: break-all;
+        }
+
+        .perf-tag {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: .72rem;
+            font-weight: 700;
+            margin: 3px;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="main-nav" id="main-nav"></nav>
+    <header class="page-hero">
+        <h1>🟣 <span>Expert HTML</span></h1>
+        <p>Meta tags & SEO, data attributes, localStorage API, template element, lazy loading, and performance</p>
+        <div class="level-pills">
+            <a href="#meta-seo">Meta & SEO</a><a href="#data-attrs">Data Attributes</a>
+            <a href="#storage">Web Storage</a><a href="#template">Template</a>
+            <a href="#performance">Performance</a>
+        </div>
+    </header>
+    <main class="page-body">
+
+        <!-- META & SEO -->
+        <article class="topic-card" id="meta-seo">
+            <div class="tc-head">
+                <h2 class="tc-title">🔍 Meta Tags & SEO</h2><span class="tc-badge">title · description · og: ·
+                    twitter:</span>
+            </div>
+            <p class="tc-desc">Meta tags are invisible HTML that search engines and social platforms read. Fill the
+                fields to see a live Google search preview.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:8px;align-items:stretch">
+                    <div class="demo-label">Page title (50–60 chars ideal):</div>
+                    <input class="ac-input" id="meta-title" value="EthioPro — Master CSS from Zero to Expert"
+                        maxlength="70" oninput="updateMetaPreview()" style="width:100%">
+                    <div class="demo-label">Meta description (150–160 chars):</div>
+                    <textarea class="ac-input" id="meta-desc" rows="2" maxlength="200" oninput="updateMetaPreview()"
+                        style="width:100%;resize:vertical">Interactive CSS learning platform with live demos, code snippets, and 28+ topics across 5 skill levels. Free, no setup required.</textarea>
+                    <div class="demo-label">URL:</div>
+                    <input class="ac-input" id="meta-url" value="https://ethiopro.dev/css" oninput="updateMetaPreview()"
+                        style="width:100%">
+                    <div class="demo-label" style="margin-top:6px">📄 Google search preview:</div>
+                    <div class="google-preview">
+                        <div class="google-url" id="gp-url">https://ethiopro.dev/css</div>
+                        <div class="google-title" id="gp-title">EthioPro — Master CSS from Zero to Expert</div>
+                        <div class="google-desc" id="gp-desc">Interactive CSS learning platform with live demos, code
+                            snippets, and 28+ topics across 5 skill levels. Free, no setup required.</div>
+                    </div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code" id="meta-code">&lt;head&gt;
+  &lt;title&gt;EthioPro — Master CSS from Zero to Expert&lt;/title&gt;
+  &lt;meta name="description"
+    content="Interactive CSS learning..."&gt;
+  &lt;meta name="robots" content="index, follow"&gt;
+
+  &lt;!-- Open Graph (Facebook, LinkedIn) --&gt;
+  &lt;meta property="og:title"
+    content="EthioPro — Master CSS"&gt;
+  &lt;meta property="og:description" content="..."&gt;
+  &lt;meta property="og:image" content="og.jpg"&gt;
+  &lt;meta property="og:url"
+    content="https://ethiopro.dev"&gt;
+
+  &lt;!-- Twitter Card --&gt;
+  &lt;meta name="twitter:card"
+    content="summary_large_image"&gt;
+&lt;/head&gt;</pre>
+                </div>
+            </div>
+        </article>
+
+        <!-- DATA ATTRIBUTES -->
+        <article class="topic-card" id="data-attrs">
+            <div class="tc-head">
+                <h2 class="tc-title">📦 Data Attributes</h2><span class="tc-badge">data-* · dataset · custom
+                    attributes</span>
+            </div>
+            <p class="tc-desc">Data attributes store custom data directly on HTML elements. JavaScript reads them via
+                <code>element.dataset</code>. Great for passing config without cluttering CSS classes.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:10px;align-items:stretch">
+                    <div class="demo-label">Click a card to read its data attributes via JS:</div>
+                    <div style="display:flex;gap:10px;flex-wrap:wrap">
+                        <div class="html-preview" id="da-card1" data-id="101" data-level="beginner" data-lang="CSS"
+                            data-topics="6" onclick="readData(this)"
+                            style="flex:1;cursor:pointer;transition:.2s;min-width:120px">
+                            <strong>📗 CSS Basics</strong><br><small>Click to inspect</small>
+                        </div>
+                        <div class="html-preview" id="da-card2" data-id="204" data-level="advanced" data-lang="HTML"
+                            data-topics="5" onclick="readData(this)"
+                            style="flex:1;cursor:pointer;transition:.2s;min-width:120px">
+                            <strong>🟣 Expert HTML</strong><br><small>Click to inspect</small>
+                        </div>
+                        <div class="html-preview" id="da-card3" data-id="315" data-level="expert" data-lang="JS"
+                            data-topics="8" onclick="readData(this)"
+                            style="flex:1;cursor:pointer;transition:.2s;min-width:120px">
+                            <strong>⚡ JavaScript</strong><br><small>Click to inspect</small>
+                        </div>
+                    </div>
+                    <div id="da-output" class="data-box" style="display:none"></div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code">&lt;div
+  data-id="101"
+  data-level="beginner"
+  data-lang="CSS"
+  data-topics="6"
+&gt;CSS Basics&lt;/div&gt;
+
+// JavaScript reads it:
+const card = document.querySelector('[data-id="101"]');
+console.log(card.dataset.id);     // "101"
+console.log(card.dataset.level);  // "beginner"
+console.log(card.dataset.lang);   // "CSS"
+console.log(card.dataset.topics); // "6"</pre>
+                </div>
+            </div>
+        </article>
+
+        <!-- WEB STORAGE -->
+        <article class="topic-card" id="storage">
+            <div class="tc-head">
+                <h2 class="tc-title">💾 Web Storage API</h2><span class="tc-badge">localStorage · sessionStorage ·
+                    setItem · getItem</span>
+            </div>
+            <p class="tc-desc">Web Storage lets you save data in the browser — no server needed. localStorage persists
+                across sessions; sessionStorage clears when the tab closes.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:10px;align-items:stretch">
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end">
+                        <div style="flex:1;min-width:120px">
+                            <div class="demo-label">Key</div>
+                            <input class="ac-input" id="ls-key" placeholder="e.g. username" style="width:100%">
+                        </div>
+                        <div style="flex:2;min-width:160px">
+                            <div class="demo-label">Value</div>
+                            <input class="ac-input" id="ls-val" placeholder="e.g. Abigail" style="width:100%">
+                        </div>
+                    </div>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap">
+                        <button class="ac-btn" onclick="lsAction('set')">💾 setItem</button>
+                        <button class="ac-btn" onclick="lsAction('get')">📖 getItem</button>
+                        <button class="ac-btn" onclick="lsAction('remove')">🗑 removeItem</button>
+                        <button class="ac-btn" onclick="lsAction('clear')"
+                            style="background:rgba(244,114,182,.1);color:#f9a8d4;border-color:rgba(244,114,182,.3)">⚠
+                            clear all</button>
+                    </div>
+                    <div id="ls-msg" class="data-box" style="display:none"></div>
+                    <div class="demo-label">Current localStorage contents:</div>
+                    <div style="overflow-x:auto">
+                        <table class="storage-table" id="ls-table">
+                            <thead>
+                                <tr>
+                                    <th>Key</th>
+                                    <th>Value</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="ls-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code">// Save data
+localStorage.setItem('theme', 'dark');
+localStorage.setItem('user', 'Abigail');
+
+// Read data
+const theme = localStorage.getItem('theme');
+// → "dark"
+
+// Remove one key
+localStorage.removeItem('theme');
+
+// Remove everything
+localStorage.clear();
+
+// sessionStorage — same API but
+// data clears when tab closes
+sessionStorage.setItem('temp', 'value');</pre>
+                </div>
+            </div>
+        </article>
+
+        <!-- TEMPLATE ELEMENT -->
+        <article class="topic-card" id="template">
+            <div class="tc-head">
+                <h2 class="tc-title">🧩 Template Element</h2><span class="tc-badge">template · content · cloneNode ·
+                    DocumentFragment</span>
+            </div>
+            <p class="tc-desc">The &lt;template&gt; element holds HTML that is NOT rendered until you clone it via
+                JavaScript. Perfect for cards, list items, or repeated UI patterns.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:10px;align-items:stretch">
+                    <div class="demo-label">Template defined in HTML (invisible until cloned):</div>
+                    <template id="card-template">
+                        <div class="html-preview" style="display:flex;align-items:center;gap:12px;margin-bottom:6px">
+                            <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#8b5cf6,#ec4899);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;flex-shrink:0"
+                                class="card-avatar">?</div>
+                            <div><strong class="card-name">Loading...</strong><br><small class="card-role"
+                                    style="color:#666">Role</small></div>
+                        </div>
+                    </template>
+                    <div id="template-output"></div>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap">
+                        <button class="ac-btn" onclick="cloneTemplate('Abigail','CSS Expert')">+ Clone: Abigail</button>
+                        <button class="ac-btn" onclick="cloneTemplate('Dawit','HTML Dev')">+ Clone: Dawit</button>
+                        <button class="ac-btn" onclick="cloneTemplate('Sara','JS Engineer')">+ Clone: Sara</button>
+                        <button class="ac-btn" onclick="document.getElementById('template-output').innerHTML=''"
+                            style="background:rgba(244,114,182,.1);color:#f9a8d4;border-color:rgba(244,114,182,.3)">Clear</button>
+                    </div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code">&lt;!-- 1. Define template (invisible) --&gt;
+&lt;template id="card-tpl"&gt;
+  &lt;div class="card"&gt;
+    &lt;strong class="name"&gt;&lt;/strong&gt;
+    &lt;small class="role"&gt;&lt;/small&gt;
+  &lt;/div&gt;
+&lt;/template&gt;
+
+// 2. Clone and populate via JS
+function addCard(name, role) {
+  const tpl   = document.getElementById('card-tpl');
+  const clone = tpl.content.cloneNode(true);
+  clone.querySelector('.name').textContent = name;
+  clone.querySelector('.role').textContent = role;
+  document.getElementById('list').appendChild(clone);
+}</pre>
+                </div>
+            </div>
+        </article>
+
+        <!-- PERFORMANCE -->
+        <article class="topic-card" id="performance">
+            <div class="tc-head">
+                <h2 class="tc-title">⚡ HTML Performance</h2><span class="tc-badge">lazy loading · async · defer ·
+                    preload · prefetch</span>
+            </div>
+            <p class="tc-desc">Small HTML attributes can dramatically speed up your pages. Click each technique to see
+                when and why to use it.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:10px;align-items:stretch">
+                    <div style="display:flex;gap:6px;flex-wrap:wrap">
+                        <button class="ac-btn active" onclick="showPerf('lazy',this)">loading="lazy"</button>
+                        <button class="ac-btn" onclick="showPerf('async',this)">async</button>
+                        <button class="ac-btn" onclick="showPerf('defer',this)">defer</button>
+                        <button class="ac-btn" onclick="showPerf('preload',this)">preload</button>
+                        <button class="ac-btn" onclick="showPerf('prefetch',this)">prefetch</button>
+                    </div>
+                    <div id="perf-desc"
+                        style="padding:12px 16px;border-radius:10px;background:rgba(139,92,246,.08);border:1px solid rgba(139,92,246,.3);font-size:.83rem;line-height:1.7;color:#c4b5fd">
+                    </div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code" id="perf-code"></pre>
+                </div>
+            </div>
+            <div class="tc-ctrl">
+                <span class="ac-label">Quick tips:</span>
+                <button class="ac-btn"
+                    onclick="alert('Always specify width and height on &lt;img&gt; to prevent layout shift (CLS). Browser knows space to reserve before image loads.')">📐
+                    CLS tip</button>
+                <button class="ac-btn"
+                    onclick="alert('Put &lt;script&gt; tags before &lt;/body&gt; or use defer. Scripts in &lt;head&gt; without defer block HTML parsing.')">📜
+                    Script tip</button>
+                <button class="ac-btn"
+                    onclick="alert('Use &lt;link rel=preconnect&gt; to Google Fonts to speed up font loading:\n\n&lt;link rel=preconnect href=https://fonts.googleapis.com&gt;')">🔤
+                    Fonts tip</button>
+            </div>
+        </article>
+
+    </main>
+    <footer class="page-footer">
+        <p>🟣 Level 5: Expert HTML — <strong>EthioPro Academy</strong></p>
+    </footer>
+    <script src="academy.js"></script>
+    <script>
+        'use strict';
+        // META PREVIEW
+        window.updateMetaPreview = function () {
+            const t = document.getElementById('meta-title')?.value || '';
+            const d = document.getElementById('meta-desc')?.value || '';
+            const u = document.getElementById('meta-url')?.value || '';
+            document.getElementById('gp-title').textContent = t.slice(0, 60) + (t.length > 60 ? '...' : '');
+            document.getElementById('gp-desc').textContent = d.slice(0, 155) + (d.length > 155 ? '...' : '');
+            document.getElementById('gp-url').textContent = u;
+            const code = document.getElementById('meta-code');
+            if (code) code.textContent = `<head>\n  <title>${t}</title>\n  <meta name="description"\n    content="${d.slice(0, 155)}">\n\n  <!-- Open Graph -->\n  <meta property="og:title"\n    content="${t}">\n  <meta property="og:description"\n    content="${d.slice(0 ,100)}">\n  <meta property="og:url"\n    content="${u}">\n</head>`;
+        };
+
+        // DATA ATTRIBUTES
+        window.readData = function (el) {
+            document.querySelectorAll('[onclick="readData(this)"]').forEach(c => c.style.outline = '');
+            el.style.outline = '2px solid #8b5cf6';
+            const out = document.getElementById('da-output');
+            const ds = el.dataset;
+            out.style.display = 'block';
+            out.innerHTML = `element.dataset.id     → "${ds.id}"\nelement.dataset.level  → "${ds.level}"\nelement.dataset.lang   → "${ds.lang}"\nelement.dataset.topics → "${ds.topics}"`;
+        };
+
+        // LOCAL STORAGE
+        function lsRefresh() {
+            const tbody = document.getElementById('ls-tbody');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+            if (localStorage.length === 0) { tbody.innerHTML = '<tr><td colspan="3" style="color:rgba(255,255,255,.4);padding:10px">Empty — add some items above</td></tr>'; return; }
+            for (let i = 0; i < localStorage.length; i++) {
+                const k = localStorage.key(i), v = localStorage.getItem(k);
+                const tr = document.createElement('tr');
+                tr.innerHTML = `<td>${k}</td><td>${v}</td><td><button class="del-btn" onclick="localStorage.removeItem('${k}');lsRefresh()">✕</button></td>`;
+                tbody.appendChild(tr);
+            }
+        }
+        window.lsAction = function (action) {
+            const k = document.getElementById('ls-key')?.value.trim();
+            const v = document.getElementById('ls-val')?.value.trim();
+            const msg = document.getElementById('ls-msg');
+            msg.style.display = 'block';
+            if (action === 'set') {
+                if (!k || !v) { msg.textContent = '⚠ Enter both key and value'; return; }
+                localStorage.setItem(k, v);
+                msg.textContent = `✅ localStorage.setItem("${k}", "${v}") — stored!`;
+            } else if (action === 'get') {
+                if (!k) { msg.textContent = '⚠ Enter a key to retrieve'; return; }
+                const res = localStorage.getItem(k);
+                msg.textContent = res !== null ? `📖 localStorage.getItem("${k}") → "${res}"` : `❌ Key "${k}" not found`;
+            } else if (action === 'remove') {
+                if (!k) { msg.textContent = '⚠ Enter a key to remove'; return; }
+                localStorage.removeItem(k);
+                msg.textContent = `🗑 localStorage.removeItem("${k}") — key deleted`;
+            } else if (action === 'clear') {
+                if (!confirm('Clear ALL localStorage for this page?')) return;
+                localStorage.clear();
+                msg.textContent = '⚠ localStorage.clear() — all data removed';
+            }
+            lsRefresh();
+        };
+        lsRefresh();
+
+        // TEMPLATE
+        const initials = ['A', 'D', 'S', 'E', 'M', 'T'];
+        let tplCount = 0;
+        window.cloneTemplate = function (name, role) {
+            const tpl = document.getElementById('card-template');
+            const clone = tpl.content.cloneNode(true);
+            clone.querySelector('.card-avatar').textContent = name[0];
+            clone.querySelector('.card-avatar').style.background = `hsl(${tplCount * 60},70%,55%)`;
+            clone.querySelector('.card-name').textContent = name;
+            clone.querySelector('.card-role').textContent = role;
+            tplCount++;
+            document.getElementById('template-output').appendChild(clone);
+        };
+
+        // PERFORMANCE
+        const perfConfig = {
+            lazy: { desc: '<strong>loading="lazy"</strong> — Images and iframes below the fold are loaded only when the user scrolls near them. Reduces initial page load time significantly. Supported in all modern browsers.', code: '<!-- Images load only when near viewport -->\n<img src="hero.jpg"\n     alt="Hero image"\n     width="800" height="400"\n     loading="lazy">\n\n<!-- Always eager-load above-fold images -->\n<img src="logo.png" alt="Logo"\n     loading="eager">' },
+            async: { desc: '<strong>async</strong> — Script downloads in parallel while HTML parses. Executes immediately when downloaded (before HTML fully parsed). ⚠️ Do NOT use if script needs DOM elements.', code: '<!-- async: download in parallel,\n     execute immediately when ready -->\n<script async src="analytics.js"><\/script>\n\n<!-- ✅ Good for: analytics, ads,\n     independent third-party scripts -->\n<!-- ❌ Bad for: scripts that use DOM -->\n\n<!-- Execution order NOT guaranteed -->\n<script async src="a.js"><\/script>\n<script async src="b.js"><\/script>' },
+            defer: { desc: '<strong>defer</strong> — Script downloads in parallel, but executes AFTER HTML is fully parsed. Order is preserved. ✅ Usually the best choice for your own scripts placed in &lt;head&gt;.', code: '<!-- defer: download in parallel,\n     execute AFTER HTML parsed -->\n<head>\n  <script defer src="app.js"><\/script>\n  <script defer src="utils.js"><\/script>\n</head>\n<!-- Order guaranteed:\n     utils.js runs before app.js would\n     both run after DOM ready -->\n\n<!-- Equivalent to putting script\n     before </body> but more explicit -->' },
+            preload: { desc: '<strong>preload</strong> — Tells the browser to fetch a resource immediately with high priority, even before it\'s needed. Use for critical resources: hero images, fonts, key CSS.', code: '<head>\n  <!-- Preload critical font -->\n  <link rel="preload"\n    href="outfit.woff2"\n    as="font"\n    crossorigin>\n\n  <!-- Preload hero image -->\n  <link rel="preload"\n    href="hero.webp"\n    as="image">\n\n  <!-- Preconnect to font server -->\n  <link rel="preconnect"\n    href="https://fonts.googleapis.com">\n</head>' },
+            prefetch: { desc: '<strong>prefetch</strong> — Low-priority hint to fetch a resource the user might need LATER (next page, next action). Browser fetches it during idle time.', code: '<!-- Prefetch next page resources -->\n<link rel="prefetch"\n  href="about.html">\n\n<link rel="prefetch"\n  href="dashboard.js">\n\n<!-- vs preload vs prefetch:\n  preload  = need it NOW (high priority)\n  prefetch = might need LATER (low prio)\n\n  Use preload for current page,\n  prefetch for next page resources -->' },
+        };
+        window.showPerf = function (type, btn) {
+            const cfg = perfConfig[type];
+            document.getElementById('perf-desc').innerHTML = cfg.desc;
+            document.getElementById('perf-code').textContent = cfg.code;
+            document.querySelectorAll('article#performance .ac-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+        };
+        showPerf('lazy', document.querySelector('article#performance .ac-btn'));
+    </script>
+</body>
+
+</html>

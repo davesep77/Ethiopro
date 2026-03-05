@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Level 3: Modern Layout — CSS Academy</title>
+    <link rel="stylesheet" href="academy.css">
+    <style>
+        :root {
+            --level-color: #fb923c;
+            --level-color-faint: rgba(251, 146, 60, .18);
+            --level-gradient: linear-gradient(135deg, #fb923c, #f97316);
+            --badge-bg: rgba(251, 146, 60, .15);
+            --badge-color: #fb923c;
+        }
+
+        .flex-container {
+            display: flex;
+            gap: 8px;
+            background: rgba(255, 255, 255, .04);
+            border-radius: 8px;
+            padding: 12px;
+            min-height: 110px;
+            transition: all .4s;
+            flex-wrap: wrap;
+        }
+
+        .flex-item {
+            background: linear-gradient(135deg, #fb923c, #f97316);
+            border-radius: 6px;
+            min-width: 40px;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: .78rem;
+            color: #fff;
+            flex: 0 0 auto;
+        }
+
+        .grid-container {
+            display: grid;
+            background: rgba(255, 255, 255, .04);
+            border-radius: 8px;
+            padding: 10px;
+            gap: 6px;
+            transition: all .4s;
+        }
+
+        .grid-item {
+            background: linear-gradient(135deg, #fb923c, #f97316);
+            border-radius: 6px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: .72rem;
+            color: #fff;
+        }
+
+        .mq-preview {
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, .12);
+            transition: all .4s;
+            background: rgba(255, 255, 255, .04);
+        }
+
+        .mq-bar {
+            height: 28px;
+            background: rgba(251, 146, 60, .3);
+            display: flex;
+            align-items: center;
+            padding: 0 10px;
+            font-size: .72rem;
+            color: #fb923c;
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="main-nav" id="main-nav"></nav>
+
+    <header class="page-hero">
+        <h1>🟠 <span>Modern Layout</span></h1>
+        <p>Flexbox, Grid, Responsive Design and Media Queries — the modern CSS layout toolkit</p>
+        <div class="level-pills">
+            <a href="#flexbox">Flexbox</a><a href="#grid">CSS Grid</a>
+            <a href="#responsive">Responsive</a><a href="#mediaqueries">Media Queries</a>
+        </div>
+    </header>
+
+    <main class="page-body">
+
+        <!-- FLEXBOX -->
+        <article class="topic-card" id="flexbox">
+            <div class="tc-head">
+                <h2 class="tc-title">🔀 Flexbox</h2><span class="tc-badge">1D Layout · Axis-based</span>
+            </div>
+            <p class="tc-desc">Flexbox is a 1D layout system for distributing space along a single axis. It's perfect
+                for navbars, card rows, and centering.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;align-items:stretch;gap:10px">
+                    <div class="flex-container" id="flex-demo">
+                        <div class="flex-item">1</div>
+                        <div class="flex-item">2</div>
+                        <div class="flex-item">3</div>
+                        <div class="flex-item">4</div>
+                        <div class="flex-item">5</div>
+                    </div>
+                    <div class="demo-label" id="flex-status">flex-direction: row | justify-content: flex-start</div>
+                </div>
+                <div class="tc-code">
+                    <pre id="flex-code" class="code">.container {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: stretch;
+  flex-wrap: nowrap;
+  gap: 8px;
+}</pre>
+                </div>
+            </div>
+            <div class="tc-ctrl">
+                <label class="ac-label">flex-direction:
+                    <select class="ac-select" id="flex-dir" onchange="updateFlex()">
+                        <option>row</option>
+                        <option>row-reverse</option>
+                        <option>column</option>
+                        <option>column-reverse</option>
+                    </select>
+                </label>
+                <label class="ac-label">justify-content:
+                    <select class="ac-select" id="flex-jc" onchange="updateFlex()">
+                        <option>flex-start</option>
+                        <option>center</option>
+                        <option>flex-end</option>
+                        <option>space-between</option>
+                        <option>space-around</option>
+                        <option>space-evenly</option>
+                    </select>
+                </label>
+                <label class="ac-label">align-items:
+                    <select class="ac-select" id="flex-ai" onchange="updateFlex()">
+                        <option>stretch</option>
+                        <option>flex-start</option>
+                        <option>center</option>
+                        <option>flex-end</option>
+                        <option>baseline</option>
+                    </select>
+                </label>
+                <label class="ac-label">flex-wrap:
+                    <select class="ac-select" id="flex-wrap" onchange="updateFlex()">
+                        <option>nowrap</option>
+                        <option>wrap</option>
+                        <option>wrap-reverse</option>
+                    </select>
+                </label>
+                <label class="ac-label">gap: <input class="ac-range" id="flex-gap" type="range" min="0" max="24"
+                        value="8" oninput="updateFlex()"><span id="flex-gv">8px</span></label>
+            </div>
+        </article>
+
+        <!-- CSS GRID -->
+        <article class="topic-card" id="grid">
+            <div class="tc-head">
+                <h2 class="tc-title">🔲 CSS Grid</h2><span class="tc-badge">2D Layout · Rows & Columns</span>
+            </div>
+            <p class="tc-desc">CSS Grid is a 2D layout system that lets you control both rows and columns
+                simultaneously. Perfect for page layouts.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="align-items:stretch;flex-direction:column;gap:8px">
+                    <div class="grid-container" id="grid-demo" style="grid-template-columns:repeat(3,1fr)">
+                        <div class="grid-item">1</div>
+                        <div class="grid-item">2</div>
+                        <div class="grid-item">3</div>
+                        <div class="grid-item">4</div>
+                        <div class="grid-item">5</div>
+                        <div class="grid-item">6</div>
+                        <div class="grid-item">7</div>
+                        <div class="grid-item">8</div>
+                        <div class="grid-item">9</div>
+                    </div>
+                    <div class="demo-label" id="grid-status">grid-template-columns: repeat(3, 1fr)</div>
+                </div>
+                <div class="tc-code">
+                    <pre id="grid-code" class="code">.container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: auto;
+  gap: 6px;
+  justify-items: stretch;
+  align-items: stretch;
+}</pre>
+                </div>
+            </div>
+            <div class="tc-ctrl">
+                <label class="ac-label">Columns:
+                    <select class="ac-select" id="grid-cols" onchange="updateGrid()">
+                        <option value="repeat(1,1fr)">1 column</option>
+                        <option value="repeat(2,1fr)">2 columns</option>
+                        <option value="repeat(3,1fr)" selected>3 columns</option>
+                        <option value="repeat(4,1fr)">4 columns</option>
+                        <option value="1fr 2fr 1fr">1fr 2fr 1fr</option>
+                        <option value="200px 1fr">200px + auto</option>
+                    </select>
+                </label>
+                <label class="ac-label">gap: <input class="ac-range" id="grid-gap" type="range" min="0" max="20"
+                        value="6" oninput="updateGrid()"><span id="grid-gv">6px</span></label>
+                <label class="ac-label">justify-items:
+                    <select class="ac-select" id="grid-ji" onchange="updateGrid()">
+                        <option>stretch</option>
+                        <option>start</option>
+                        <option>center</option>
+                        <option>end</option>
+                    </select>
+                </label>
+            </div>
+        </article>
+
+        <!-- RESPONSIVE -->
+        <article class="topic-card" id="responsive">
+            <div class="tc-head">
+                <h2 class="tc-title">📱 Responsive Design</h2><span class="tc-badge">Mobile-first · Fluid layouts</span>
+            </div>
+            <p class="tc-desc">Responsive design makes websites look great on all screen sizes. Click a device to
+                preview how a layout adapts.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:10px;align-items:center">
+                    <div id="resp-frame"
+                        style="width:100%;max-width:380px;border:2px solid rgba(251,146,60,.4);border-radius:12px;overflow:hidden;transition:all .5s;background:rgba(255,255,255,.03)">
+                        <div class="mq-bar">🌐 Viewport: <span id="resp-size-label">Mobile — 375px</span></div>
+                        <div id="resp-content" style="padding:10px;display:flex;flex-direction:column;gap:6px">
+                            <div style="height:20px;background:rgba(251,146,60,.3);border-radius:4px"></div>
+                            <div id="resp-grid" style="display:flex;flex-direction:column;gap:6px">
+                                <div style="height:60px;background:rgba(251,146,60,.2);border-radius:6px"></div>
+                                <div style="height:60px;background:rgba(251,146,60,.2);border-radius:6px"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tc-code">
+                    <pre id="resp-code" class="code">/* Mobile first */
+.grid { display: flex; flex-direction: column; }
+
+/* Tablet ≥ 768px */
+@media (min-width: 768px) {
+  .grid { flex-direction: row; }
+}
+
+/* Desktop ≥ 1024px */
+@media (min-width: 1024px) {
+  .grid { grid-template-columns: repeat(3,1fr); }
+}</pre>
+                </div>
+            </div>
+            <div class="tc-ctrl">
+                <button class="ac-btn active" onclick="setViewport('mobile',this)">📱 Mobile 375px</button>
+                <button class="ac-btn" onclick="setViewport('tablet',this)">📟 Tablet 768px</button>
+                <button class="ac-btn" onclick="setViewport('desktop',this)">💻 Desktop 1280px</button>
+            </div>
+        </article>
+
+        <!-- MEDIA QUERIES -->
+        <article class="topic-card" id="mediaqueries">
+            <div class="tc-head">
+                <h2 class="tc-title">📐 Media Queries</h2><span class="tc-badge">@media · breakpoints ·
+                    min/max-width</span>
+            </div>
+            <p class="tc-desc">Media queries apply different CSS rules based on screen size, orientation, or device
+                type. Drag to simulate a viewport width.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:12px;align-items:stretch">
+                    <div class="demo-label">Simulated viewport: <strong id="mq-width-val">800px</strong></div>
+                    <div id="mq-indicator"
+                        style="padding:12px 16px;border-radius:8px;font-weight:700;font-size:.9rem;background:rgba(96,165,250,.2);color:#60a5fa;transition:all .4s">
+                        📟 Tablet: 768px – 1024px</div>
+                    <div style="display:flex;gap:4px;align-items:center">
+                        <span class="demo-label" style="width:36px">320</span>
+                        <div
+                            style="flex:1;height:8px;border-radius:99px;overflow:hidden;position:relative;background:rgba(255,255,255,.1)">
+                            <div id="mq-fill"
+                                style="height:100%;border-radius:99px;background:linear-gradient(90deg,#34d399,#fbbf24,#fb923c,#60a5fa);width:50%;transition:width .2s">
+                            </div>
+                        </div>
+                        <span class="demo-label" style="width:40px">1280</span>
+                    </div>
+                </div>
+                <div class="tc-code">
+                    <pre id="mq-code" class="code">/* Tablet: 768px – 1024px */
+@media (min-width: 768px) and
+       (max-width: 1024px) {
+  .sidebar { display: none; }
+  .content { width: 100%; }
+}</pre>
+                </div>
+            </div>
+            <div class="tc-ctrl">
+                <label class="ac-label" style="width:100%">Viewport width:
+                    <input class="ac-range" id="mq-slider" type="range" min="320" max="1280" value="800" style="flex:1"
+                        oninput="updateMQ(this.value)">
+                </label>
+            </div>
+        </article>
+
+    </main>
+    <footer class="page-footer">
+        <p>🟠 Level 3: Modern Layout — <strong>CSS Academy</strong> by Abigail</p>
+    </footer>
+    <script src="academy.js"></script>
+</body>
+
+</html>

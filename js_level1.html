@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Level 1: JS Basics — EthioPro Academy</title>
+    <link rel="stylesheet" href="academy.css">
+    <style>
+        :root {
+            --level-color: #f59e0b;
+            --level-color-faint: rgba(245, 158, 11, .18);
+            --level-gradient: linear-gradient(135deg, #f59e0b, #ef4444);
+            --badge-bg: rgba(245, 158, 11, .15);
+            --badge-color: #f59e0b;
+        }
+
+        .js-out {
+            background: #0d1117;
+            border: 1px solid rgba(245, 158, 11, .3);
+            border-radius: 10px;
+            padding: 14px 16px;
+            font-family: 'Fira Code', monospace;
+            font-size: .82rem;
+            color: #e6edf3;
+            min-height: 48px;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .js-out .val-str {
+            color: #a5d6ff;
+        }
+
+        .js-out .val-num {
+            color: #79c0ff;
+        }
+
+        .js-out .val-bool {
+            color: #ff7b72;
+        }
+
+        .js-out .val-null {
+            color: #8b949e;
+        }
+
+        .js-out .val-obj {
+            color: #ffa657;
+        }
+
+        .js-log {
+            display: block;
+            border-bottom: 1px solid rgba(255, 255, 255, .05);
+            padding: 2px 0;
+        }
+
+        .var-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: .72rem;
+            font-weight: 700;
+            font-family: 'Fira Code', monospace;
+            margin-right: 6px;
+        }
+
+        .var-var {
+            background: #f87171;
+            color: #fff;
+        }
+
+        .var-let {
+            background: #60a5fa;
+            color: #fff;
+        }
+
+        .var-const {
+            background: #34d399;
+            color: #fff;
+        }
+
+        .op-result {
+            font-size: 2rem;
+            font-weight: 900;
+            background: var(--level-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            min-height: 48px;
+            display: flex;
+            align-items: center;
+        }
+
+        .type-chip {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-size: .78rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s;
+            border: 1px solid transparent;
+        }
+
+        .type-chip.active {
+            box-shadow: 0 0 0 2px var(--level-color);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="main-nav" id="main-nav"></nav>
+    <header class="page-hero">
+        <h1>🟡 <span>JavaScript Basics</span></h1>
+        <p>Variables, data types, operators, template literals, and type conversion — your JS foundation</p>
+        <div class="level-pills">
+            <a href="#variables">Variables</a><a href="#types">Data Types</a>
+            <a href="#operators">Operators</a><a href="#templates">Template Literals</a><a href="#conversion">Type
+                Conversion</a>
+        </div>
+    </header>
+    <main class="page-body">
+
+        <!-- VARIABLES -->
+        <article class="topic-card" id="variables">
+            <div class="tc-head">
+                <h2 class="tc-title">📦 Variables</h2><span class="tc-badge">var · let · const · hoisting · scope</span>
+            </div>
+            <p class="tc-desc">JavaScript has 3 ways to declare variables. <code>const</code> is the modern default —
+                only use <code>let</code> when you need to reassign, and avoid <code>var</code> (function-scoped,
+                hoisted).</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:10px;align-items:stretch">
+                    <div style="display:flex;gap:8px;flex-wrap:wrap">
+                        <button class="ac-btn active" onclick="showVar('const',this)"><span
+                                class="var-badge var-const">const</span></button>
+                        <button class="ac-btn" onclick="showVar('let',this)"><span
+                                class="var-badge var-let">let</span></button>
+                        <button class="ac-btn" onclick="showVar('var',this)"><span
+                                class="var-badge var-var">var</span></button>
+                    </div>
+                    <div class="js-out" id="var-out"></div>
+                    <div id="var-notes"
+                        style="font-size:.8rem;line-height:1.7;color:rgba(240,240,255,.6);padding:10px 14px;background:rgba(245,158,11,.05);border-radius:8px;border-left:3px solid var(--level-color)">
+                    </div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code" id="var-code"></pre>
+                </div>
+            </div>
+            <div class="tc-ctrl">
+                <span class="ac-label">Try it:</span>
+                <input class="ac-input" id="var-name" placeholder="Variable name" style="width:130px" value="score">
+                <input class="ac-input" id="var-val" placeholder="Value" style="width:100px" value="100">
+                <button class="ac-btn" onclick="runVarDemo()">▶ Run</button>
+            </div>
+            <div class="tc-deep">
+                <div class="tc-explain">
+                    <h4>🧠 How Variables Work</h4>
+                    <p>JavaScript variables are <strong>containers for data</strong>. When you write
+                        <code>const x = 5</code>, the engine allocates memory, stores <code>5</code> at that location,
+                        and binds the name <code>x</code> to it. With <code>const</code>, that binding can never be
+                        changed. With <code>let</code>, the binding can be updated. With <code>var</code>, the binding
+                        is hoisted and function-scoped.</p>
+                </div>
+                <div class="tc-explain">
+                    <h4>⚡ Quick Decision Guide</h4>
+                    <ul>
+                        <li>Use <code>const</code> by default — 90% of variables should be <code>const</code></li>
+                        <li>Switch to <code>let</code> only when you need to reassign (loops, counters, UI state)</li>
+                        <li>Never use <code>var</code> in new code — it has confusing scope and hoisting behavior</li>
+                        <li><code>const</code> objects/arrays can still be <strong>mutated</strong> — only the binding
+                            is constant</li>
+                    </ul>
+                </div>
+                <div class="tc-callout warn">
+                    <span class="icon">⚠️</span>
+                    <div><strong>Common Pitfall:</strong> <code>const arr = []; arr.push(1)</code> works fine!
+                        <code>const</code> prevents <em>reassignment</em> (<code>arr = []</code>) but not
+                        <em>mutation</em>. Think of it as a read-only label, not a read-only value.</div>
+                </div>
+                <div class="tc-callout tip">
+                    <span class="icon">💡</span>
+                    <div><strong>Hoisting:</strong> <code>var</code> declarations are moved to the top of their function
+                        at compile time, so you can use them before the line they're declared. <code>let</code> and
+                        <code>const</code> are also hoisted but stay in a "temporal dead zone" until their declaration —
+                        accessing them throws a <code>ReferenceError</code>.</div>
+                </div>
+                <div class="tc-realworld">
+                    <h4>🌍 Real-World Usage</h4>
+                    <p>In a shopping cart: <code>const TAX_RATE = 0.15</code> (never changes),
+                        <code>let cartTotal = 0</code> (updated as items are added), <code>const items = []</code> (the
+                        array reference is const, but we push items into it). This pattern makes intent clear to other
+                        developers reading your code.</p>
+                </div>
+            </div>
+        </article>
+
+        <!-- DATA TYPES -->
+        <article class="topic-card" id="types">
+            <div class="tc-head">
+                <h2 class="tc-title">🔠 Data Types</h2><span class="tc-badge">string · number · boolean · null ·
+                    undefined · object · symbol</span>
+            </div>
+            <p class="tc-desc">JavaScript is dynamically typed — variables can hold any type. Use <code>typeof</code> to
+                check. Know the difference between <code>null</code> (intentional empty) and <code>undefined</code> (not
+                assigned).</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:8px;align-items:stretch">
+                    <div style="display:flex;flex-wrap:wrap;gap:6px">
+                        <button class="type-chip active" onclick="showType('string',this)"
+                            style="background:rgba(165,214,255,.12);color:#a5d6ff;border-color:rgba(165,214,255,.3)">String</button>
+                        <button class="type-chip" onclick="showType('number',this)"
+                            style="background:rgba(121,192,255,.1);color:#79c0ff;border-color:rgba(121,192,255,.3)">Number</button>
+                        <button class="type-chip" onclick="showType('boolean',this)"
+                            style="background:rgba(255,123,114,.1);color:#ff7b72;border-color:rgba(255,123,114,.3)">Boolean</button>
+                        <button class="type-chip" onclick="showType('null',this)"
+                            style="background:rgba(139,148,158,.1);color:#8b949e;border-color:rgba(139,148,158,.3)">Null</button>
+                        <button class="type-chip" onclick="showType('undefined',this)"
+                            style="background:rgba(139,148,158,.1);color:#8b949e;border-color:rgba(139,148,158,.3)">Undefined</button>
+                        <button class="type-chip" onclick="showType('object',this)"
+                            style="background:rgba(255,166,87,.1);color:#ffa657;border-color:rgba(255,166,87,.3)">Object</button>
+                        <button class="type-chip" onclick="showType('array',this)"
+                            style="background:rgba(63,185,80,.1);color:#3fb950;border-color:rgba(63,185,80,.3)">Array</button>
+                    </div>
+                    <div class="js-out" id="type-out"></div>
+                    <div id="type-explain"
+                        style="font-size:.8rem;line-height:1.7;color:rgba(240,240,255,.6);padding:10px 14px;background:rgba(245,158,11,.05);border-radius:8px;border-left:3px solid var(--level-color)">
+                    </div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code" id="type-code"></pre>
+                </div>
+            </div>
+            <div class="tc-ctrl">
+                <span class="ac-label">typeof check:</span>
+                <input class="ac-input" id="type-input" placeholder="Type any value..." style="width:200px"
+                    oninput="liveTypeof()">
+                <div id="typeof-result"
+                    style="font-size:.85rem;color:#ffa657;padding:4px 12px;font-family:'Fira Code',monospace"></div>
+            </div>
+            <div class="tc-deep">
+                <div class="tc-explain">
+                    <h4>🧬 Primitive vs Reference Types</h4>
+                    <p><strong>Primitives</strong> (string, number, boolean, null, undefined, symbol) are stored <em>by
+                            value</em> — copying them creates an independent copy. <strong>Reference types</strong>
+                        (objects, arrays, functions) are stored <em>by reference</em> — copying them copies the pointer,
+                        not the data. This is why <code>a = b = {}</code> makes both variables point to the same object.
+                    </p>
+                </div>
+                <div class="tc-explain">
+                    <h4>🔍 The typeof Quirks</h4>
+                    <ul>
+                        <li><code>typeof null</code> → <code>"object"</code> — a famous JavaScript bug (unfixed for
+                            backwards compatibility)</li>
+                        <li><code>typeof function(){}</code> → <code>"function"</code> — even though functions are
+                            objects</li>
+                        <li><code>typeof []</code> → <code>"object"</code> — use <code>Array.isArray()</code> to detect
+                            arrays</li>
+                        <li><code>typeof NaN</code> → <code>"number"</code> — NaN is technically a number type</li>
+                    </ul>
+                </div>
+                <div class="tc-callout info">
+                    <span class="icon">ℹ️</span>
+                    <div><strong>Dynamic Typing:</strong> JavaScript is <em>dynamically typed</em> — the same variable
+                        can hold different types at different times. <code>let x = 5; x = "hello"</code> is valid. This
+                        provides flexibility but also means you must be careful about unexpected type changes,
+                        especially in arithmetic.</div>
+                </div>
+                <div class="tc-callout danger">
+                    <span class="icon">🚫</span>
+                    <div><strong>NaN is contagious:</strong> Any arithmetic with <code>NaN</code> produces
+                        <code>NaN</code>. <code>NaN === NaN</code> is <code>false</code>! Always use
+                        <code>Number.isNaN(value)</code> to check for NaN, never <code>value === NaN</code>.</div>
+                </div>
+                <div class="tc-realworld">
+                    <h4>🌍 Real-World Usage</h4>
+                    <p>API responses return JSON where you often get <code>null</code> for missing data and
+                        <code>undefined</code> for keys that don't exist at all. Use <code>value ?? "default"</code>
+                        (nullish coalescing) to handle both. User age might be a <code>number</code> or
+                        <code>null</code> (not provided) — always check the type before arithmetic to avoid
+                        <code>NaN</code> results.</p>
+                </div>
+            </div>
+        </article>
+
+        <!-- OPERATORS -->
+        <article class="topic-card" id="operators">
+            <div class="tc-head">
+                <h2 class="tc-title">🔢 Operators</h2><span class="tc-badge">arithmetic · comparison · logical · ternary
+                    · nullish</span>
+            </div>
+            <p class="tc-desc">JavaScript operators work on values. Learn arithmetic (+−×÷%), comparison (== vs ===),
+                logical (&&, ||, !), ternary, and the modern nullish coalescing (??) operator.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:8px;align-items:stretch">
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end">
+                        <div>
+                            <div class="demo-label">Value A</div><input class="ac-input" id="op-a" value="10"
+                                type="number" style="width:80px" oninput="calcOp()">
+                        </div>
+                        <div>
+                            <div class="demo-label">Operator</div>
+                            <select class="ac-input" id="op-op" onchange="calcOp()" style="padding:8px 10px">
+                                <option value="+">+ add</option>
+                                <option value="-">- subtract</option>
+                                <option value="*">* multiply</option>
+                                <option value="/">/ divide</option>
+                                <option value="%">% modulo</option>
+                                <option value="**">** power</option>
+                                <option value="==">== loose equal</option>
+                                <option value="===">=== strict equal</option>
+                                <option value="!=">!= not equal</option>
+                                <option value="!==">!== strict not equal</option>
+                                <option value=">">&gt; greater</option>
+                                <option value="<">&lt; less</option>
+                                <option value="&&">&amp;&amp; AND</option>
+                                <option value="||">|| OR</option>
+                            </select>
+                        </div>
+                        <div>
+                            <div class="demo-label">Value B</div><input class="ac-input" id="op-b" value="3" type="text"
+                                style="width:80px" oninput="calcOp()">
+                        </div>
+                    </div>
+                    <div id="op-result" class="op-result"></div>
+                    <div class="js-out" id="op-out"></div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code" id="op-code"></pre>
+                </div>
+            </div>
+            <div class="tc-ctrl">
+                <span class="ac-label">Ternary:</span>
+                <input class="ac-input" id="tern-cond" placeholder="age >= 18" style="width:160px" value="10 > 5">
+                <button class="ac-btn" onclick="runTernary()">▶ Evaluate</button>
+                <span id="tern-result"
+                    style="font-family:'Fira Code',monospace;font-size:.85rem;color:#ffa657;padding:4px 12px"></span>
+            </div>
+            <div class="tc-deep">
+                <div class="tc-explain">
+                    <h4>⚖️ == vs === (Critical!)</h4>
+                    <p><code>==</code> (loose equality) does <strong>type coercion</strong> before comparing —
+                        <code>"5" == 5</code> is <code>true</code>. <code>===</code> (strict equality) compares
+                        <strong>both value AND type</strong> — <code>"5" === 5</code> is <code>false</code>.
+                        <strong>Always use <code>===</code></strong> in real code. The only exception: checking for both
+                        null and undefined at once with <code>value == null</code>.</p>
+                </div>
+                <div class="tc-explain">
+                    <h4>🔗 Logical Operators Deep Dive</h4>
+                    <ul>
+                        <li><code>&&</code> returns the <em>first falsy</em> value, or the last value if all truthy:
+                            <code>"a" && "b"</code> → <code>"b"</code></li>
+                        <li><code>||</code> returns the <em>first truthy</em> value: <code>"" || "default"</code> →
+                            <code>"default"</code></li>
+                        <li><code>??</code> (nullish coalescing) returns right side <em>only if left is
+                                null/undefined</em>: <code>0 ?? "d"</code> → <code>0</code></li>
+                        <li>Ternary <code>cond ? a : b</code> is an expression (returns a value), not a statement</li>
+                    </ul>
+                </div>
+                <div class="tc-callout warn">
+                    <span class="icon">⚠️</span>
+                    <div><strong>Short-circuit Evaluation:</strong> <code>&&</code> and <code>||</code> don't always
+                        evaluate the right side. <code>user && user.getName()</code> — if <code>user</code> is null,
+                        <code>getName()</code> is never called. This is used constantly for safe property access and
+                        conditional rendering in React.</div>
+                </div>
+                <div class="tc-realworld">
+                    <h4>🌍 Real-World Usage</h4>
+                    <p>Form validation: <code>age >= 18 ? "allowed" : "restricted"</code>. Default values:
+                        <code>const name = inputName || "Anonymous"</code>. Safe access:
+                        <code>const city = user && user.address && user.address.city</code> (or modern:
+                        <code>user?.address?.city</code>). Arithmetic operators: shopping cart totals, percentage
+                        calculations, pagination (<code>page % itemsPerPage</code>).</p>
+                </div>
+            </div>
+        </article>
+
+        <!-- TEMPLATE LITERALS -->
+        <article class="topic-card" id="templates">
+            <div class="tc-head">
+                <h2 class="tc-title">✍️ Template Literals</h2><span class="tc-badge">` backtick · ${} · multi-line ·
+                    tagged templates</span>
+            </div>
+            <p class="tc-desc">Template literals use backticks instead of quotes. They allow embedded expressions
+                <code>${expr}</code> and true multi-line strings — no more <code>+</code> concatenation!
+            </p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:8px;align-items:stretch">
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                        <div>
+                            <div class="demo-label">Name</div><input class="ac-input" id="tl-name" value="Abigail"
+                                oninput="buildTemplate()" style="width:100%">
+                        </div>
+                        <div>
+                            <div class="demo-label">Topic</div><input class="ac-input" id="tl-topic" value="JavaScript"
+                                oninput="buildTemplate()" style="width:100%">
+                        </div>
+                        <div>
+                            <div class="demo-label">Level</div><input class="ac-input" id="tl-level" type="number"
+                                value="5" oninput="buildTemplate()" style="width:100%">
+                        </div>
+                        <div>
+                            <div class="demo-label">Score (%)</div><input class="ac-input" id="tl-score" type="number"
+                                value="92" oninput="buildTemplate()" style="width:100%">
+                        </div>
+                    </div>
+                    <div class="demo-label">Output:</div>
+                    <div class="js-out" id="tl-out"></div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code" id="tl-code"></pre>
+                </div>
+            </div>
+            <div class="tc-deep">
+                <div class="tc-explain">
+                    <h4>📝 Why Template Literals?</h4>
+                    <p>Before template literals (ES6/2015), string concatenation in JavaScript was painful:
+                        <code>"Hello " + name + ", you scored " + score + "%"</code>. Template literals make this
+                        readable and support multi-line strings without <code>\n</code> pollution. They also allow
+                        <strong>any expression</strong> inside <code>${}</code>, not just variables — you can call
+                        functions, do math, or use ternaries.</p>
+                </div>
+                <div class="tc-explain">
+                    <h4>🚀 Advanced: Tagged Templates</h4>
+                    <p>A <strong>tagged template</strong> calls a function with the template:
+                        <code>html\`&lt;p&gt;${name}&lt;/p&gt;\`</code>. This is how libraries like
+                        <strong>styled-components</strong> (CSS-in-JS) and <strong>gql</strong> (GraphQL queries) work.
+                        The tag function receives the static strings and dynamic values separately, allowing powerful
+                        transformations like auto-escaping HTML to prevent XSS.</p>
+                </div>
+                <div class="tc-callout tip">
+                    <span class="icon">💡</span>
+                    <div><strong>Multi-line strings:</strong> Template literals preserve whitespace and newlines
+                        literally. This is perfect for building HTML strings, SQL queries, or email templates directly
+                        in JavaScript. Just be careful with indentation — it becomes part of the string.</div>
+                </div>
+                <div class="tc-realworld">
+                    <h4>🌍 Real-World Usage</h4>
+                    <p>Building dynamic HTML:
+                        <code>\`&lt;li class="${active ? 'active' : ''}"&gt;${item.name}&lt;/li&gt;\`</code>. API URLs:
+                        <code>\`https://api.example.com/users/${userId}/posts?page=${page}\`</code>. Notification
+                        messages:
+                        <code>\`Welcome back, ${user.name}! You have ${notifications.length} new message${notifications.length !== 1 ? 's' : ''}.\`</code>
+                    </p>
+                </div>
+            </div>
+        </article>
+
+        <!-- TYPE CONVERSION -->
+        <article class="topic-card" id="conversion">
+            <div class="tc-head">
+                <h2 class="tc-title">🔄 Type Conversion</h2><span class="tc-badge">Number() · String() · Boolean() ·
+                    parseInt · parseFloat · implicit coercion</span>
+            </div>
+            <p class="tc-desc">JavaScript converts types implicitly (coercion) or explicitly. Always prefer explicit
+                conversion to avoid surprises like <code>"5" + 3 = "53"</code> vs <code>5 + 3 = 8</code>.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:10px;align-items:stretch">
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end">
+                        <div style="flex:1;min-width:160px">
+                            <div class="demo-label">Input value</div><input class="ac-input" id="conv-in" value="42"
+                                oninput="runConversion()" style="width:100%">
+                        </div>
+                        <div>
+                            <div class="demo-label">Convert to</div>
+                            <select class="ac-input" id="conv-type" onchange="runConversion()" style="padding:8px 10px">
+                                <option value="number">Number()</option>
+                                <option value="string">String()</option>
+                                <option value="boolean">Boolean()</option>
+                                <option value="parseInt">parseInt()</option>
+                                <option value="parseFloat">parseFloat()</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="js-out" id="conv-out"></div>
+                    <div id="conv-warn"
+                        style="font-size:.8rem;color:#fbbf24;padding:6px 12px;display:none;border-radius:8px;background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.2)">
+                    </div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code" id="conv-code"></pre>
+                </div>
+            </div>
+            <div class="tc-ctrl">
+                <span class="ac-label">Coercion traps:</span>
+                <button class="ac-btn" onclick="showCoercion(0)">⚠ "5"+3</button>
+                <button class="ac-btn" onclick="showCoercion(1)">⚠ null+1</button>
+                <button class="ac-btn" onclick="showCoercion(2)">⚠ []+{}</button>
+                <button class="ac-btn" onclick="showCoercion(3)">⚠ true+true</button>
+                <span id="coerc-out"
+                    style="font-family:'Fira Code',monospace;font-size:.85rem;color:#ff7b72;padding:4px 14px"></span>
+            </div>
+            <div class="tc-deep">
+                <div class="tc-explain">
+                    <h4>🔄 Explicit vs Implicit Conversion</h4>
+                    <p><strong>Explicit conversion</strong> is when you deliberately convert: <code>Number("42")</code>,
+                        <code>String(100)</code>, <code>Boolean(0)</code>. <strong>Implicit coercion</strong> happens
+                        automatically when JavaScript needs a certain type — and it follows rules that often surprise
+                        beginners. The key rule: the <code>+</code> operator prefers strings (concatenation), while
+                        <code>-</code>, <code>*</code>, <code>/</code> always convert to numbers.</p>
+                </div>
+                <div class="tc-explain">
+                    <h4>📊 Falsy Values (Memorise These!)</h4>
+                    <p>Only 6 values are falsy in JavaScript: <code>false</code>, <code>0</code>, <code>""</code> (empty
+                        string), <code>null</code>, <code>undefined</code>, and <code>NaN</code>. <strong>Everything
+                            else is truthy</strong>, including <code>"0"</code> (non-empty string), <code>[]</code>
+                        (empty array), <code>{}</code> (empty object), and <code>-1</code>. This is why
+                        <code>if ([]) { }</code> runs — an empty array is truthy!</p>
+                </div>
+                <div class="tc-callout danger">
+                    <span class="icon">🚫</span>
+                    <div><strong>parseInt Parsing Rule:</strong> <code>parseInt</code> stops at the first non-numeric
+                        character: <code>parseInt("12px")</code> → <code>12</code>, <code>parseInt("px12")</code> →
+                        <code>NaN</code>. Always pass the radix: <code>parseInt("10", 10)</code> to avoid base-8
+                        surprises with strings like <code>"08"</code>.</div>
+                </div>
+                <div class="tc-callout tip">
+                    <span class="icon">💡</span>
+                    <div><strong>Double Bang Trick:</strong> <code>!!</code> converts any value to its boolean
+                        equivalent. <code>!!0</code> → <code>false</code>, <code>!!"hello"</code> → <code>true</code>.
+                        This is a quick way to coerce to boolean, commonly seen in React for conditional rendering:
+                        <code>{!!user && &lt;Profile /&gt;}</code>.</div>
+                </div>
+                <div class="tc-realworld">
+                    <h4>🌍 Real-World Usage</h4>
+                    <p>URL parameters are always strings: <code>new URLSearchParams(search).get("page")</code> returns
+                        <code>"2"</code> not <code>2</code> — convert with <code>Number()</code> or the unary
+                        <code>+</code> before using in calculations. Form inputs always produce strings too:
+                        <code>+(inputEl.value)</code> to convert. Use <code>Boolean(value)</code> to coerce for
+                        feature-flag checks or permission objects.</p>
+                </div>
+            </div>
+        </article>
+
+    </main>
+    <footer class="page-footer">
+        <p>🟡 Level 1: JS Basics — <strong>EthioPro Academy</strong></p>
+    </footer>
+    <script src="academy.js"></script>
+    <script>
+        'use strict';
+        // ── VARIABLES ──
+        const varCfg = {
+            const: {
+                demo: `const score = 100;\nconsole.log(score); // 100\n// score = 200; ❌ TypeError`,
+                notes: '<strong>const</strong>: block-scoped, cannot be reassigned. Use for values that should not change. Best practice: use <code>const</code> by default.',
+                runs: `<span class="js-log"><span class="val-str">const</span> score = <span class="val-num">100</span></span><span class="js-log">console.log(score) → <span class="val-num">100</span></span><span class="js-log"><span class="val-bool">// Cannot reassign — TypeError if tried</span></span>`
+            },
+            let: {
+                demo: `let count = 0;\ncount = count + 1; // ✅ allowed\nconsole.log(count); // 1`,
+                notes: '<strong>let</strong>: block-scoped, can be reassigned. Use when you need to change the value later (counters, loop variables, state).',
+                runs: `<span class="js-log"><span class="val-str">let</span> count = <span class="val-num">0</span></span><span class="js-log">count = count + 1  ✅</span><span class="js-log">console.log(count) → <span class="val-num">1</span></span>`
+            },
+            var: {
+                demo: `var x = 10;\nif (true) {\n  var x = 999; // same var!\n}\nconsole.log(x); // 999 😱`,
+                notes: '<strong>var</strong>: function-scoped (not block!), hoisted to top of function. Can cause bugs. <em>Avoid in modern JS</em> — use <code>let</code> or <code>const</code> instead.',
+                runs: `<span class="js-log"><span class="val-bool">var</span> x = <span class="val-num">10</span></span><span class="js-log">inside if: var x = <span class="val-num">999</span> (overwrites!)</span><span class="js-log">console.log(x) → <span class="val-num">999</span> <span class="val-bool">⚠ scope leak</span></span>`
+            }
+        };
+        let _currentVar = 'const';
+        window.showVar = function (type, btn) {
+            _currentVar = type;
+            document.querySelectorAll('article#variables .ac-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            const cfg = varCfg[type];
+            document.getElementById('var-out').innerHTML = cfg.runs;
+            document.getElementById('var-code').textContent = cfg.demo;
+            document.getElementById('var-notes').innerHTML = cfg.notes;
+        };
+        window.runVarDemo = function () {
+            const name = document.getElementById('var-name').value || 'score';
+            const val = document.getElementById('var-val').value || '100';
+            const num = parseFloat(val);
+            const isNum = !isNaN(num) && val.trim() !== '';
+            const displayVal = isNum ? `<span class="val-num">${num}</span>` : `<span class="val-str">"${val}"</span>`;
+            const code = `${_currentVar} ${name} = ${isNum ? val : `"${val}"`};\nconsole.log(${name}); // ${val}\nconsole.log(typeof ${name}); // "${isNum ? 'number' : 'string'}"`;
+            document.getElementById('var-out').innerHTML = `<span class="js-log">${_currentVar} ${name} = ${displayVal}</span><span class="js-log">console.log(${name}) → ${displayVal}</span><span class="js-log">typeof ${name} → <span class="val-str">"${isNum ? 'number' : 'string'}"</span></span>`;
+            document.getElementById('var-code').textContent = code;
+        };
+        showVar('const', null);
+
+        // ── DATA TYPES ──
+        const typeCfg = {
+            string: { val: '"Hello, World!"', explain: 'Strings are text, wrapped in quotes. Methods: <code>.length</code>, <code>.toUpperCase()</code>, <code>.slice()</code>, <code>.includes()</code>, <code>.split()</code>', code: `let name = "Abigail";\nconsole.log(typeof name);   // "string"\nconsole.log(name.length);   // 7\nconsole.log(name.toUpperCase()); // "ABIGAIL"\nconsole.log(name.includes("bi")); // true`, run: `<span class="js-log">let name = <span class="val-str">"Abigail"</span></span><span class="js-log">typeof name → <span class="val-str">"string"</span></span><span class="js-log">name.length → <span class="val-num">7</span></span><span class="js-log">name.toUpperCase() → <span class="val-str">"ABIGAIL"</span></span><span class="js-log">name.includes("bi") → <span class="val-bool">true</span></span>` },
+            number: { val: '42', explain: 'Numbers include integers AND decimals (no separate float type). Special values: <code>Infinity</code>, <code>-Infinity</code>, <code>NaN</code> (Not a Number).', code: `let age = 25;\nlet price = 9.99;\nconsole.log(typeof age);   // "number"\nconsole.log(10 / 0);       // Infinity\nconsole.log("abc" * 2);    // NaN\nconsole.log(Number.isNaN(NaN)); // true`, run: `<span class="js-log">let age = <span class="val-num">25</span></span><span class="js-log">typeof age → <span class="val-str">"number"</span></span><span class="js-log">10 / 0 → <span class="val-num">Infinity</span></span><span class="js-log">"abc" * 2 → <span class="val-num">NaN</span></span><span class="js-log">Number.isNaN(NaN) → <span class="val-bool">true</span></span>` },
+            boolean: { val: 'true', explain: 'Booleans are <code>true</code> or <code>false</code>. Falsy values: <code>0</code>, <code>""</code>, <code>null</code>, <code>undefined</code>, <code>NaN</code>, <code>false</code>. Everything else is truthy.', code: `let isLoggedIn = true;\nconsole.log(typeof isLoggedIn); // "boolean"\nconsole.log(!isLoggedIn);  // false\nconsole.log(!!0);          // false (falsy)\nconsole.log(!!"hello");    // true (truthy)`, run: `<span class="js-log">let isLoggedIn = <span class="val-bool">true</span></span><span class="js-log">typeof isLoggedIn → <span class="val-str">"boolean"</span></span><span class="js-log">!isLoggedIn → <span class="val-bool">false</span></span><span class="js-log">!!0 → <span class="val-bool">false</span> (0 is falsy)</span><span class="js-log">!!"hello" → <span class="val-bool">true</span> (truthy)</span>` },
+            null: { val: 'null', explain: '<code>null</code> is an intentional empty value — it means "no value, on purpose". When you assign <code>typeof null</code> you get <code>"object"</code> — this is a historical bug in JS!', code: `let user = null; // intentionally empty\nconsole.log(typeof null); // "object" ← JS bug!\nconsole.log(null == undefined);  // true\nconsole.log(null === undefined); // false`, run: `<span class="js-log">let user = <span class="val-null">null</span></span><span class="js-log">typeof null → <span class="val-str">"object"</span> <span class="val-bool">⚠ JS quirk!</span></span><span class="js-log">null == undefined → <span class="val-bool">true</span></span><span class="js-log">null === undefined → <span class="val-bool">false</span></span>` },
+            undefined: { val: 'undefined', explain: '<code>undefined</code> means a variable was declared but not assigned. Functions return <code>undefined</code> by default. Different from <code>null</code> — not intentional.', code: `let x;\nconsole.log(x);          // undefined\nconsole.log(typeof x);   // "undefined"\nfunction greet() {}      // no return\nconsole.log(greet());    // undefined`, run: `<span class="js-log">let x  (not assigned)</span><span class="js-log">console.log(x) → <span class="val-null">undefined</span></span><span class="js-log">typeof x → <span class="val-str">"undefined"</span></span><span class="js-log">greet() (no return) → <span class="val-null">undefined</span></span>` },
+            object: { val: '{name:"Abigail"}', explain: 'Objects store key-value pairs. Access with <code>dot notation</code> or <code>["bracket"]</code>. Everything that is not a primitive is an object (including arrays and functions).', code: `const user = { name: "Abigail", age: 22 };\nconsole.log(typeof user);   // "object"\nconsole.log(user.name);     // "Abigail"\nconsole.log(user["age"]);   // 22\nconsole.log(Object.keys(user)); // ["name","age"]`, run: `<span class="js-log">const user = <span class="val-obj">{name:"Abigail",age:22}</span></span><span class="js-log">typeof user → <span class="val-str">"object"</span></span><span class="js-log">user.name → <span class="val-str">"Abigail"</span></span><span class="js-log">user["age"] → <span class="val-num">22</span></span><span class="js-log">Object.keys(user) → <span class="val-obj">["name","age"]</span></span>` },
+            array: { val: '[1,2,3]', explain: 'Arrays are ordered lists. They are objects with numeric keys. Methods: <code>.push()</code>, <code>.pop()</code>, <code>.map()</code>, <code>.filter()</code>, <code>.find()</code>. Use <code>Array.isArray()</code> to check.', code: `const nums = [10, 20, 30];\nconsole.log(typeof nums);       // "object"!\nconsole.log(Array.isArray(nums)); // true\nconsole.log(nums[0]);           // 10\nconsole.log(nums.length);       // 3`, run: `<span class="js-log">const nums = <span class="val-obj">[10, 20, 30]</span></span><span class="js-log">typeof nums → <span class="val-str">"object"</span> <span class="val-bool">(arrays are objects!)</span></span><span class="js-log">Array.isArray(nums) → <span class="val-bool">true</span></span><span class="js-log">nums[0] → <span class="val-num">10</span></span><span class="js-log">nums.length → <span class="val-num">3</span></span>` }
+        };
+        window.showType = function (type, btn) {
+            const cfg = typeCfg[type];
+            document.getElementById('type-out').innerHTML = cfg.run;
+            document.getElementById('type-code').textContent = cfg.code;
+            document.getElementById('type-explain').innerHTML = cfg.explain;
+            document.querySelectorAll('.type-chip').forEach(c => c.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+        };
+        window.liveTypeof = function () {
+            const v = document.getElementById('type-input').value;
+            let type = '';
+            try { type = typeof eval(v); } catch (e) { type = 'error'; }
+            document.getElementById('typeof-result').textContent = v ? `typeof "${v}" → "${type}"` : '';
+        };
+        showType('string', document.querySelector('.type-chip'));
+
+        // ── OPERATORS ──
+        window.calcOp = function () {
+            const a = document.getElementById('op-a').value;
+            const bRaw = document.getElementById('op-b').value;
+            const op = document.getElementById('op-op').value;
+            let result, out = '';
+            try {
+                result = eval(`(${isNaN(a) ? '"' + a + '"' : a}) ${op} (${isNaN(bRaw) ? '"' + bRaw + '"' : bRaw})`);
+                const type = typeof result;
+                const styled = type === 'string' ? `<span class="val-str">"${result}"</span>` : type === 'boolean' ? `<span class="val-bool">${result}</span>` : `<span class="val-num">${result}</span>`;
+                document.getElementById('op-result').innerHTML = styled;
+                document.getElementById('op-out').innerHTML = `<span class="js-log">${a} ${op} ${bRaw} → ${styled}</span><span class="js-log">typeof result → <span class="val-str">"${type}"</span></span>`;
+                document.getElementById('op-code').textContent = `const a = ${a};\nconst b = ${bRaw};\nconst result = a ${op} b;\nconsole.log(result); // ${result}\nconsole.log(typeof result); // "${type}"`;
+            } catch (e) { document.getElementById('op-result').innerHTML = `<span style="color:#f87171">Error</span>`; }
+        };
+        window.runTernary = function () {
+            const cond = document.getElementById('tern-cond').value || '10 > 5';
+            let res = '';
+            try { res = eval(cond) ? `<span class="val-bool">true</span> → runs first branch` : `<span class="val-bool">false</span> → runs second branch`; }
+            catch (e) { res = `<span class="val-bool">Error</span>`; }
+            document.getElementById('tern-result').innerHTML = `${cond} → ${res}`;
+        };
+        document.getElementById('tern-cond').value = '10 > 5';
+        calcOp();
+        const coercions = [
+            ['"5" + 3', '→ "53" (3 coerced to string, then concatenated)'],
+            ['null + 1', '→ 1 (null coerces to 0)'],
+            ['[] + {}', '→ "[object Object]" (both to string)'],
+            ['true + true', '→ 2 (booleans coerce to 1)']
+        ];
+        window.showCoercion = function (i) {
+            document.getElementById('coerc-out').textContent = coercions[i][0] + ' ' + coercions[i][1];
+        };
+
+        // ── TEMPLATE LITERALS ──
+        window.buildTemplate = function () {
+            const name = document.getElementById('tl-name').value || 'Learner';
+            const topic = document.getElementById('tl-topic').value || 'JS';
+            const level = document.getElementById('tl-level').value || '1';
+            const score = document.getElementById('tl-score').value || '0';
+            const pass = +score >= 60;
+            const msg = `Hello ${name}! You completed ${topic} Level ${level} with a score of ${score}%. ${pass ? '🎉 Excellent!' : 'Keep practicing!'}`;
+            document.getElementById('tl-out').innerHTML = `<span class="js-log val-str">"${msg}"</span>`;
+            document.getElementById('tl-code').textContent = `const name  = "${name}";\nconst topic = "${topic}";\nconst level = ${level};\nconst score = ${score};\n\nconst msg = \`Hello \${name}! You completed \${topic}\n  Level \${level} with a score of \${score}%.\n  \${score >= 60 ? '🎉 Excellent!' : 'Keep practicing!'}\`;\n\nconsole.log(msg);\n// "${msg}"`;
+        };
+        buildTemplate();
+
+        // ── TYPE CONVERSION ──
+        window.runConversion = function () {
+            const val = document.getElementById('conv-in').value;
+            const type = document.getElementById('conv-type').value;
+            const warn = document.getElementById('conv-warn');
+            let result, code = '';
+            try {
+                if (type === 'number') result = Number(val);
+                else if (type === 'string') result = String(val);
+                else if (type === 'boolean') result = Boolean(val);
+                else if (type === 'parseInt') result = parseInt(val, 10);
+                else result = parseFloat(val);
+                const isNaNVal = typeof result === 'number' && isNaN(result);
+                warn.style.display = isNaNVal ? 'block' : 'none';
+                if (isNaNVal) warn.textContent = '⚠ Result is NaN — the value could not be converted to a valid number.';
+                const styled = typeof result === 'string' ? `<span class="val-str">"${result}"</span>` : typeof result === 'boolean' ? `<span class="val-bool">${result}</span>` : `<span class="val-num">${result}</span>`;
+                document.getElementById('conv-out').innerHTML = `<span class="js-log">Input: <span class="val-str">"${val}"</span> (typeof → <span class="val-str">"${typeof val}"</span>)</span><span class="js-log">${type}("${val}") → ${styled}</span><span class="js-log">typeof result → <span class="val-str">"${typeof result}"</span></span>`;
+                document.getElementById('conv-code').textContent = `const val = "${val}"; // string\nconst converted = ${type}(val);\nconsole.log(converted); // ${JSON.stringify(result)}\nconsole.log(typeof converted); // "${typeof result}"`;
+            } catch (e) { }
+        };
+        runConversion();
+    </script>
+</body>
+
+</html>

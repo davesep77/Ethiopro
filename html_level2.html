@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Level 2: Forms & Input — EthioPro Academy</title>
+    <link rel="stylesheet" href="academy.css">
+    <style>
+        :root {
+            --level-color: #f97316;
+            --level-color-faint: rgba(249, 115, 22, .18);
+            --level-gradient: linear-gradient(135deg, #f97316, #ef4444);
+            --badge-bg: rgba(249, 115, 22, .15);
+            --badge-color: #f97316;
+        }
+
+        .html-preview {
+            background: #fff;
+            color: #111;
+            border-radius: 10px;
+            padding: 18px;
+            min-height: 60px;
+            font-family: sans-serif;
+        }
+
+        .html-preview label {
+            display: block;
+            font-size: .85rem;
+            margin-bottom: 4px;
+            font-weight: 600;
+            color: #444;
+        }
+
+        .html-preview input,
+        .html-preview select,
+        .html-preview textarea {
+            display: block;
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-family: sans-serif;
+            font-size: .9rem;
+            margin-bottom: 12px;
+        }
+
+        .html-preview button {
+            padding: 9px 20px;
+            background: #f97316;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .html-preview fieldset {
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 12px;
+        }
+
+        .html-preview legend {
+            font-weight: 700;
+            padding: 0 8px;
+        }
+
+        .form-builder-area {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-height: 60px;
+        }
+
+        .fb-field {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background: rgba(249, 115, 22, .08);
+            border: 1px solid rgba(249, 115, 22, .2);
+            border-radius: 8px;
+            font-size: .82rem;
+            font-family: 'Fira Code', monospace;
+        }
+
+        .fb-rm {
+            background: transparent;
+            border: none;
+            color: #f87171;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-left: auto;
+        }
+
+        .input-type-card {
+            padding: 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(249, 115, 22, .3);
+            background: rgba(249, 115, 22, .06);
+        }
+
+        .input-type-label {
+            font-size: .72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            color: #fb923c;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="main-nav" id="main-nav"></nav>
+    <header class="page-hero">
+        <h1>🟠 <span>Forms & Input</span></h1>
+        <p>Collect data from users — input types, validation, labels, selects, checkboxes and more</p>
+        <div class="level-pills">
+            <a href="#input-types">Input Types</a><a href="#form-builder">Form Builder</a>
+            <a href="#select">Select</a><a href="#checkboxes">Checkboxes &amp; Radio</a>
+            <a href="#textarea">Textarea</a><a href="#validation">Validation</a>
+            <a href="#phone">📞 Phone + Country Codes</a>
+        </div>
+    </header>
+    <main class="page-body">
+
+        <!-- INPUT TYPES -->
+        <article class="topic-card" id="input-types">
+            <div class="tc-head">
+                <h2 class="tc-title">🎛 Input Types</h2><span class="tc-badge">text · email · password · number · date ·
+                    color · range · file</span>
+            </div>
+            <p class="tc-desc">HTML5 introduced many input types. Each tells the browser the kind of data expected —
+                enabling keyboard hints on mobile and built-in validation.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:10px;align-items:stretch">
+                    <div class="demo-label">Choose input type:</div>
+                    <select class="ac-input" id="itype-select" onchange="setInputType(this.value)"
+                        style="padding:8px 12px">
+                        <option value="text">text — plain text</option>
+                        <option value="email">email — validates @ format</option>
+                        <option value="password">password — hidden chars</option>
+                        <option value="number">number — numeric + spinner</option>
+                        <option value="tel">tel — phone keyboard on mobile</option>
+                        <option value="url">url — URL format</option>
+                        <option value="date">date — date picker</option>
+                        <option value="time">time — time picker</option>
+                        <option value="color">color — color picker</option>
+                        <option value="range">range — slider</option>
+                        <option value="search">search — search semantics</option>
+                        <option value="file">file — file picker</option>
+                        <option value="checkbox">checkbox — toggle</option>
+                        <option value="radio">radio — one of group</option>
+                    </select>
+                    <div id="itype-card" class="input-type-card">
+                        <div class="input-type-label" id="itype-label">Text input</div>
+                        <div id="itype-preview" class="html-preview"></div>
+                    </div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code" id="itype-code">&lt;label for="name"&gt;Full Name&lt;/label&gt;
+&lt;input type="text" id="name"
+  name="name"
+  placeholder="Enter your name"
+  required&gt;</pre>
+                </div>
+            </div>
+        </article>
+
+        <!-- FORM BUILDER -->
+        <article class="topic-card" id="form-builder">
+            <div class="tc-head">
+                <h2 class="tc-title">🏗 Form Builder</h2><span class="tc-badge">form · action · method · fieldset</span>
+            </div>
+            <p class="tc-desc">Click the buttons to add fields to a live form. See the generated HTML code update
+                instantly.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:10px;align-items:stretch">
+                    <div class="demo-label">Add fields:</div>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap">
+                        <button class="ac-btn" onclick="addField('text','Full Name','name')">+ Text</button>
+                        <button class="ac-btn" onclick="addField('email','Email','email')">+ Email</button>
+                        <button class="ac-btn" onclick="addField('password','Password','pass')">+ Password</button>
+                        <button class="ac-btn" onclick="addField('number','Age','age')">+ Number</button>
+                        <button class="ac-btn" onclick="addField('tel','Phone','phone')">+ Tel</button>
+                        <button class="ac-btn" onclick="addField('date','Birthday','dob')">+ Date</button>
+                        <button class="ac-btn" onclick="clearFormBuilder()"
+                            style="background:rgba(244,114,182,.1);border-color:rgba(244,114,182,.3);color:#f9a8d4">🗑
+                            Clear</button>
+                    </div>
+                    <div class="form-builder-area" id="fb-fields"></div>
+                    <div class="html-preview" id="fb-preview"></div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code" id="fb-code">&lt;!-- Add fields above
+  to generate code --&gt;</pre>
+                </div>
+            </div>
+        </article>
+
+        <!-- SELECT -->
+        <article class="topic-card" id="select">
+            <div class="tc-head">
+                <h2 class="tc-title">📋 Select & Options</h2><span class="tc-badge">select · option · optgroup ·
+                    multiple</span>
+            </div>
+            <p class="tc-desc">The &lt;select&gt; element creates a dropdown. Add &lt;option&gt; items and group them
+                with &lt;optgroup&gt;.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:8px;align-items:stretch">
+                    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+                        <input class="ac-input" id="opt-input" placeholder="Type option label then press Add"
+                            style="flex:1">
+                        <button class="ac-btn" onclick="addOption()">+ Add</button>
+                        <label class="ac-label"><input type="checkbox" id="sel-multi" onchange="buildSelect()">
+                            multiple</label>
+                        <label class="ac-label"><input type="checkbox" id="sel-disabled" onchange="buildSelect()">
+                            disabled</label>
+                    </div>
+                    <div id="sel-preview" class="html-preview"></div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code" id="sel-code"></pre>
+                </div>
+            </div>
+            <div class="tc-ctrl">
+                <span class="ac-label">Options:</span>
+                <button class="ac-btn active" onclick="addOption('HTML')">HTML</button>
+                <button class="ac-btn" onclick="addOption('CSS')">CSS</button>
+                <button class="ac-btn" onclick="addOption('JavaScript')">JavaScript</button>
+                <button class="ac-btn" onclick="clearOptions()">Clear</button>
+            </div>
+        </article>
+
+        <!-- CHECKBOXES & RADIO -->
+        <article class="topic-card" id="checkboxes">
+            <div class="tc-head">
+                <h2 class="tc-title">☑ Checkboxes & Radio Buttons</h2><span class="tc-badge">checkbox · radio · group ·
+                    checked</span>
+            </div>
+            <p class="tc-desc">Checkboxes allow multiple selections. Radio buttons allow only ONE selection per group
+                (they share the same <code>name</code>).</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:12px">
+                    <div id="check-preview" class="html-preview">
+                        <p style="font-weight:700;margin-bottom:8px">What do you love? (checkboxes):</p>
+                        <label><input type="checkbox" checked> HTML</label><br>
+                        <label><input type="checkbox" checked> CSS</label><br>
+                        <label><input type="checkbox"> JavaScript</label><br>
+                        <p style="font-weight:700;margin:12px 0 8px">Experience level (radio):</p>
+                        <label><input type="radio" name="level" value="beginner" checked> Beginner</label><br>
+                        <label><input type="radio" name="level" value="inter"> Intermediate</label><br>
+                        <label><input type="radio" name="level" value="expert"> Expert</label>
+                    </div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code">&lt;!-- Checkboxes: multiple selections --&gt;
+&lt;label&gt;
+  &lt;input type="checkbox" name="tech"
+    value="html" checked&gt; HTML
+&lt;/label&gt;
+&lt;label&gt;
+  &lt;input type="checkbox" name="tech"
+    value="css"&gt; CSS
+&lt;/label&gt;
+
+&lt;!-- Radio: ONE per group (same name) --&gt;
+&lt;label&gt;
+  &lt;input type="radio" name="level"
+    value="beginner" checked&gt; Beginner
+&lt;/label&gt;
+&lt;label&gt;
+  &lt;input type="radio" name="level"
+    value="expert"&gt; Expert
+&lt;/label&gt;</pre>
+                </div>
+            </div>
+        </article>
+
+        <!-- TEXTAREA -->
+        <article class="topic-card" id="textarea">
+            <div class="tc-head">
+                <h2 class="tc-title">📝 Textarea</h2><span class="tc-badge">rows · cols · maxlength · resize</span>
+            </div>
+            <p class="tc-desc">Use &lt;textarea&gt; for multi-line text input. Unlike &lt;input&gt;, it has a cols and
+                rows attribute and can be resized by users.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:8px;align-items:stretch">
+                    <div style="display:flex;gap:12px;flex-wrap:wrap">
+                        <label class="ac-label">Rows: <span id="ta-rows-v">4</span>
+                            <input class="ac-range" id="ta-rows" type="range" min="2" max="10" value="4"
+                                oninput="buildTextarea()"></label>
+                        <label class="ac-label">maxlength: <span id="ta-max-v">200</span>
+                            <input class="ac-range" id="ta-max" type="range" min="20" max="500" value="200"
+                                oninput="buildTextarea()"></label>
+                        <label class="ac-label">resize:
+                            <select class="ac-input" id="ta-resize" onchange="buildTextarea()" style="padding:5px 8px">
+                                <option value="both">both</option>
+                                <option value="none">none</option>
+                                <option value="horizontal">horizontal</option>
+                                <option value="vertical">vertical</option>
+                            </select>
+                        </label>
+                    </div>
+                    <div class="html-preview">
+                        <label><strong>Your message:</strong></label>
+                        <textarea id="ta-preview" style="resize:both;font-family:sans-serif" rows="4" maxlength="200"
+                            placeholder="Write your message here..."></textarea>
+                        <div id="ta-count" style="font-size:.75rem;color:#666;text-align:right">0 / 200</div>
+                    </div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code" id="ta-code">&lt;label for="msg"&gt;Message&lt;/label&gt;
+&lt;textarea id="msg" rows="4"
+  maxlength="200"
+  placeholder="Write here..."
+  style="resize:both"&gt;
+&lt;/textarea&gt;</pre>
+                </div>
+            </div>
+        </article>
+
+        <!-- VALIDATION -->
+        <article class="topic-card" id="validation">
+            <div class="tc-head">
+                <h2 class="tc-title">✅ Form Validation</h2><span class="tc-badge">required · minlength · pattern · min ·
+                    max</span>
+            </div>
+            <p class="tc-desc">HTML5 provides built-in form validation — no JavaScript needed. Toggle the attributes
+                then try submitting.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:10px;align-items:stretch">
+                    <div style="display:flex;gap:8px;flex-wrap:wrap">
+                        <label class="ac-label"><input type="checkbox" id="v-req" checked onchange="buildValidation()">
+                            required</label>
+                        <label class="ac-label"><input type="checkbox" id="v-min" onchange="buildValidation()">
+                            minlength="8"</label>
+                        <label class="ac-label"><input type="checkbox" id="v-max" onchange="buildValidation()">
+                            maxlength="20"</label>
+                        <label class="ac-label"><input type="checkbox" id="v-pat" onchange="buildValidation()"> pattern
+                            (letters only)</label>
+                    </div>
+                    <div class="html-preview">
+                        <form id="val-form" onsubmit="validateDemo(event)">
+                            <label>Username:</label>
+                            <input type="text" id="val-input" placeholder="Try submitting empty...">
+                            <button type="submit">Validate →</button>
+                        </form>
+                        <div id="val-msg" style="margin-top:8px;font-size:.85rem;font-weight:600"></div>
+                    </div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code" id="val-code">&lt;input type="text"
+  required
+  placeholder="Username"&gt;</pre>
+                </div>
+            </div>
+        </article>
+
+        <!-- PHONE + COUNTRY CODES -->
+        <article class="topic-card" id="phone">
+            <div class="tc-head">
+                <h2 class="tc-title">📞 Phone Number with Country Codes</h2>
+                <span class="tc-badge">tel · select · optgroup · all 250+ countries</span>
+            </div>
+            <p class="tc-desc">A professional phone input pairs a country code selector with a tel input. Use
+                &lt;optgroup&gt; to group countries by region. Search below filters in real time.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:10px;align-items:stretch">
+                    <input class="ac-input" id="cc-search" placeholder="🔍 Filter countries..."
+                        oninput="filterCountries()" style="width:100%">
+                    <div class="html-preview">
+                        <label for="cc-phone"><strong>Phone Number</strong></label>
+                        <div style="display:flex;gap:8px">
+                            <select id="cc-select" onchange="buildPhoneCode()"
+                                style="flex:0 0 auto;padding:8px 6px;border:1px solid #ccc;border-radius:6px;font-family:sans-serif;font-size:.88rem;max-width:210px"></select>
+                            <input type="tel" id="cc-phone-input" placeholder="712 345 678" oninput="buildPhoneCode()"
+                                style="flex:1;padding:8px 10px;border:1px solid #ccc;border-radius:6px;font-family:sans-serif;font-size:.9rem">
+                        </div>
+                        <div id="cc-full" style="margin-top:8px;font-size:.82rem;color:#555;font-family:monospace">Full
+                            number: —</div>
+                    </div>
+                    <div id="cc-count-label" style="font-size:.75rem;color:rgba(255,255,255,.4);text-align:right">250
+                        countries loaded</div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code" id="cc-code">&lt;select name="countryCode"&gt;
+  &lt;optgroup label="Africa"&gt;
+    &lt;option value="+251"&gt;🇪🇹 Ethiopia (+251)&lt;/option&gt;
+    ...
+  &lt;/optgroup&gt;
+  &lt;optgroup label="Europe"&gt;
+    &lt;option value="+44"&gt;🇬🇧 United Kingdom (+44)&lt;/option&gt;
+    ...
+  &lt;/optgroup&gt;
+&lt;/select&gt;
+&lt;input type="tel" name="phone" placeholder="712 345 678"&gt;</pre>
+                </div>
+            </div>
+        </article>
+
+    </main>
+    <footer class="page-footer">
+        <p>🟠 Level 2: Forms & Input — <strong>EthioPro Academy</strong></p>
+    </footer>
+    <script src="academy.js"></script>
+    <script>
+        'use strict';
+        // ── INPUT TYPES ──
+        const inputTypeConfig = {
+            text: { label: 'Text input — plain text, no restrictions', html: `<label for="i">Full Name</label><input type="text" id="i" placeholder="Enter your name">` },
+            email: { label: 'Email — browser validates @ format', html: `<label for="i">Email</label><input type="email" id="i" placeholder="you@example.com">` },
+            password: { label: 'Password — characters are hidden', html: `<label for="i">Password</label><input type="password" id="i" placeholder="••••••••">` },
+            number: { label: 'Number — shows spinner arrows, validates numeric', html: `<label for="i">Age</label><input type="number" id="i" min="0" max="120" placeholder="25">` },
+            tel: { label: 'Tel — triggers phone keyboard on mobile', html: `<label for="i">Phone</label><input type="tel" id="i" placeholder="+1 555 0100">` },
+            url: { label: 'URL — validates web address format', html: `<label for="i">Website</label><input type="url" id="i" placeholder="https://example.com">` },
+            date: { label: 'Date — native date picker', html: `<label for="i">Birthday</label><input type="date" id="i">` },
+            time: { label: 'Time — native time picker', html: `<label for="i">Meeting time</label><input type="time" id="i">` },
+            color: { label: 'Color — native color picker', html: `<label for="i">Pick a color</label><input type="color" id="i" value="#f97316">` },
+            range: { label: 'Range — slider, returns number between min and max', html: `<label for="i">Volume: <output>50</output></label><input type="range" id="i" min="0" max="100" value="50" oninput="this.previousElementSibling.querySelector('output').value=this.value">` },
+            search: { label: 'Search — semantic, may show clear X button', html: `<label for="i">Search</label><input type="search" id="i" placeholder="Search topics...">` },
+            file: { label: 'File — opens file picker dialog', html: `<label for="i">Upload file</label><input type="file" id="i">` },
+            checkbox: { label: 'Checkbox — boolean true/false toggle', html: `<label><input type="checkbox" checked> I agree to the terms</label>` },
+            radio: { label: 'Radio — one of a group selected at a time', html: `<label><input type="radio" name="r" checked> Option A</label><br><label><input type="radio" name="r"> Option B</label><br><label><input type="radio" name="r"> Option C</label>` },
+        };
+        window.setInputType = function (type) {
+            const cfg = inputTypeConfig[type] || inputTypeConfig.text;
+            document.getElementById('itype-label').textContent = cfg.label;
+            document.getElementById('itype-preview').innerHTML = cfg.html;
+            const code = document.getElementById('itype-code');
+            if (code) {
+                const idxStr = type === 'checkbox' || type === 'radio' ? '' : ` id="${type}1"`;
+                code.textContent = type === 'checkbox'
+                    ? `<label>\n  <input type="checkbox" checked>\n  I agree to the terms\n</label>`
+                    : type === 'radio'
+                        ? `<label>\n  <input type="radio" name="group"\n    value="a" checked> Option A\n</label>`
+                        : `<label for="${type}1">Label</label>\n<input type="${type}"${idxStr}\n  name="${type}"\n  placeholder="..."\n  required>`;
+            }
+        };
+        setInputType('text');
+
+        // ── FORM BUILDER ──
+        const fbFields = [];
+        window.addField = function (type, label, name) {
+            fbFields.push({ type, label, name });
+            renderFormBuilder();
+        };
+        window.clearFormBuilder = function () { fbFields.length = 0; renderFormBuilder(); };
+        function renderFormBuilder() {
+            const fields = document.getElementById('fb-fields');
+            const preview = document.getElementById('fb-preview');
+            const code = document.getElementById('fb-code');
+            if (!fields) return;
+            fields.innerHTML = '';
+            fbFields.forEach((f, i) => {
+                const row = document.createElement('div');
+                row.className = 'fb-field';
+                row.innerHTML = `<span>${f.type}</span><span style="color:rgba(255,255,255,.5)">"${f.label}"</span><button class="fb-rm" onclick="fbFields.splice(${i},1);renderFormBuilder()">✕</button>`;
+                fields.appendChild(row);
+            });
+            if (fbFields.length === 0) {
+                if (preview) preview.innerHTML = '<span style="color:#999">Add fields above →</span>';
+                if (code) code.textContent = '<!-- Add fields above\n  to generate code -->';
+                return;
+            }
+            const htmlFields = fbFields.map(f => `<label for="${f.name}">${f.label}</label>\n<input type="${f.type}" id="${f.name}" name="${f.name}">`);
+            const htmlForm = `<form action="/submit" method="POST">\n${fbFields.map(f => `  <label for="${f.name}">${f.label}</label>\n  <input type="${f.type}" id="${f.name}" name="${f.name}">`).join('\n')}\n  <button type="submit">Submit</button>\n</form>`;
+            if (preview) { preview.innerHTML = htmlForm; }
+            if (code) code.textContent = htmlForm;
+        }
+
+        // ── SELECT ──
+        const selOptions = [];
+        window.addOption = function (val) {
+            const v = val || document.getElementById('opt-input')?.value.trim();
+            if (!v) return;
+            selOptions.push(v);
+            const inp = document.getElementById('opt-input');
+            if (inp) inp.value = '';
+            buildSelect();
+        };
+        window.clearOptions = function () { selOptions.length = 0; buildSelect(); };
+        window.buildSelect = function () {
+            const multi = document.getElementById('sel-multi')?.checked;
+            const disabled = document.getElementById('sel-disabled')?.checked;
+            const preview = document.getElementById('sel-preview');
+            const code = document.getElementById('sel-code');
+            const opts = selOptions.map(o => `<option value="${o.toLowerCase()}">${o}</option>`).join('');
+            const attrs = `${multi ? ' multiple' : ''}${disabled ? ' disabled' : ''}`;
+            if (preview) preview.innerHTML = `<label for="sl">Choose language:</label><select id="sl"${attrs}>${opts || '<option>Add options above</option>'}</select>`;
+            if (code) code.textContent = `<label for="sl">Choose language:</label>\n<select id="sl" name="lang"${attrs}>\n${selOptions.map(o => `  <option value="${o.toLowerCase()}">${o}</option>`).join('\n')}\n</select>`;
+        };
+        buildSelect();
+
+        // ── TEXTAREA ──
+        window.buildTextarea = function () {
+            const rows = document.getElementById('ta-rows')?.value || 4;
+            const max = document.getElementById('ta-max')?.value || 200;
+            const resize = document.getElementById('ta-resize')?.value || 'both';
+            document.getElementById('ta-rows-v').textContent = rows;
+            document.getElementById('ta-max-v').textContent = max;
+            const ta = document.getElementById('ta-preview');
+            if (ta) { ta.rows = rows; ta.maxLength = max; ta.style.resize = resize; }
+            ta?.addEventListener('input', () => { document.getElementById('ta-count').textContent = `${ta.value.length} / ${max}`; });
+            const code = document.getElementById('ta-code');
+            if (code) code.textContent = `<label for="msg">Message</label>\n<textarea id="msg"\n  rows="${rows}"\n  maxlength="${max}"\n  style="resize:${resize}"\n  placeholder="Write here...">\n</textarea>`;
+        };
+        buildTextarea();
+
+        // ── VALIDATION ──
+        window.buildValidation = function () {
+            const req = document.getElementById('v-req')?.checked;
+            const min = document.getElementById('v-min')?.checked;
+            const max = document.getElementById('v-max')?.checked;
+            const pat = document.getElementById('v-pat')?.checked;
+            const inp = document.getElementById('val-input');
+            if (inp) {
+                inp.required = req;
+                inp.minLength = min ? 8 : 0;
+                inp.maxLength = max ? 20 : 999;
+                inp.pattern = pat ? '[A-Za-z]+' : '';
+                inp.placeholder = [req && 'required', min && 'min 8 chars', max && 'max 20', pat && 'letters only'].filter(Boolean).join(', ') || 'Enter text...';
+            }
+            const attrs = [req && 'required', min && 'minlength="8"', max && 'maxlength="20"', pat && 'pattern="[A-Za-z]+"'].filter(Boolean);
+            const code = document.getElementById('val-code');
+            if (code) code.textContent = `<input type="text"\n  ${attrs.join('\n  ')}\n  placeholder="Username">`;
+        };
+        buildValidation();
+
+        window.validateDemo = function (e) {
+            e.preventDefault();
+            const inp = document.getElementById('val-input');
+            const msg = document.getElementById('val-msg');
+            if (inp.checkValidity()) {
+                msg.style.color = '#16a34a'; msg.textContent = '✅ Valid! Form would submit.';
+            } else {
+                msg.style.color = '#dc2626'; msg.textContent = '❌ ' + inp.validationMessage;
+            }
+        };
+        // ── PHONE + ALL COUNTRY CODES ──
+        const ALL_COUNTRIES = [
+            // Africa
+            { r: 'Africa', f: '🇩🇿', n: 'Algeria', c: '+213' }, { r: 'Africa', f: '🇦🇴', n: 'Angola', c: '+244' },
+            { r: 'Africa', f: '🇧🇯', n: 'Benin', c: '+229' }, { r: 'Africa', f: '🇧🇼', n: 'Botswana', c: '+267' },
+            { r: 'Africa', f: '🇧🇫', n: 'Burkina Faso', c: '+226' }, { r: 'Africa', f: '🇧🇮', n: 'Burundi', c: '+257' },
+            { r: 'Africa', f: '🇨🇻', n: 'Cape Verde', c: '+238' }, { r: 'Africa', f: '🇨🇫', n: 'Central African Rep.', c: '+236' },
+            { r: 'Africa', f: '🇹🇩', n: 'Chad', c: '+235' }, { r: 'Africa', f: '🇰🇲', n: 'Comoros', c: '+269' },
+            { r: 'Africa', f: '🇨🇬', n: 'Congo', c: '+242' }, { r: 'Africa', f: '🇨🇩', n: 'DR Congo', c: '+243' },
+            { r: 'Africa', f: '🇩🇯', n: 'Djibouti', c: '+253' }, { r: 'Africa', f: '🇪🇬', n: 'Egypt', c: '+20' },
+            { r: 'Africa', f: '🇬🇶', n: 'Equatorial Guinea', c: '+240' }, { r: 'Africa', f: '🇪🇷', n: 'Eritrea', c: '+291' },
+            { r: 'Africa', f: '🇸🇿', n: 'Eswatini', c: '+268' }, { r: 'Africa', f: '🇪🇹', n: 'Ethiopia', c: '+251' },
+            { r: 'Africa', f: '🇬🇦', n: 'Gabon', c: '+241' }, { r: 'Africa', f: '🇬🇲', n: 'Gambia', c: '+220' },
+            { r: 'Africa', f: '🇬🇭', n: 'Ghana', c: '+233' }, { r: 'Africa', f: '🇬🇳', n: 'Guinea', c: '+224' },
+            { r: 'Africa', f: '🇬🇼', n: 'Guinea-Bissau', c: '+245' }, { r: 'Africa', f: '🇨🇮', n: 'Ivory Coast', c: '+225' },
+            { r: 'Africa', f: '🇰🇪', n: 'Kenya', c: '+254' }, { r: 'Africa', f: '🇱🇸', n: 'Lesotho', c: '+266' },
+            { r: 'Africa', f: '🇱🇷', n: 'Liberia', c: '+231' }, { r: 'Africa', f: '🇱🇾', n: 'Libya', c: '+218' },
+            { r: 'Africa', f: '🇲🇬', n: 'Madagascar', c: '+261' }, { r: 'Africa', f: '🇲🇼', n: 'Malawi', c: '+265' },
+            { r: 'Africa', f: '🇲🇱', n: 'Mali', c: '+223' }, { r: 'Africa', f: '🇲🇷', n: 'Mauritania', c: '+222' },
+            { r: 'Africa', f: '🇲🇺', n: 'Mauritius', c: '+230' }, { r: 'Africa', f: '🇾🇹', n: 'Mayotte', c: '+262' },
+            { r: 'Africa', f: '🇲🇦', n: 'Morocco', c: '+212' }, { r: 'Africa', f: '🇲🇿', n: 'Mozambique', c: '+258' },
+            { r: 'Africa', f: '🇳🇦', n: 'Namibia', c: '+264' }, { r: 'Africa', f: '🇳🇪', n: 'Niger', c: '+227' },
+            { r: 'Africa', f: '🇳🇬', n: 'Nigeria', c: '+234' }, { r: 'Africa', f: '🇷🇪', n: 'Réunion', c: '+262' },
+            { r: 'Africa', f: '🇷🇼', n: 'Rwanda', c: '+250' }, { r: 'Africa', f: '🇸🇹', n: 'São Tomé & Príncipe', c: '+239' },
+            { r: 'Africa', f: '🇸🇳', n: 'Senegal', c: '+221' }, { r: 'Africa', f: '🇸🇨', n: 'Seychelles', c: '+248' },
+            { r: 'Africa', f: '🇸🇱', n: 'Sierra Leone', c: '+232' }, { r: 'Africa', f: '🇸🇴', n: 'Somalia', c: '+252' },
+            { r: 'Africa', f: '🇿🇦', n: 'South Africa', c: '+27' }, { r: 'Africa', f: '🇸🇸', n: 'South Sudan', c: '+211' },
+            { r: 'Africa', f: '🇸🇩', n: 'Sudan', c: '+249' }, { r: 'Africa', f: '🇹🇿', n: 'Tanzania', c: '+255' },
+            { r: 'Africa', f: '🇹🇬', n: 'Togo', c: '+228' }, { r: 'Africa', f: '🇹🇳', n: 'Tunisia', c: '+216' },
+            { r: 'Africa', f: '🇺🇬', n: 'Uganda', c: '+256' }, { r: 'Africa', f: '🇿🇲', n: 'Zambia', c: '+260' },
+            { r: 'Africa', f: '🇿🇼', n: 'Zimbabwe', c: '+263' },
+            // Americas
+            { r: 'Americas', f: '🇦🇮', n: 'Anguilla', c: '+1264' }, { r: 'Americas', f: '🇦🇬', n: 'Antigua & Barbuda', c: '+1268' },
+            { r: 'Americas', f: '🇦🇷', n: 'Argentina', c: '+54' }, { r: 'Americas', f: '🇦🇼', n: 'Aruba', c: '+297' },
+            { r: 'Americas', f: '🇧🇸', n: 'Bahamas', c: '+1242' }, { r: 'Americas', f: '🇧🇧', n: 'Barbados', c: '+1246' },
+            { r: 'Americas', f: '🇧🇿', n: 'Belize', c: '+501' }, { r: 'Americas', f: '🇧🇲', n: 'Bermuda', c: '+1441' },
+            { r: 'Americas', f: '🇧🇴', n: 'Bolivia', c: '+591' }, { r: 'Americas', f: '🇧🇷', n: 'Brazil', c: '+55' },
+            { r: 'Americas', f: '🇨🇦', n: 'Canada', c: '+1' }, { r: 'Americas', f: '🇰🇾', n: 'Cayman Islands', c: '+1345' },
+            { r: 'Americas', f: '🇨🇱', n: 'Chile', c: '+56' }, { r: 'Americas', f: '🇨🇴', n: 'Colombia', c: '+57' },
+            { r: 'Americas', f: '🇨🇷', n: 'Costa Rica', c: '+506' }, { r: 'Americas', f: '🇨🇺', n: 'Cuba', c: '+53' },
+            { r: 'Americas', f: '🇩🇲', n: 'Dominica', c: '+1767' }, { r: 'Americas', f: '🇩🇴', n: 'Dominican Republic', c: '+1809' },
+            { r: 'Americas', f: '🇪🇨', n: 'Ecuador', c: '+593' }, { r: 'Americas', f: '🇸🇻', n: 'El Salvador', c: '+503' },
+            { r: 'Americas', f: '🇬🇫', n: 'French Guiana', c: '+594' }, { r: 'Americas', f: '🇬🇩', n: 'Grenada', c: '+1473' },
+            { r: 'Americas', f: '🇬🇵', n: 'Guadeloupe', c: '+590' }, { r: 'Americas', f: '🇬🇹', n: 'Guatemala', c: '+502' },
+            { r: 'Americas', f: '🇬🇾', n: 'Guyana', c: '+592' }, { r: 'Americas', f: '🇭🇹', n: 'Haiti', c: '+509' },
+            { r: 'Americas', f: '🇭🇳', n: 'Honduras', c: '+504' }, { r: 'Americas', f: '🇯🇲', n: 'Jamaica', c: '+1876' },
+            { r: 'Americas', f: '🇲🇶', n: 'Martinique', c: '+596' }, { r: 'Americas', f: '🇲🇽', n: 'Mexico', c: '+52' },
+            { r: 'Americas', f: '🇳🇮', n: 'Nicaragua', c: '+505' }, { r: 'Americas', f: '🇵🇦', n: 'Panama', c: '+507' },
+            { r: 'Americas', f: '🇵🇾', n: 'Paraguay', c: '+595' }, { r: 'Americas', f: '🇵🇪', n: 'Peru', c: '+51' },
+            { r: 'Americas', f: '🇵🇷', n: 'Puerto Rico', c: '+1787' }, { r: 'Americas', f: '🇸🇷', n: 'Suriname', c: '+597' },
+            { r: 'Americas', f: '🇹🇹', n: 'Trinidad & Tobago', c: '+1868' }, { r: 'Americas', f: '🇺🇸', n: 'United States', c: '+1' },
+            { r: 'Americas', f: '🇺🇾', n: 'Uruguay', c: '+598' }, { r: 'Americas', f: '🇻🇪', n: 'Venezuela', c: '+58' },
+            { r: 'Americas', f: '🇻🇬', n: 'Virgin Islands (British)', c: '+1284' }, { r: 'Americas', f: '🇻🇮', n: 'Virgin Islands (US)', c: '+1340' },
+            // Asia
+            { r: 'Asia', f: '🇦🇫', n: 'Afghanistan', c: '+93' }, { r: 'Asia', f: '🇦🇲', n: 'Armenia', c: '+374' },
+            { r: 'Asia', f: '🇦🇿', n: 'Azerbaijan', c: '+994' }, { r: 'Asia', f: '🇧🇭', n: 'Bahrain', c: '+973' },
+            { r: 'Asia', f: '🇧🇩', n: 'Bangladesh', c: '+880' }, { r: 'Asia', f: '🇧🇹', n: 'Bhutan', c: '+975' },
+            { r: 'Asia', f: '🇧🇳', n: 'Brunei', c: '+673' }, { r: 'Asia', f: '🇰🇭', n: 'Cambodia', c: '+855' },
+            { r: 'Asia', f: '🇨🇳', n: 'China', c: '+86' }, { r: 'Asia', f: '🇬🇪', n: 'Georgia', c: '+995' },
+            { r: 'Asia', f: '🇭🇰', n: 'Hong Kong', c: '+852' }, { r: 'Asia', f: '🇮🇳', n: 'India', c: '+91' },
+            { r: 'Asia', f: '🇮🇩', n: 'Indonesia', c: '+62' }, { r: 'Asia', f: '🇮🇷', n: 'Iran', c: '+98' },
+            { r: 'Asia', f: '🇮🇶', n: 'Iraq', c: '+964' }, { r: 'Asia', f: '🇮🇱', n: 'Israel', c: '+972' },
+            { r: 'Asia', f: '🇯🇵', n: 'Japan', c: '+81' }, { r: 'Asia', f: '🇯🇴', n: 'Jordan', c: '+962' },
+            { r: 'Asia', f: '🇰🇿', n: 'Kazakhstan', c: '+7' }, { r: 'Asia', f: '🇰🇵', n: 'North Korea', c: '+850' },
+            { r: 'Asia', f: '🇰🇷', n: 'South Korea', c: '+82' }, { r: 'Asia', f: '🇰🇼', n: 'Kuwait', c: '+965' },
+            { r: 'Asia', f: '🇰🇬', n: 'Kyrgyzstan', c: '+996' }, { r: 'Asia', f: '🇱🇦', n: 'Laos', c: '+856' },
+            { r: 'Asia', f: '🇱🇧', n: 'Lebanon', c: '+961' }, { r: 'Asia', f: '🇲🇴', n: 'Macau', c: '+853' },
+            { r: 'Asia', f: '🇲🇾', n: 'Malaysia', c: '+60' }, { r: 'Asia', f: '🇲🇻', n: 'Maldives', c: '+960' },
+            { r: 'Asia', f: '🇲🇳', n: 'Mongolia', c: '+976' }, { r: 'Asia', f: '🇲🇲', n: 'Myanmar', c: '+95' },
+            { r: 'Asia', f: '🇳🇵', n: 'Nepal', c: '+977' }, { r: 'Asia', f: '🇴🇲', n: 'Oman', c: '+968' },
+            { r: 'Asia', f: '🇵🇰', n: 'Pakistan', c: '+92' }, { r: 'Asia', f: '🇵🇸', n: 'Palestine', c: '+970' },
+            { r: 'Asia', f: '🇵🇭', n: 'Philippines', c: '+63' }, { r: 'Asia', f: '🇶🇦', n: 'Qatar', c: '+974' },
+            { r: 'Asia', f: '🇸🇦', n: 'Saudi Arabia', c: '+966' }, { r: 'Asia', f: '🇸🇬', n: 'Singapore', c: '+65' },
+            { r: 'Asia', f: '🇱🇰', n: 'Sri Lanka', c: '+94' }, { r: 'Asia', f: '🇸🇾', n: 'Syria', c: '+963' },
+            { r: 'Asia', f: '🇹🇼', n: 'Taiwan', c: '+886' }, { r: 'Asia', f: '🇹🇯', n: 'Tajikistan', c: '+992' },
+            { r: 'Asia', f: '🇹🇭', n: 'Thailand', c: '+66' }, { r: 'Asia', f: '🇹🇱', n: 'Timor-Leste', c: '+670' },
+            { r: 'Asia', f: '🇹🇷', n: 'Turkey', c: '+90' }, { r: 'Asia', f: '🇹🇲', n: 'Turkmenistan', c: '+993' },
+            { r: 'Asia', f: '🇦🇪', n: 'UAE', c: '+971' }, { r: 'Asia', f: '🇺🇿', n: 'Uzbekistan', c: '+998' },
+            { r: 'Asia', f: '🇻🇳', n: 'Vietnam', c: '+84' }, { r: 'Asia', f: '🇾🇪', n: 'Yemen', c: '+967' },
+            // Europe
+            { r: 'Europe', f: '🇦🇱', n: 'Albania', c: '+355' }, { r: 'Europe', f: '🇦🇩', n: 'Andorra', c: '+376' },
+            { r: 'Europe', f: '🇦🇹', n: 'Austria', c: '+43' }, { r: 'Europe', f: '🇧🇾', n: 'Belarus', c: '+375' },
+            { r: 'Europe', f: '🇧🇪', n: 'Belgium', c: '+32' }, { r: 'Europe', f: '🇧🇦', n: 'Bosnia & Herzegovina', c: '+387' },
+            { r: 'Europe', f: '🇧🇬', n: 'Bulgaria', c: '+359' }, { r: 'Europe', f: '🇭🇷', n: 'Croatia', c: '+385' },
+            { r: 'Europe', f: '🇨🇾', n: 'Cyprus', c: '+357' }, { r: 'Europe', f: '🇨🇿', n: 'Czech Republic', c: '+420' },
+            { r: 'Europe', f: '🇩🇰', n: 'Denmark', c: '+45' }, { r: 'Europe', f: '🇪🇪', n: 'Estonia', c: '+372' },
+            { r: 'Europe', f: '🇫🇮', n: 'Finland', c: '+358' }, { r: 'Europe', f: '🇫🇷', n: 'France', c: '+33' },
+            { r: 'Europe', f: '🇩🇪', n: 'Germany', c: '+49' }, { r: 'Europe', f: '🇬🇮', n: 'Gibraltar', c: '+350' },
+            { r: 'Europe', f: '🇬🇷', n: 'Greece', c: '+30' }, { r: 'Europe', f: '🇭🇺', n: 'Hungary', c: '+36' },
+            { r: 'Europe', f: '🇮🇸', n: 'Iceland', c: '+354' }, { r: 'Europe', f: '🇮🇪', n: 'Ireland', c: '+353' },
+            { r: 'Europe', f: '🇮🇹', n: 'Italy', c: '+39' }, { r: 'Europe', f: '🇽🇰', n: 'Kosovo', c: '+383' },
+            { r: 'Europe', f: '🇱🇻', n: 'Latvia', c: '+371' }, { r: 'Europe', f: '🇱🇮', n: 'Liechtenstein', c: '+423' },
+            { r: 'Europe', f: '🇱🇹', n: 'Lithuania', c: '+370' }, { r: 'Europe', f: '🇱🇺', n: 'Luxembourg', c: '+352' },
+            { r: 'Europe', f: '🇲🇹', n: 'Malta', c: '+356' }, { r: 'Europe', f: '🇲🇩', n: 'Moldova', c: '+373' },
+            { r: 'Europe', f: '🇲🇨', n: 'Monaco', c: '+377' }, { r: 'Europe', f: '🇲🇪', n: 'Montenegro', c: '+382' },
+            { r: 'Europe', f: '🇳🇱', n: 'Netherlands', c: '+31' }, { r: 'Europe', f: '🇲🇰', n: 'North Macedonia', c: '+389' },
+            { r: 'Europe', f: '🇳🇴', n: 'Norway', c: '+47' }, { r: 'Europe', f: '🇵🇱', n: 'Poland', c: '+48' },
+            { r: 'Europe', f: '🇵🇹', n: 'Portugal', c: '+351' }, { r: 'Europe', f: '🇷🇴', n: 'Romania', c: '+40' },
+            { r: 'Europe', f: '🇷🇺', n: 'Russia', c: '+7' }, { r: 'Europe', f: '🇸🇲', n: 'San Marino', c: '+378' },
+            { r: 'Europe', f: '🇷🇸', n: 'Serbia', c: '+381' }, { r: 'Europe', f: '🇸🇰', n: 'Slovakia', c: '+421' },
+            { r: 'Europe', f: '🇸🇮', n: 'Slovenia', c: '+386' }, { r: 'Europe', f: '🇪🇸', n: 'Spain', c: '+34' },
+            { r: 'Europe', f: '🇸🇪', n: 'Sweden', c: '+46' }, { r: 'Europe', f: '🇨🇭', n: 'Switzerland', c: '+41' },
+            { r: 'Europe', f: '🇺🇦', n: 'Ukraine', c: '+380' }, { r: 'Europe', f: '🇬🇧', n: 'United Kingdom', c: '+44' },
+            { r: 'Europe', f: '🇻🇦', n: 'Vatican City', c: '+39' },
+            // Oceania
+            { r: 'Oceania', f: '🇦🇺', n: 'Australia', c: '+61' }, { r: 'Oceania', f: '🇨🇰', n: 'Cook Islands', c: '+682' },
+            { r: 'Oceania', f: '🇫🇯', n: 'Fiji', c: '+679' }, { r: 'Oceania', f: '🇵🇫', n: 'French Polynesia', c: '+689' },
+            { r: 'Oceania', f: '🇬🇺', n: 'Guam', c: '+1671' }, { r: 'Oceania', f: '🇰🇮', n: 'Kiribati', c: '+686' },
+            { r: 'Oceania', f: '🇲🇭', n: 'Marshall Islands', c: '+692' }, { r: 'Oceania', f: '🇫🇲', n: 'Micronesia', c: '+691' },
+            { r: 'Oceania', f: '🇳🇷', n: 'Nauru', c: '+674' }, { r: 'Oceania', f: '🇳🇨', n: 'New Caledonia', c: '+687' },
+            { r: 'Oceania', f: '🇳🇿', n: 'New Zealand', c: '+64' }, { r: 'Oceania', f: '🇳🇺', n: 'Niue', c: '+683' },
+            { r: 'Oceania', f: '🇳🇫', n: 'Norfolk Island', c: '+672' }, { r: 'Oceania', f: '🇵🇼', n: 'Palau', c: '+680' },
+            { r: 'Oceania', f: '🇵🇬', n: 'Papua New Guinea', c: '+675' }, { r: 'Oceania', f: '🇼🇸', n: 'Samoa', c: '+685' },
+            { r: 'Oceania', f: '🇸🇧', n: 'Solomon Islands', c: '+677' }, { r: 'Oceania', f: '🇹🇰', n: 'Tokelau', c: '+690' },
+            { r: 'Oceania', f: '🇹🇴', n: 'Tonga', c: '+676' }, { r: 'Oceania', f: '🇹🇻', n: 'Tuvalu', c: '+688' },
+            { r: 'Oceania', f: '🇻🇺', n: 'Vanuatu', c: '+678' }, { r: 'Oceania', f: '🇼🇫', n: 'Wallis & Futuna', c: '+681' },
+        ];
+
+        function buildPhoneSelect(filtered) {
+            const sel = document.getElementById('cc-select');
+            if (!sel) return;
+            const list = filtered || ALL_COUNTRIES;
+            // Group by region
+            const regions = {};
+            list.forEach(c => { if (!regions[c.r]) regions[c.r] = []; regions[c.r].push(c); });
+            sel.innerHTML = Object.keys(regions).map(r =>
+                `<optgroup label="${r}">${regions[r].map(c =>
+                    `<option value="${c.c}" data-flag="${c.f}">${c.f} ${c.n} (${c.c})</option>
+            `).join('')}</optgroup>`
+            ).join('');
+            // Default to Ethiopia
+            const etOpt = sel.querySelector('[value="+251"]');
+            if (etOpt && !filtered) etOpt.selected = true;
+            document.getElementById('cc-count-label').textContent = `${list.length} countries loaded`;
+            buildPhoneCode();
+        }
+
+        window.filterCountries = function () {
+            const q = (document.getElementById('cc-search')?.value || '').toLowerCase();
+            const filtered = q ? ALL_COUNTRIES.filter(c =>
+                c.n.toLowerCase().includes(q) || c.c.includes(q) || c.r.toLowerCase().includes(q)
+            ) : null;
+            buildPhoneSelect(filtered);
+        };
+
+        window.buildPhoneCode = function () {
+            const sel = document.getElementById('cc-select');
+            const input = document.getElementById('cc-phone-input');
+            const full = document.getElementById('cc-full');
+            const code = document.getElementById('cc-code');
+            if (!sel) return;
+            const dialCode = sel.value || '+251';
+            const selected = sel.options[sel.selectedIndex];
+            const flag = selected?.dataset.flag || '🇪🇹';
+            const countryName = selected?.text?.split('(')[0]?.replace(flag, '').trim() || '';
+            const phone = input?.value || '';
+            if (full) full.textContent = `Full number: ${phone ? dialCode + ' ' + phone : '—'}`;
+            if (code) code.textContent =
+                `<!-- Country code dropdown + phone field -->
+<div class="phone-input-group">
+  <select name="countryCode" id="countryCode">
+    <!-- Africa -->
+    <optgroup label="Africa">
+      <option value="+251">🇪🇹 Ethiopia (+251)</option>
+      <option value="+234">🇳🇬 Nigeria (+234)</option>
+      <option value="+27">🇿🇦 South Africa (+27)</option>
+      <!-- ... all countries ... -->
+    </optgroup>
+  </select>
+
+  <input type="tel"
+    id="phoneNumber"
+    name="phone"
+    placeholder="712 345 678"
+    autocomplete="tel-national">
+</div>
+
+// JS: combine to full number
+const code  = document.getElementById('countryCode').value;
+const phone = document.getElementById('phoneNumber').value;
+const full  = code + phone; // → "${dialCode}${phone || '712345678'}"`;
+        };
+
+        buildPhoneSelect();
+    </script>
+</body>
+
+</html>

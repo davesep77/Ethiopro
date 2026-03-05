@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Level 3: Semantic HTML — EthioPro Academy</title>
+    <link rel="stylesheet" href="academy.css">
+    <style>
+        :root {
+            --level-color: #eab308;
+            --level-color-faint: rgba(234, 179, 8, .18);
+            --level-gradient: linear-gradient(135deg, #eab308, #f97316);
+            --badge-bg: rgba(234, 179, 8, .15);
+            --badge-color: #eab308;
+        }
+
+        .html-preview {
+            background: #fff;
+            color: #111;
+            border-radius: 10px;
+            padding: 18px;
+            font-family: sans-serif;
+            font-size: .9rem;
+            line-height: 1.6;
+        }
+
+        .sem-block {
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin: 4px;
+            border: 2px dashed transparent;
+            cursor: pointer;
+            transition: all .25s;
+            font-family: 'Fira Code', monospace;
+            font-size: .78rem;
+        }
+
+        .sem-block:hover {
+            filter: brightness(1.15);
+        }
+
+        .sem-block.lit {
+            filter: brightness(1.3);
+            border-color: rgba(255, 255, 255, .6) !important;
+        }
+
+        .sem-label {
+            font-size: .65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            opacity: .7;
+            margin-bottom: 4px;
+        }
+
+        .table-preview table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        .table-preview th {
+            background: #f97316;
+            color: #fff;
+            padding: 8px 12px;
+            text-align: left;
+        }
+
+        .table-preview td {
+            padding: 7px 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .table-preview tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="main-nav" id="main-nav"></nav>
+    <header class="page-hero">
+        <h1>🟡 <span>Semantic HTML</span></h1>
+        <p>Give meaning to your markup — structure, accessibility, SEO and correct use of HTML5 semantic tags</p>
+        <div class="level-pills">
+            <a href="#page-structure">Page Structure</a><a href="#content-sections">Content Sections</a>
+            <a href="#text-semantics">Text Semantics</a><a href="#tables">Tables</a><a
+                href="#accessibility">Accessibility</a>
+        </div>
+    </header>
+    <main class="page-body">
+
+        <!-- PAGE STRUCTURE -->
+        <article class="topic-card" id="page-structure">
+            <div class="tc-head">
+                <h2 class="tc-title">🏛 Page Structure Elements</h2><span class="tc-badge">header · nav · main · footer
+                    · aside</span>
+            </div>
+            <p class="tc-desc">Semantic elements describe their content's role. Click each one to learn what it means
+                and when to use it.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:6px;align-items:stretch">
+                    <div class="sem-block" id="sem-header"
+                        style="background:rgba(124,58,237,.25);border-color:rgba(124,58,237,.5)"
+                        onclick="showSem('header')">
+                        <div class="sem-label">header</div>Site logo, navigation, hero banner
+                    </div>
+                    <div class="sem-block" id="sem-nav"
+                        style="background:rgba(96,165,250,.25);border-color:rgba(96,165,250,.5);margin-left:12px"
+                        onclick="showSem('nav')">
+                        <div class="sem-label">nav</div>Primary navigation links
+                    </div>
+                    <div style="display:flex;gap:6px;margin-left:12px">
+                        <div class="sem-block" id="sem-main"
+                            style="flex:2;background:rgba(52,211,153,.2);border-color:rgba(52,211,153,.4)"
+                            onclick="showSem('main')">
+                            <div class="sem-label">main</div>Page's unique content (one per page)
+                        </div>
+                        <div class="sem-block" id="sem-aside"
+                            style="flex:1;background:rgba(251,191,36,.2);border-color:rgba(251,191,36,.4)"
+                            onclick="showSem('aside')">
+                            <div class="sem-label">aside</div>Sidebar / related content
+                        </div>
+                    </div>
+                    <div class="sem-block" id="sem-footer"
+                        style="background:rgba(244,114,182,.2);border-color:rgba(244,114,182,.4)"
+                        onclick="showSem('footer')">
+                        <div class="sem-label">footer</div>Copyright, links, contact info
+                    </div>
+                    <div id="sem-note"
+                        style="padding:10px 14px;border-radius:8px;background:rgba(234,179,8,.1);border:1px solid rgba(234,179,8,.3);font-size:.83rem;color:#fde68a;display:none;margin-top:6px">
+                    </div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code">&lt;header&gt;
+  &lt;nav&gt;
+    &lt;a href="/"&gt;Home&lt;/a&gt;
+    &lt;a href="/about"&gt;About&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+  &lt;!-- Page unique content --&gt;
+&lt;/main&gt;
+
+&lt;aside&gt;
+  &lt;!-- Related / sidebar --&gt;
+&lt;/aside&gt;
+
+&lt;footer&gt;
+  &lt;p&gt;© 2026 EthioPro&lt;/p&gt;
+&lt;/footer&gt;</pre>
+                </div>
+            </div>
+        </article>
+
+        <!-- CONTENT SECTIONS -->
+        <article class="topic-card" id="content-sections">
+            <div class="tc-head">
+                <h2 class="tc-title">📰 article vs section vs div</h2><span class="tc-badge">article · section · div ·
+                    when to use each</span>
+            </div>
+            <p class="tc-desc">These three look similar but have distinct meanings. Click each to see the rule of thumb.
+            </p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:8px;align-items:stretch">
+                    <div style="display:flex;gap:8px;flex-wrap:wrap">
+                        <button class="ac-btn active" onclick="showSection('article',this)">article</button>
+                        <button class="ac-btn" onclick="showSection('section',this)">section</button>
+                        <button class="ac-btn" onclick="showSection('div',this)">div</button>
+                    </div>
+                    <div id="sec-desc"
+                        style="padding:12px 16px;border-radius:10px;background:rgba(234,179,8,.08);border:1px solid rgba(234,179,8,.3);font-size:.85rem;line-height:1.7;color:#fde68a">
+                        <strong>&lt;article&gt;</strong> — Self-contained content that could stand alone: blog post,
+                        news story, forum post, product card. Ask: "Would this make sense if copied out of context?" If
+                        yes → article.
+                    </div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code" id="sec-code">&lt;article&gt;
+  &lt;h2&gt;CSS Flexbox Guide&lt;/h2&gt;
+  &lt;p&gt;Published: March 2026&lt;/p&gt;
+  &lt;p&gt;Flexbox is a layout method...&lt;/p&gt;
+&lt;/article&gt;</pre>
+                </div>
+            </div>
+        </article>
+
+        <!-- TEXT SEMANTICS -->
+        <article class="topic-card" id="text-semantics">
+            <div class="tc-head">
+                <h2 class="tc-title">🔤 Text Semantics</h2><span class="tc-badge">time · mark · abbr · cite · blockquote
+                    · figure</span>
+            </div>
+            <p class="tc-desc">Use semantic inline and block elements to add meaning beyond visual styling. Click each
+                element to see a real example.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:8px;align-items:stretch">
+                    <div style="display:flex;gap:6px;flex-wrap:wrap">
+                        <button class="ac-btn active" onclick="showSemanticEl('time',this)">time</button>
+                        <button class="ac-btn" onclick="showSemanticEl('mark',this)">mark</button>
+                        <button class="ac-btn" onclick="showSemanticEl('abbr',this)">abbr</button>
+                        <button class="ac-btn" onclick="showSemanticEl('blockquote',this)">blockquote</button>
+                        <button class="ac-btn" onclick="showSemanticEl('figure',this)">figure</button>
+                        <button class="ac-btn" onclick="showSemanticEl('details',this)">details</button>
+                    </div>
+                    <div id="sem-el-preview" class="html-preview"></div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code" id="sem-el-code"></pre>
+                </div>
+            </div>
+        </article>
+
+        <!-- TABLES -->
+        <article class="topic-card" id="tables">
+            <div class="tc-head">
+                <h2 class="tc-title">📊 Tables</h2><span class="tc-badge">table · thead · tbody · tr · th · td ·
+                    caption</span>
+            </div>
+            <p class="tc-desc">Use tables for tabular data, never for layout. Build one using the controls below.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:8px;align-items:stretch">
+                    <div style="display:flex;gap:12px;flex-wrap:wrap">
+                        <label class="ac-label">Rows: <span id="tbl-r-v">3</span>
+                            <input class="ac-range" id="tbl-rows" type="range" min="1" max="6" value="3"
+                                oninput="buildTable()"></label>
+                        <label class="ac-label">Cols: <span id="tbl-c-v">3</span>
+                            <input class="ac-range" id="tbl-cols" type="range" min="2" max="5" value="3"
+                                oninput="buildTable()"></label>
+                        <label class="ac-label"><input type="checkbox" id="tbl-caption" onchange="buildTable()">
+                            caption</label>
+                        <label class="ac-label"><input type="checkbox" id="tbl-stripe" checked onchange="buildTable()">
+                            striped rows</label>
+                    </div>
+                    <div id="tbl-preview" class="html-preview table-preview"></div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code" id="tbl-code"></pre>
+                </div>
+            </div>
+        </article>
+
+        <!-- ACCESSIBILITY -->
+        <article class="topic-card" id="accessibility">
+            <div class="tc-head">
+                <h2 class="tc-title">♿ Accessibility (a11y)</h2><span class="tc-badge">aria-label · role · tabindex ·
+                    alt · lang</span>
+            </div>
+            <p class="tc-desc">Semantic HTML is the foundation of accessibility. ARIA attributes fill gaps where
+                semantics aren't enough. Click each attribute to see how it helps.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:8px;align-items:stretch">
+                    <div style="display:flex;gap:6px;flex-wrap:wrap">
+                        <button class="ac-btn active" onclick="showA11y('aria-label',this)">aria-label</button>
+                        <button class="ac-btn" onclick="showA11y('role',this)">role</button>
+                        <button class="ac-btn" onclick="showA11y('tabindex',this)">tabindex</button>
+                        <button class="ac-btn" onclick="showA11y('alt',this)">alt text</button>
+                        <button class="ac-btn" onclick="showA11y('lang',this)">lang attr</button>
+                    </div>
+                    <div id="a11y-note"
+                        style="padding:12px 16px;border-radius:10px;background:rgba(234,179,8,.08);border:1px solid rgba(234,179,8,.3);font-size:.83rem;line-height:1.7;color:#fde68a">
+                    </div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code" id="a11y-code"></pre>
+                </div>
+            </div>
+        </article>
+
+    </main>
+    <footer class="page-footer">
+        <p>🟡 Level 3: Semantic HTML — <strong>EthioPro Academy</strong></p>
+    </footer>
+    <script src="academy.js"></script>
+    <script>
+        'use strict';
+        // PAGE STRUCTURE
+        const semNotes = {
+            header: '&lt;header&gt; — Introductory content for the page or section. Contains the logo, site title, and primary navigation. Can appear multiple times (each &lt;section&gt;/&lt;article&gt; can have its own &lt;header&gt;).',
+            nav: '&lt;nav&gt; — A block of navigation links. Use for main menus, breadcrumbs, or table of contents. Not every link group needs &lt;nav&gt; — only major navigation.',
+            main: '&lt;main&gt; — The dominant content of the page. There must be only ONE &lt;main&gt; per page. Screen readers jump directly to it. Do not nest &lt;main&gt; in &lt;header&gt;/&lt;footer&gt;.',
+            aside: '&lt;aside&gt; — Content tangentially related to surrounding content: sidebars, pull quotes, ads, related links. Typically rendered as a sidebar.',
+            footer: '&lt;footer&gt; — Contains info about the containing section: copyright, author, contact links, sitemap. Can appear multiple times (one per section/article).',
+        };
+        window.showSem = function (part) {
+            document.querySelectorAll('.sem-block').forEach(b => b.classList.remove('lit'));
+            document.getElementById('sem-' + part)?.classList.add('lit');
+            const note = document.getElementById('sem-note');
+            if (note) { note.style.display = 'block'; note.innerHTML = semNotes[part] || ''; }
+        };
+
+        // SECTIONS
+        const secConfig = {
+            article: { desc: '<strong>&lt;article&gt;</strong> — Self-contained content that could stand alone: blog post, news story, forum post, product card. Ask: "Would this make sense if copied out of context?" If yes → article.', code: '<article>\n  <h2>CSS Flexbox Guide</h2>\n  <p>Published: March 2026</p>\n  <p>Flexbox is a layout...</p>\n</article>' },
+            section: { desc: '<strong>&lt;section&gt;</strong> — A thematic grouping of content that forms part of a larger whole. Each section should have a heading. Use when article is too specific.<br><br>Rule: article > section > div (in terms of semantic strength)', code: '<section>\n  <h2>Chapter 1: Basics</h2>\n  <p>We start with...</p>\n  <section>\n    <h3>Variables</h3>\n  </section>\n</section>' },
+            div: { desc: '<strong>&lt;div&gt;</strong> — A generic container with NO semantic meaning. Use it only when no semantic element applies — purely for styling/JS hooks.<br><br>❌ &lt;div class="nav"&gt; → ✅ &lt;nav&gt;<br>❌ &lt;div class="header"&gt; → ✅ &lt;header&gt;', code: '<!-- Use div only for styling hooks -->\n<div class="card-grid">\n  <div class="card">\n    <!-- No semantic alternative -->\n  </div>\n</div> '},
+        };
+        window.showSection = function (type, btn) {
+            const cfg = secConfig[type];
+            document.getElementById('sec-desc').innerHTML = cfg.desc;
+            document.getElementById('sec-code').textContent = cfg.code;
+            document.querySelectorAll('.tc-ctrl .ac-btn, article#content-sections .ac-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        };
+
+        // TEXT SEMANTICS
+        const semElConfig = {
+            time: { preview: '<p>The event is on <time datetime="2026-03-15">March 15, 2026</time>. See you there!</p>', code: '<time datetime="2026-03-15">\n  March 15, 2026\n</time>\n<!-- Machine-readable date for\n     search engines & calendars -->' },
+            mark: { preview: '<p>In HTML, the <mark>semantic elements</mark> give meaning to content beyond visual presentation.</p>', code: '<p>The <mark>highlighted text</mark>\n  stands out visually.\n  screen readers may announce it.\n</p>' },
+            abbr: { preview: '<p><abbr title="HyperText Markup Language">HTML</abbr> is the language of the web. <abbr title="Cascading Style Sheets">CSS</abbr> styles it.</p>', code: '<abbr title="HyperText Markup Language">\n  HTML\n</abbr>\n<!-- Hover to see full form -->\n<!-- Screen readers announce title -->' },
+            blockquote: { preview: '<blockquote cite="https://developer.mozilla.org"><p>"HTML is the foundation of all web pages."</p></blockquote><cite>— MDN Web Docs</cite>', code: '<blockquote cite="https://source.url">\n  <p>"The quote text goes here."</p>\n</blockquote>\n<cite>— Source Name</cite>' },
+            figure: { preview: '<figure><img src="https://picsum.photos/seed/fig/200/100" alt="Landscape" style="border-radius:6px;max-width:100%"><figcaption>Fig. 1 — A beautiful landscape for demo purposes.</figcaption></figure>', code: '<figure>\n  <img src="chart.png"\n       alt="Sales chart for Q1">\n  <figcaption>\n    Fig 1 — Q1 Sales data\n  </figcaption>\n</figure>' },
+            details: { preview: '<details><summary>Click to expand ▶</summary><p>This content is hidden until the user clicks the summary. No JavaScript needed! Pure HTML.</p></details>', code: '<details>\n  <summary>Click to expand</summary>\n  <p>Hidden content revealed\n     on click — no JS needed!</p>\n</details>' },
+        };
+        window.showSemanticEl = function (el, btn) {
+            const cfg = semElConfig[el];
+            document.getElementById('sem-el-preview').innerHTML = cfg.preview;
+            document.getElementById('sem-el-code').textContent = cfg.code;
+            document.querySelectorAll('article#text-semantics .ac-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        };
+        showSemanticEl('time', document.querySelector('article#text-semantics .ac-btn'));
+
+        // TABLES
+        window.buildTable = function () {
+            const rows = +document.getElementById('tbl-rows').value;
+            const cols = +document.getElementById('tbl-cols').value;
+            const cap = document.getElementById('tbl-caption').checked;
+            const stripe = document.getElementById('tbl-stripe').checked;
+            document.getElementById('tbl-r-v').textContent = rows;
+            document.getElementById('tbl-c-v').textContent = cols;
+            const headers = ['Name', 'Score', 'Level', 'Topic', 'Date'].slice(0, cols);
+            const data = [['Alice', '95', 'Expert', 'CSS', '2026-03'], ['Bob', '82', 'Advanced', 'HTML', '2026-02'], ['Carol', '76', 'Intermediate', 'JS', '2026-01'], ['Dave', '88', 'Advanced', 'CSS', '2026-03'], ['Eve', '91', 'Expert', 'HTML', '2026-02'], ['Frank', '73', 'Intermediate', 'JS', '2026-01']].slice(0, rows);
+            const hRow = `<tr>${headers.map(h => `<th>${h}</th>`).join('')}</tr>`;
+            const bRows = data.map((r, i) => `<tr${stripe && i % 2 !== 0 ? ' style="background:#f9f9f9"' : ''}>${r.slice(0, cols).map(c => `<td>${c}</td>`).join('')}</tr>`).join('\n');
+            const capEl = cap ? `<caption style="font-weight:700;margin-bottom:8px">Learner Progress Report</caption>` : '';
+            const tbl = `<table>${capEl}<thead>${hRow}</thead><tbody>${bRows}</tbody></table>`;
+            document.getElementById('tbl-preview').innerHTML = tbl;
+            const codeLines = [`<table>`];
+            if (cap) codeLines.push(`  <caption>Learner Progress</caption>`);
+            codeLines.push(`  <thead>`, `    <tr>${headers.map(h => `<th>${h}</th>`).join('')}</tr>`, `  </thead>`, `  <tbody>`);
+            data.forEach(r => codeLines.push(`    <tr>${r.slice(0, cols).map(c => `<td>${c}</td>`).join('')}</tr>`));
+            codeLines.push(`  </tbody>`, `</table>`);
+            document.getElementById('tbl-code').textContent = codeLines.join('\n');
+        };
+        buildTable();
+
+        // ACCESSIBILITY
+        const a11yConfig = {
+            'aria-label': { note: 'aria-label — adds an invisible label for screen readers. Use when there\'s no visible text label for an element, e.g. icon buttons.', code: '<!-- Icon button without visible text -->\n<button aria-label="Close menu">\n  ✕\n</button>\n\n<!-- Navigation landmark -->\n<nav aria-label="Main navigation">\n  ...\n</nav>' },
+            role: { note: 'role — describes the element\'s purpose when the semantic element doesn\'t exist. Use sparingly — prefer native HTML elements.', code: '<!-- Only if you CANNOT use <button> -->\n<div role="button" tabindex="0"\n     onkeydown="handleKey(event)">\n  Click me\n</div>\n\n<!-- Landmark role -->\n<div role="main">...</div>' },
+            tabindex: { note: 'tabindex — controls keyboard focus order. tabindex="0" adds to natural order. tabindex="-1" allows focus via JS only. Avoid positive values.', code: '<!-- 0 = add to tab order -->\n<div tabindex="0">Focusable div</div>\n\n<!-- -1 = JS-only focus -->\n<div id="modal" tabindex="-1">\n  Modal content\n</div>\n\n<!-- JS: -->\n<script>document.getElementById("modal").focus()</...>' },
+            alt: { note: 'alt — text alternative for images. Required for all <img> tags. Describes the image for screen readers. Use empty alt="" for decorative images.', code: '<!-- Informative image -->\n<img src="chart.png"\n     alt="Bar chart showing 40% increase in users">\n\n<!-- Decorative image -->\n<img src="divider.png" alt="">\n\n<!-- Bad: -->\n<img src="photo.jpg" alt="image">' },
+            lang: { note: 'lang on <html> declares page language. Essential for screen readers (correct pronunciation), search engines, and translation tools.', code: '<!-- English page -->\n<html lang="en">\n\n<!-- Amharic (Ethiopian) page -->\n<html lang="am">\n\n<!-- Arabic (RTL) -->\n<html lang="ar" dir="rtl">\n\n<!-- Inline language change -->\n<p>The word <span lang="fr">bonjour</span> means hello.</p>' },
+        };
+        window.showA11y = function (attr, btn) {
+            const cfg = a11yConfig[attr];
+            document.getElementById('a11y-note').textContent = cfg.note;
+            document.getElementById('a11y-code').textContent = cfg.code;
+            document.querySelectorAll('article#accessibility .ac-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        };
+        showA11y('aria-label', document.querySelector('article#accessibility .ac-btn'));
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Level 3: Arrays & Objects — EthioPro Academy</title>
+    <link rel="stylesheet" href="academy.css">
+    <style>
+        :root {
+            --level-color: #3b82f6;
+            --level-color-faint: rgba(59, 130, 246, .18);
+            --level-gradient: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            --badge-bg: rgba(59, 130, 246, .15);
+            --badge-color: #3b82f6;
+        }
+
+        .js-out {
+            background: #0d1117;
+            border: 1px solid rgba(59, 130, 246, .3);
+            border-radius: 10px;
+            padding: 14px 16px;
+            font-family: 'Fira Code', monospace;
+            font-size: .82rem;
+            color: #e6edf3;
+            min-height: 52px;
+            line-height: 1.8;
+            white-space: pre-wrap;
+        }
+
+        .js-log {
+            display: block;
+            border-bottom: 1px solid rgba(255, 255, 255, .05);
+            padding: 2px 0;
+        }
+
+        .val-str {
+            color: #a5d6ff;
+        }
+
+        .val-num {
+            color: #79c0ff;
+        }
+
+        .val-bool {
+            color: #ff7b72;
+        }
+
+        .val-obj {
+            color: #ffa657;
+        }
+
+        .val-null {
+            color: #8b949e;
+        }
+
+        .arr-item {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 8px 14px;
+            border-radius: 8px;
+            background: rgba(59, 130, 246, .12);
+            border: 1px solid rgba(59, 130, 246, .25);
+            margin: 3px;
+            font-family: 'Fira Code', monospace;
+            font-size: .85rem;
+            min-width: 48px;
+            transition: .3s;
+        }
+
+        .arr-idx {
+            font-size: .65rem;
+            color: #60a5fa;
+            margin-bottom: 2px;
+        }
+
+        .arr-val {
+            color: #e6edf3;
+            font-weight: 700;
+        }
+
+        .obj-prop {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 10px;
+            border-radius: 8px;
+            background: rgba(59, 130, 246, .07);
+            border: 1px solid rgba(59, 130, 246, .18);
+            margin-bottom: 5px;
+            font-family: 'Fira Code', monospace;
+            font-size: .8rem;
+        }
+
+        .obj-key {
+            color: #79c0ff;
+            font-weight: 700;
+            min-width: 90px;
+        }
+
+        .obj-val {
+            color: #ffa657;
+        }
+
+        .method-tab {
+            padding: 6px 14px;
+            border-radius: 8px;
+            border: 1px solid rgba(59, 130, 246, .3);
+            background: transparent;
+            color: rgba(240, 240, 255, .5);
+            cursor: pointer;
+            font-size: .78rem;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .method-tab.active {
+            background: rgba(59, 130, 246, .18);
+            color: #93c5fd;
+            border-color: rgba(59, 130, 246, .5);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="main-nav" id="main-nav"></nav>
+    <header class="page-hero">
+        <h1>🔵 <span>Arrays & Objects</span></h1>
+        <p>Live array manipulator, array methods (map/filter/reduce), object builder, destructuring, and JSON</p>
+        <div class="level-pills">
+            <a href="#arrays">Arrays</a><a href="#methods">Array Methods</a>
+            <a href="#objects">Objects</a><a href="#destructuring">Destructuring</a><a href="#json">JSON</a>
+        </div>
+    </header>
+    <main class="page-body">
+
+        <article class="topic-card" id="arrays">
+            <div class="tc-head">
+                <h2 class="tc-title">📋 Arrays</h2><span class="tc-badge">push · pop · shift · unshift · splice · slice
+                    · reverse</span>
+            </div>
+            <p class="tc-desc">Arrays are ordered, zero-indexed lists. Mutating methods (<code>push</code>,
+                <code>pop</code>) change the original. Non-mutating methods (<code>slice</code>, <code>map</code>)
+                return a new array.
+            </p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:10px;align-items:stretch">
+                    <div style="display:flex;gap:6px;flex-wrap:wrap">
+                        <button class="ac-btn" onclick="arrOp('push')">push()</button>
+                        <button class="ac-btn" onclick="arrOp('pop')">pop()</button>
+                        <button class="ac-btn" onclick="arrOp('unshift')">unshift()</button>
+                        <button class="ac-btn" onclick="arrOp('shift')">shift()</button>
+                        <button class="ac-btn" onclick="arrOp('reverse')">reverse()</button>
+                        <button class="ac-btn" onclick="arrOp('sort')">sort()</button>
+                        <input class="ac-input" id="arr-add" placeholder="value" style="width:70px">
+                        <button class="ac-btn" onclick="arrOp('addcustom')">+ Add</button>
+                        <button class="ac-btn" onclick="resetArr()"
+                            style="background:rgba(244,114,182,.1);color:#f9a8d4">↺ Reset</button>
+                    </div>
+                    <div id="arr-visual" style="display:flex;flex-wrap:wrap;gap:2px;min-height:56px"></div>
+                    <div class="js-out" id="arr-out"></div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code" id="arr-code"></pre>
+                </div>
+            </div>
+            <div class="tc-deep">
+                <div class="tc-explain">
+                    <h4>⚠️ Mutating vs Non-Mutating</h4>
+                    <p><strong>Mutating methods</strong> change the original array: <code>push</code>, <code>pop</code>,
+                        <code>shift</code>, <code>unshift</code>, <code>splice</code>, <code>sort</code>,
+                        <code>reverse</code>. <strong>Non-mutating methods</strong> return a new array:
+                        <code>slice</code>, <code>map</code>, <code>filter</code>, <code>concat</code>,
+                        <code>flat</code>. In modern JavaScript (especially with React), prefer non-mutating methods to
+                        avoid unexpected side effects — create a new array rather than modifying the existing one.</p>
+                </div>
+                <div class="tc-explain">
+                    <h4>📦 Dense vs Sparse Arrays</h4>
+                    <ul>
+                        <li>Arrays in JS are actually objects — <code>typeof []</code> returns <code>"object"</code>
+                        </li>
+                        <li>Gaps are allowed: <code>const a = [1,,3]</code> — a[1] is <code>undefined</code></li>
+                        <li><code>splice</code> is the Swiss Army knife: remove, replace, and insert at any index</li>
+                        <li><code>slice(start, end)</code> extracts without modifying: <code>arr.slice(1, 3)</code></li>
+                        <li>Arrays can hold mixed types: <code>[1, "hello", true, {}, null]</code></li>
+                    </ul>
+                </div>
+                <div class="tc-callout warn">
+                    <span class="icon">⚠️</span>
+                    <div><strong>sort() Gotcha:</strong> <code>[10, 9, 2].sort()</code> gives <code>[10, 2, 9]</code>
+                        because default sort converts to strings (lexicographic). <strong>Always pass a
+                            comparator</strong> for numbers: <code>.sort((a,b) => a - b)</code> for ascending,
+                        <code>.sort((a,b) => b - a)</code> for descending.</div>
+                </div>
+                <div class="tc-realworld">
+                    <h4>🌍 Real-World Usage</h4>
+                    <p>Shopping cart: <code>cart.push(item)</code>, <code>cart.splice(idx, 1)</code> to remove. Undo
+                        stacks: <code>history.pop()</code>. Queue systems: <code>queue.push(job)</code>,
+                        <code>queue.shift()</code> to process first. Pagination:
+                        <code>allItems.slice(page * perPage, (page+1) * perPage)</code>. Leaderboard sorting:
+                        <code>scores.sort((a,b) => b.score - a.score)</code>.</p>
+                </div>
+            </div>
+        </article>
+
+        <article class="topic-card" id="methods">
+            <div class="tc-head">
+                <h2 class="tc-title">⚡ Array Methods</h2><span class="tc-badge">map · filter · reduce · find · some ·
+                    every</span>
+            </div>
+            <p class="tc-desc">These functional methods return new arrays — they never mutate the original. Chain them
+                together for powerful data transformations.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:10px;align-items:stretch">
+                    <div style="display:flex;gap:6px;flex-wrap:wrap">
+                        <button class="method-tab active" onclick="showMethod('map',this)">map()</button>
+                        <button class="method-tab" onclick="showMethod('filter',this)">filter()</button>
+                        <button class="method-tab" onclick="showMethod('reduce',this)">reduce()</button>
+                        <button class="method-tab" onclick="showMethod('find',this)">find()</button>
+                        <button class="method-tab" onclick="showMethod('some',this)">some()</button>
+                        <button class="method-tab" onclick="showMethod('every',this)">every()</button>
+                    </div>
+                    <input class="ac-input" id="method-arr" value="5,12,8,3,20,1,15" oninput="runMethod()"
+                        style="width:100%" placeholder="comma-separated numbers">
+                    <div class="js-out" id="method-out"></div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code" id="method-code"></pre>
+                </div>
+            </div>
+            <div class="tc-deep">
+                <div class="tc-explain">
+                    <h4>🧠 Functional Thinking</h4>
+                    <p>These methods come from <strong>functional programming</strong>. The key idea: instead of
+                        modifying data in a loop, you <em>describe the transformation</em>. <code>map</code> = transform
+                        every element. <code>filter</code> = keep elements that pass a test. <code>reduce</code> =
+                        collapse all elements to a single value. They're <em>composable</em> — chain them:
+                        <code>products.filter(p => p.inStock).map(p => p.price).reduce((sum, p) => sum + p, 0)</code> =
+                        total of in-stock prices.</p>
+                </div>
+                <div class="tc-explain">
+                    <h4>📊 All Methods at a Glance</h4>
+                    <ul>
+                        <li><code>map(fn)</code> — transform: <code>[1,2,3].map(x => x*2)</code> → <code>[2,4,6]</code>
+                        </li>
+                        <li><code>filter(fn)</code> — keep truthy: <code>[1,2,3].filter(x => x>1)</code> →
+                            <code>[2,3]</code></li>
+                        <li><code>reduce(fn, init)</code> — accumulate: <code>[1,2,3].reduce((s,v) => s+v, 0)</code> →
+                            <code>6</code></li>
+                        <li><code>find(fn)</code> — first match value: stops at first, returns undefined if none</li>
+                        <li><code>findIndex(fn)</code> — first match index: returns -1 if none</li>
+                        <li><code>some(fn)</code> — any match? Returns boolean, short-circuits on first true</li>
+                        <li><code>every(fn)</code> — all match? Returns boolean, short-circuits on first false</li>
+                        <li><code>flat(depth)</code> — flatten nested arrays: <code>[[1],[2,3]].flat()</code> →
+                            <code>[1,2,3]</code></li>
+                        <li><code>flatMap(fn)</code> — map then flatten (very handy for one-to-many transforms)</li>
+                    </ul>
+                </div>
+                <div class="tc-callout tip">
+                    <span class="icon">💡</span>
+                    <div><strong>reduce is the Swiss Army Knife:</strong> <code>reduce</code> can implement <em>any</em>
+                        other array method. Grouping by key:
+                        <code>arr.reduce((groups, item) => { (groups[item.type] ||= []).push(item); return groups; }, {})</code>.
+                        Building lookup objects, counting occurrences, deep-flattening — all with reduce.</div>
+                </div>
+                <div class="tc-realworld">
+                    <h4>🌍 Real-World Usage</h4>
+                    <p>Search filter: <code>products.filter(p => p.name.includes(query))</code>. Cart total:
+                        <code>items.reduce((sum, i) => sum + i.price * i.qty, 0)</code>. User list:
+                        <code>users.map(u => ({...u, displayName: u.name.split(' ')[0]}))</code>. Permission check:
+                        <code>roles.some(r => r === 'admin')</code>. Form validation:
+                        <code>fields.every(f => f.value.trim())</code>.</p>
+                </div>
+            </div>
+        </article>
+
+        <article class="topic-card" id="objects">
+            <div class="tc-head">
+                <h2 class="tc-title">🗂 Objects</h2><span class="tc-badge">properties · methods · Object.keys · spread ·
+                    computed keys</span>
+            </div>
+            <p class="tc-desc">Objects are key-value pairs. They can hold any type including functions (methods). Use
+                <code>Object.keys()</code>, <code>Object.values()</code>, and <code>Object.entries()</code> to iterate.
+            </p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:10px;align-items:stretch">
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                        <div>
+                            <div class="demo-label">name</div><input class="ac-input" id="obj-name" value="Abigail"
+                                oninput="buildObject()" style="width:100%">
+                        </div>
+                        <div>
+                            <div class="demo-label">age</div><input class="ac-input" id="obj-age" type="number"
+                                value="22" oninput="buildObject()" style="width:100%">
+                        </div>
+                        <div>
+                            <div class="demo-label">city</div><input class="ac-input" id="obj-city" value="Addis Ababa"
+                                oninput="buildObject()" style="width:100%">
+                        </div>
+                        <div>
+                            <div class="demo-label">level</div><input class="ac-input" id="obj-level" value="expert"
+                                oninput="buildObject()" style="width:100%">
+                        </div>
+                    </div>
+                    <div id="obj-visual"></div>
+                    <div class="js-out" id="obj-out"></div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code" id="obj-code"></pre>
+                </div>
+            </div>
+            <div class="tc-deep">
+                <div class="tc-explain">
+                    <h4>🔗 Objects & the Prototype Chain</h4>
+                    <p>Every object in JavaScript has a hidden <code>[[Prototype]]</code> link (accessible as
+                        <code>__proto__</code>). When you access a property, JS walks up the chain until it finds it or
+                        reaches <code>null</code>. This is how <code>myObj.toString()</code> works even without defining
+                        it — it's inherited from <code>Object.prototype</code>. Classes build on top of this prototype
+                        chain.</p>
+                </div>
+                <div class="tc-explain">
+                    <h4>💠 Object Utility Methods</h4>
+                    <ul>
+                        <li><code>Object.keys(obj)</code> — array of own property names</li>
+                        <li><code>Object.values(obj)</code> — array of own property values</li>
+                        <li><code>Object.entries(obj)</code> — array of <code>[key, value]</code> pairs</li>
+                        <li><code>Object.assign(target, source)</code> — shallow merge/copy</li>
+                        <li><code>{...obj}</code> (spread) — preferred shallow copy syntax</li>
+                        <li><code>Object.freeze(obj)</code> — make object immutable (deep requires recursion)</li>
+                        <li><code>Object.fromEntries(pairs)</code> — convert entries back to object</li>
+                    </ul>
+                </div>
+                <div class="tc-callout warn">
+                    <span class="icon">⚠️</span>
+                    <div><strong>Reference vs Copy:</strong> <code>const b = a</code> (where a is an object) makes
+                        <code>b</code> point to the <em>same object</em>! Changing <code>b.name</code> changes
+                        <code>a.name</code>. Use <code>{...a}</code> or <code>Object.assign({}, a)</code> for a shallow
+                        copy. For nested objects, use <code>JSON.parse(JSON.stringify(a))</code> or
+                        <code>structuredClone(a)</code> for deep cloning.</div>
+                </div>
+                <div class="tc-realworld">
+                    <h4>🌍 Real-World Usage</h4>
+                    <p>Updating state immutably (React): <code>setUser({...user, age: 23})</code>. Config objects:
+                        <code>const options = {...defaults, ...overrides}</code>. API response shaping:
+                        <code>Object.entries(response).filter(([k,v]) => v !== null)</code>. Building lookup tables:
+                        <code>const byId = Object.fromEntries(users.map(u => [u.id, u]))</code> for O(1) user lookup.
+                    </p>
+                </div>
+            </div>
+        </article>
+
+        <article class="topic-card" id="destructuring">
+            <div class="tc-head">
+                <h2 class="tc-title">🔓 Destructuring & Spread</h2><span class="tc-badge">array destructuring · object
+                    destructuring · spread · rest</span>
+            </div>
+            <p class="tc-desc">Destructuring extracts values into named variables in one line. Spread (<code>...</code>)
+                expands arrays/objects. Rest (<code>...rest</code>) collects remaining items.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:10px;align-items:stretch">
+                    <div style="display:flex;gap:8px;flex-wrap:wrap">
+                        <button class="method-tab active" onclick="showDestr('array',this)">Array</button>
+                        <button class="method-tab" onclick="showDestr('object',this)">Object</button>
+                        <button class="method-tab" onclick="showDestr('spread',this)">Spread</button>
+                        <button class="method-tab" onclick="showDestr('swap',this)">Swap Vars</button>
+                    </div>
+                    <div class="js-out" id="destr-out"></div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code" id="destr-code"></pre>
+                </div>
+            </div>
+            <div class="tc-deep">
+                <div class="tc-explain">
+                    <h4>✨ Destructuring Power Features</h4>
+                    <p>Destructuring is syntactic sugar that makes code <strong>much more readable</strong>. It works in
+                        variable declarations, function parameters, and for-of loops. <strong>Renaming</strong>:
+                        <code>const {name: firstName} = user</code> — the property <code>name</code> becomes the local
+                        variable <code>firstName</code>. <strong>Defaults</strong>:
+                        <code>const {role = 'user'} = user</code> — use <code>'user'</code> if the property is
+                        undefined.</p>
+                </div>
+                <div class="tc-explain">
+                    <h4>📄 Spread vs Rest — Same Syntax, Opposite Actions</h4>
+                    <ul>
+                        <li><strong>Spread</strong> (<code>...</code>): <em>expands</em> an iterable into individual
+                            elements</li>
+                        <li><strong>Rest</strong> (<code>...rest</code>): <em>collects</em> remaining elements into an
+                            array</li>
+                        <li>Spread in function <em>call</em>: <code>Math.max(...nums)</code></li>
+                        <li>Rest in function <em>definition</em>: <code>function f(a, b, ...rest)</code></li>
+                        <li>Spread creates <em>shallow copies</em> — nested objects are still shared references</li>
+                    </ul>
+                </div>
+                <div class="tc-callout tip">
+                    <span class="icon">💡</span>
+                    <div><strong>Destructuring in Function Params:</strong> Instead of
+                        <code>function draw(options) { options.x, options.y }</code> write
+                        <code>function draw({x, y, color = 'red'})</code>. The caller passes an object, properties are
+                        automatically extracted. This is the key pattern for component props in React.</div>
+                </div>
+                <div class="tc-realworld">
+                    <h4>🌍 Real-World Usage</h4>
+                    <p>React component props: <code>function Card({title, body, onClick}) { ... }</code>. API response
+                        extraction: <code>const {data: {users}, pagination: {page}} = response</code>. Array swap
+                        without temp: <code>[a, b] = [b, a]</code>. Merging configs:
+                        <code>const config = {...defaultConfig, ...userConfig}</code>. Cloning arrays:
+                        <code>const copy = [...original]</code> (vs <code>slice()</code>).</p>
+                </div>
+            </div>
+        </article>
+
+        <article class="topic-card" id="json">
+            <div class="tc-head">
+                <h2 class="tc-title">📡 JSON</h2><span class="tc-badge">JSON.stringify · JSON.parse · serialize ·
+                    deserialize</span>
+            </div>
+            <p class="tc-desc">JSON is the universal data format for APIs. <code>JSON.stringify()</code> converts
+                objects → strings. <code>JSON.parse()</code> converts strings → objects.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:10px;align-items:stretch">
+                    <div style="display:flex;gap:8px;flex-wrap:wrap">
+                        <button class="ac-btn active" onclick="jsonDir('stringify',this)">stringify →</button>
+                        <button class="ac-btn" onclick="jsonDir('parse',this)">← parse</button>
+                        <label class="ac-label"><input type="checkbox" id="json-pretty" onchange="runJSON()" checked>
+                            Pretty print</label>
+                    </div>
+                    <div id="json-dir-label" class="demo-label"></div>
+                    <textarea class="ac-input" id="json-input" rows="5"
+                        style="width:100%;resize:vertical;font-family:'Fira Code',monospace;font-size:.82rem"
+                        oninput="runJSON()"></textarea>
+                    <div class="js-out" id="json-out"></div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code" id="json-code"></pre>
+                </div>
+            </div>
+            <div class="tc-deep">
+                <div class="tc-explain">
+                    <h4>📊 JSON Rules & Restrictions</h4>
+                    <p>JSON (JavaScript Object Notation) is a <strong>text format</strong> — not JavaScript objects! Key
+                        differences: JSON keys <em>must</em> be double-quoted strings. Values can only be: string,
+                        number, boolean, array, object, or <code>null</code>. <strong>No functions, no undefined, no
+                            comments, no trailing commas.</strong> <code>JSON.stringify</code> silently drops functions
+                        and <code>undefined</code> values — this can cause data loss!</p>
+                </div>
+                <div class="tc-explain">
+                    <h4>🔐 localStorage & JSON</h4>
+                    <ul>
+                        <li><code>localStorage</code> only stores strings — always JSON.stringify before saving</li>
+                        <li><code>localStorage.setItem('cart', JSON.stringify(cartItems))</code></li>
+                        <li><code>JSON.parse(localStorage.getItem('cart')) ?? []</code> to restore</li>
+                        <li>Wrap <code>JSON.parse</code> in try/catch — malformed JSON throws a <code>SyntaxError</code>
+                        </li>
+                        <li>Deep clone a plain object: <code>JSON.parse(JSON.stringify(obj))</code> (but loses
+                            functions/Dates)</li>
+                    </ul>
+                </div>
+                <div class="tc-callout danger">
+                    <span class="icon">🚫</span>
+                    <div><strong>Circular References:</strong> <code>JSON.stringify</code> throws
+                        <code>TypeError: cyclic object value</code> if the object has circular references (e.g.,
+                        <code>obj.self = obj</code>). Use libraries like <code>flatted</code> or write a replacer
+                        function to handle this case.</div>
+                </div>
+                <div class="tc-realworld">
+                    <h4>🌍 Real-World Usage</h4>
+                    <p>REST APIs: all request bodies are JSON strings:
+                        <code>fetch('/api/users', {method:'POST', body: JSON.stringify(user), headers: {'Content-Type':'application/json'}})</code>.
+                        WebSocket messages. Persisting settings to localStorage. Deep-copying simple objects. Debugging:
+                        <code>console.log(JSON.stringify(bigObject, null, 2))</code> for readable output.</p>
+                </div>
+            </div>
+        </article>
+
+    </main>
+    <footer class="page-footer">
+        <p>🔵 Level 3: Arrays & Objects — <strong>EthioPro Academy</strong></p>
+    </footer>
+    <script src="academy.js"></script>
+    <script>
+        'use strict';
+        let _arr = [5, 12, 8, 3, 20];
+        function renderArr(lastOp = '') {
+            document.getElementById('arr-visual').innerHTML = _arr.map((v, i) => `<div class="arr-item"><span class="arr-idx">[${i}]</span><span class="arr-val">${v}</span></div>`).join('');
+            document.getElementById('arr-out').innerHTML = `<span class="js-log">array → <span class="val-obj">[${_arr.join(', ')}]</span></span><span class="js-log">length → <span class="val-num">${_arr.length}</span></span>${lastOp ? `<span class="js-log"><span class="val-null">// ${lastOp}</span></span>` : ''}`;
+            document.getElementById('arr-code').textContent = `let nums = [${_arr.join(', ')}];\nnums.push(99);      // add to end\nnums.pop();         // remove from end → ${_arr[_arr.length - 1]}\nnums.unshift(0);    // add to start\nnums.shift();       // remove from start → ${_arr[0]}\nnums.reverse();     // reverse in-place\nnums.sort((a,b)=>a-b); // sort ascending`;
+        }
+        window.arrOp = function (op) {
+            const v = +document.getElementById('arr-add').value;
+            if (!_arr.length && !['push', 'unshift', 'addcustom'].includes(op)) return;
+            let msg = '';
+            const rand = () => Math.floor(Math.random() * 99) + 1;
+            if (op === 'push') { _arr.push(rand()); msg = 'push() added to end'; }
+            else if (op === 'pop') { const r = _arr.pop(); msg = `pop() removed ${r} from end`; }
+            else if (op === 'unshift') { _arr.unshift(rand()); msg = 'unshift() added to start'; }
+            else if (op === 'shift') { const r = _arr.shift(); msg = `shift() removed ${r} from start`; }
+            else if (op === 'reverse') { _arr.reverse(); msg = 'reverse() — mutates original!'; }
+            else if (op === 'sort') { _arr.sort((a, b) => a - b); msg = 'sort((a,b)=>a-b) — ascending'; }
+            else if (op === 'addcustom' && !isNaN(v)) { _arr.push(v); msg = `push(${v})`; }
+            renderArr(msg);
+        };
+        window.resetArr = function () { _arr = [5, 12, 8, 3, 20]; renderArr('Reset'); };
+        renderArr();
+
+        let _mType = 'map';
+        window.showMethod = function (t, btn) {
+            _mType = t;
+            document.querySelectorAll('.method-tab').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            runMethod();
+        };
+        window.runMethod = function () {
+            const arr = document.getElementById('method-arr').value.split(',').map(v => +v.trim()).filter(v => !isNaN(v));
+            if (!arr.length) return;
+            const builds = {
+                map: { res: arr.map(v => v * 2), label: 'v => v * 2', extra: `nums.map(v => v + 10)   // [${arr.map(v => v + 10).join(',')}]` },
+                filter: { res: arr.filter(v => v > 10), label: 'v => v > 10', extra: `// Keep ${arr.filter(v => v > 10).length} of ${arr.length} items` },
+                reduce: { res: [arr.reduce((a, v) => a + v, 0)], label: '(acc,v) => acc + v, 0', extra: `// Sum of all elements` },
+                find: { res: [arr.find(v => v > 10)], label: 'v => v > 10', extra: `// Returns just the value, not array` },
+                some: { res: [arr.some(v => v > 10)], label: 'v => v > 10', extra: `// At least one matches?` },
+                every: { res: [arr.every(v => v > 0)], label: 'v => v > 0', extra: `// All match?` }
+            };
+            const b = builds[_mType];
+            document.getElementById('method-out').innerHTML = `<span class="js-log">source → <span class="val-obj">[${arr.join(',')}]</span></span><span class="js-log">${_mType}(${b.label})</span><span class="js-log">result → <span class="val-obj">${JSON.stringify(b.res.length === 1 ? b.res[0] : b.res)}</span></span><span class="js-log"><span class="val-null">${b.extra}</span></span>`;
+            document.getElementById('method-code').textContent = `const nums = [${arr.join(', ')}];\nconst result = nums.${_mType}(${b.label});\nconsole.log(result);\n// ${JSON.stringify(b.res.length === 1 ? b.res[0] : b.res)}\n\n${b.extra}`;
+        };
+        runMethod();
+
+        window.buildObject = function () {
+            const n = document.getElementById('obj-name').value, a = +document.getElementById('obj-age').value, c = document.getElementById('obj-city').value, l = document.getElementById('obj-level').value;
+            const obj = { name: n, age: a, city: c, level: l };
+            document.getElementById('obj-visual').innerHTML = Object.entries(obj).map(([k, v]) => `<div class="obj-prop"><span class="obj-key">${k}</span><span style="color:rgba(255,255,255,.3)">:</span><span class="obj-val">${typeof v === 'string' ? `"${v}"` : v}</span></div>`).join('');
+            document.getElementById('obj-out').innerHTML = `<span class="js-log">Object.keys → <span class="val-obj">["${Object.keys(obj).join('","')}"]</span></span><span class="js-log">Object.values → <span class="val-obj">["${Object.values(obj).join('","')}"]</span></span>`;
+            document.getElementById('obj-code').textContent = `const user = {\n  name:"${n}", age:${a},\n  city:"${c}", level:"${l}",\n  greet(){return \`Hi, I'm \${this.name}!\`;}\n};\nuser.name;           // "${n}"\nObject.keys(user);   // ["name","age","city","level","greet"]\n{...user,age:${a + 1}} // spread & update`;
+        };
+        buildObject();
+
+        const destrCfg = {
+            array: { out: `<span class="js-log">const colors = <span class="val-obj">["red","green","blue","yellow"]</span></span><span class="js-log">const [first, second, ...rest] = colors</span><span class="js-log">first → <span class="val-str">"red"</span></span><span class="js-log">second → <span class="val-str">"green"</span></span><span class="js-log">rest → <span class="val-obj">["blue","yellow"]</span></span>`, code: `const colors = ["red","green","blue","yellow"];\nconst [first, second, ...rest] = colors;\nconsole.log(first);  // "red"\nconsole.log(second); // "green"\nconsole.log(rest);   // ["blue","yellow"]\n// Skip elements:\nconst [,, third] = colors; // "blue"` },
+            object: { out: `<span class="js-log">const user = <span class="val-obj">{name:"Abigail",age:22,city:"Addis"}</span></span><span class="js-log">const {name, age, city: location} = user</span><span class="js-log">name → <span class="val-str">"Abigail"</span></span><span class="js-log">age → <span class="val-num">22</span></span><span class="js-log">location → <span class="val-str">"Addis"</span> (renamed)</span>`, code: `const user = { name:"Abigail", age:22, city:"Addis" };\n// Rename: city becomes location\nconst { name, age, city: location } = user;\nconsole.log(name);     // "Abigail"\nconsole.log(age);      // 22\nconsole.log(location); // "Addis"\n// Default value if missing:\nconst { score = 0 } = user; // 0` },
+            spread: { out: `<span class="js-log">// Spread arrays:</span><span class="js-log">[...a,...b] → <span class="val-obj">[1,2,3,4,5,6]</span></span><span class="js-log">// Spread objects (merge):</span><span class="js-log">{...user, age:23} → <span class="val-obj">{name:"Abigail",age:23}</span></span>`, code: `const a=[1,2,3], b=[4,5,6];\nconst merged = [...a,...b]; // [1,2,3,4,5,6]\nconst clone  = [...a];      // independent copy\n\nconst user = {name:"Abigail",age:22};\nconst updated = {...user, age:23};\n// {name:"Abigail",age:23}` },
+            swap: { out: `<span class="js-log">let a=<span class="val-num">1</span>, b=<span class="val-num">2</span></span><span class="js-log">// One-line destructuring swap:</span><span class="js-log">[a, b] = [b, a]</span><span class="js-log">a → <span class="val-num">2</span>, b → <span class="val-num">1</span> ✨</span>`, code: `let a = 1, b = 2;\n// Old way (temp variable):\nlet temp=a; a=b; b=temp; // 😫\n\n// Modern destructuring swap:\n[a, b] = [b, a];\nconsole.log(a); // 2\nconsole.log(b); // 1` }
+        };
+        window.showDestr = function (t, btn) {
+            document.getElementById('destr-out').innerHTML = destrCfg[t].out;
+            document.getElementById('destr-code').textContent = destrCfg[t].code;
+            document.querySelectorAll('article#destructuring .method-tab').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+        };
+        showDestr('array', document.querySelector('article#destructuring .method-tab'));
+
+        let _jsonDir = 'stringify';
+        document.getElementById('json-input').value = JSON.stringify({ name: "Abigail", skills: ["HTML", "CSS", "JS"], level: 5 }, null, 2);
+        document.getElementById('json-dir-label').textContent = 'Object literal → JSON string:';
+        window.jsonDir = function (d, btn) {
+            _jsonDir = d;
+            document.querySelectorAll('article#json .ac-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            document.getElementById('json-input').value = d === 'stringify' ? JSON.stringify({ name: "Abigail", skills: ["HTML", "CSS", "JS"], level: 5 }, null, 2) : '{"name":"Abigail","level":5,"active":true}';
+            document.getElementById('json-dir-label').textContent = d === 'stringify' ? 'Object literal → JSON string:' : 'JSON string → JS object:';
+            runJSON();
+        };
+        window.runJSON = function () {
+            const input = document.getElementById('json-input').value.trim();
+            const pretty = document.getElementById('json-pretty').checked;
+            try {
+                if (_jsonDir === 'stringify') {
+                    const obj = eval('(' + input + ')');
+                    const s = JSON.stringify(obj, null, pretty ? 2 : null);
+                    document.getElementById('json-out').innerHTML = `<span class="js-log val-str">${s.replace(/</g, '&lt;')}</span>`;
+                    document.getElementById('json-code').textContent = `const obj = ${input};\nconst json = JSON.stringify(obj${pretty ? ', null, 2' : ''});\n// Send in fetch() or store in localStorage`;
+                } else {
+                    const obj = JSON.parse(input);
+                    document.getElementById('json-out').innerHTML = Object.entries(obj).map(([k, v]) => `<span class="js-log">obj.<span class="val-num">${k}</span> → <span class="val-obj">${JSON.stringify(v)}</span></span>`).join('');
+                    document.getElementById('json-code').textContent = `const str = '${input}';\nconst obj = JSON.parse(str);\n${Object.entries(obj).slice(0, 4).map(([k, v]) => `console.log(obj.${k}); // ${JSON.stringify(v)}`).join('\n')}`;
+                }
+            } catch (e) { document.getElementById('json-out').innerHTML = `<span class="js-log" style="color:#f87171">❌ ${e.message}</span>`; }
+        };
+        runJSON();
+    </script>
+</body>
+
+</html>

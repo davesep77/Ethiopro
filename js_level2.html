@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Level 2: Functions & Control Flow — EthioPro Academy</title>
+    <link rel="stylesheet" href="academy.css">
+    <style>
+        :root {
+            --level-color: #22c55e;
+            --level-color-faint: rgba(34, 197, 94, .18);
+            --level-gradient: linear-gradient(135deg, #22c55e, #06b6d4);
+            --badge-bg: rgba(34, 197, 94, .15);
+            --badge-color: #22c55e;
+        }
+
+        .js-out {
+            background: #0d1117;
+            border: 1px solid rgba(34, 197, 94, .3);
+            border-radius: 10px;
+            padding: 14px 16px;
+            font-family: 'Fira Code', monospace;
+            font-size: .82rem;
+            color: #e6edf3;
+            min-height: 48px;
+            line-height: 1.8;
+            white-space: pre-wrap;
+        }
+
+        .js-log {
+            display: block;
+            border-bottom: 1px solid rgba(255, 255, 255, .05);
+            padding: 2px 0;
+        }
+
+        .val-str {
+            color: #a5d6ff;
+        }
+
+        .val-num {
+            color: #79c0ff;
+        }
+
+        .val-bool {
+            color: #ff7b72;
+        }
+
+        .val-null {
+            color: #8b949e;
+        }
+
+        .val-ret {
+            color: #3fb950;
+        }
+
+        .val-fn {
+            color: #ffa657;
+        }
+
+        .fn-tab {
+            padding: 8px 18px;
+            border-radius: 8px;
+            border: 1px solid rgba(34, 197, 94, .25);
+            background: transparent;
+            color: rgba(240, 240, 255, .5);
+            cursor: pointer;
+            font-size: .82rem;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .fn-tab.active {
+            background: rgba(34, 197, 94, .15);
+            color: #4ade80;
+            border-color: rgba(34, 197, 94, .5);
+        }
+
+        .loop-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            background: rgba(34, 197, 94, .06);
+            border: 1px solid rgba(34, 197, 94, .15);
+            margin-bottom: 4px;
+            font-family: 'Fira Code', monospace;
+            font-size: .8rem;
+            color: #4ade80;
+        }
+
+        .flow-node {
+            padding: 10px 18px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: .82rem;
+            font-weight: 700;
+            transition: .3s;
+        }
+
+        .flow-yes {
+            background: rgba(34, 197, 94, .15);
+            border: 2px solid #22c55e;
+            color: #4ade80;
+        }
+
+        .flow-no {
+            background: rgba(239, 68, 68, .12);
+            border: 2px solid #ef4444;
+            color: #f87171;
+        }
+
+        .flow-cond {
+            background: rgba(251, 191, 36, .12);
+            border: 2px solid #fbbf24;
+            color: #fbbf24;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="main-nav" id="main-nav"></nav>
+    <header class="page-hero">
+        <h1>🟢 <span>Functions & Control Flow</span></h1>
+        <p>Functions, arrow functions, if/else, switch, for loops, while, and forEach</p>
+        <div class="level-pills">
+            <a href="#functions">Functions</a><a href="#ifelse">If / Else</a>
+            <a href="#switch">Switch</a><a href="#loops">For Loops</a><a href="#while">While & forEach</a>
+        </div>
+    </header>
+    <main class="page-body">
+
+        <!-- FUNCTIONS -->
+        <article class="topic-card" id="functions">
+            <div class="tc-head">
+                <h2 class="tc-title">⚙️ Functions</h2><span class="tc-badge">declaration · expression · arrow ·
+                    parameters · return</span>
+            </div>
+            <p class="tc-desc">Functions are reusable blocks of code. Modern JS uses <strong>arrow functions</strong>
+                (=>) for concise syntax. All three styles work, but each has different <code>this</code> binding
+                behaviour.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:10px;align-items:stretch">
+                    <div style="display:flex;gap:6px;flex-wrap:wrap">
+                        <button class="fn-tab active" onclick="showFn('declaration',this)">Function Declaration</button>
+                        <button class="fn-tab" onclick="showFn('expression',this)">Function Expression</button>
+                        <button class="fn-tab" onclick="showFn('arrow',this)">Arrow Function</button>
+                        <button class="fn-tab" onclick="showFn('default',this)">Default Params</button>
+                    </div>
+                    <div class="js-out" id="fn-out"></div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code" id="fn-code"></pre>
+                </div>
+            </div>
+            <div class="tc-ctrl">
+                <span class="ac-label">Live call:</span>
+                <input class="ac-input" id="fn-a" type="number" value="12" style="width:70px">
+                <span style="color:rgba(255,255,255,.4)">×</span>
+                <input class="ac-input" id="fn-b" type="number" value="8" style="width:70px">
+                <button class="ac-btn" onclick="callFn()">▶ multiply(a, b)</button>
+                <span id="fn-call-result"
+                    style="font-family:'Fira Code',monospace;font-size:.9rem;color:#4ade80;padding:4px 12px"></span>
+            </div>
+            <div class="tc-deep">
+                <div class="tc-explain">
+                    <h4>🔍 Arrow Functions & `this`</h4>
+                    <p>The biggest difference between arrow functions and regular functions is <code>this</code>
+                        binding. Regular functions have their own <code>this</code> determined by how they're called.
+                        Arrow functions <strong>inherit <code>this</code> from the surrounding scope</strong> (lexical
+                        binding). This makes arrow functions ideal for callbacks inside class methods, where you want
+                        <code>this</code> to stay the same.</p>
+                </div>
+                <div class="tc-explain">
+                    <h4>🏗️ Pure vs Impure Functions</h4>
+                    <ul>
+                        <li><strong>Pure function:</strong> Same input always gives same output, no side effects. Easy
+                            to test and reason about.</li>
+                        <li><strong>Impure function:</strong> Modifies external state, calls API, logs, etc.</li>
+                        <li>Aim for pure functions wherever possible — reserve impure for I/O and state changes</li>
+                        <li>A function should do <em>one thing</em> — single responsibility principle</li>
+                    </ul>
+                </div>
+                <div class="tc-callout warn">
+                    <span class="icon">⚠️</span>
+                    <div><strong>Hoisting Trap:</strong> Function <em>declarations</em> are fully hoisted — you can call
+                        them anywhere in their scope. Function <em>expressions</em> and arrow functions (assigned to
+                        <code>const</code>) are <em>not</em> hoisted — you'll get a <code>ReferenceError</code> if you
+                        call them before the line they appear.</div>
+                </div>
+                <div class="tc-callout tip">
+                    <span class="icon">💡</span>
+                    <div><strong>Rest Parameters:</strong> Use <code>...args</code> to accept any number of arguments:
+                        <code>function sum(...nums) { return nums.reduce((a,b) => a+b, 0); }</code>. This is cleaner
+                        than the old <code>arguments</code> object and works with arrow functions too.</div>
+                </div>
+                <div class="tc-realworld">
+                    <h4>🌍 Real-World Usage</h4>
+                    <p>Event handlers: <code>button.addEventListener('click', () => { ... })</code> — arrow function
+                        keeps <code>this</code> from the outer class. Array transformations:
+                        <code>prices.map(p => p * 1.15)</code> (add tax). Utility functions kept pure for unit testing.
+                        Default params: <code>function createUser(name, role = 'student') { ... }</code> for safer API
+                        construction.</p>
+                </div>
+            </div>
+        </article>
+
+        <!-- IF / ELSE -->
+        <article class="topic-card" id="ifelse">
+            <div class="tc-head">
+                <h2 class="tc-title">🔀 If / Else</h2><span class="tc-badge">if · else if · else · truthy/falsy ·
+                    short-circuit</span>
+            </div>
+            <p class="tc-desc">Conditionals control code flow. JS evaluates the condition's truthiness — any value can
+                be truthy or falsy. Chain with <code>else if</code> or use <code>&&</code> / <code>||</code> for inline
+                shortcuts.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:10px;align-items:stretch">
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                        <div>
+                            <div class="demo-label">Score (0–100)</div><input class="ac-input" id="ie-score"
+                                type="range" min="0" max="100" value="78" oninput="runIfElse()"
+                                style="width:100%;accent-color:#22c55e"><span id="ie-score-v"
+                                style="color:#4ade80;font-weight:700">78</span>
+                        </div>
+                        <div>
+                            <div class="demo-label">Is Premium User?</div><label class="ac-label"><input type="checkbox"
+                                    id="ie-premium" onchange="runIfElse()"> premium = true</label>
+                        </div>
+                    </div>
+                    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap" id="ie-flow"></div>
+                    <div class="js-out" id="ie-out"></div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code" id="ie-code"></pre>
+                </div>
+            </div>
+            <div class="tc-deep">
+                <div class="tc-explain">
+                    <h4>🌊 Control Flow Fundamentals</h4>
+                    <p>When JavaScript engine hits an <code>if</code>, it evaluates the condition and <em>coerces</em>
+                        the result to boolean. This means you can check a value directly: <code>if (user)</code> instead
+                        of <code>if (user !== null && user !== undefined)</code>. The execution engine then jumps to the
+                        matching branch, <strong>skipping all other branches entirely</strong>. This is why order
+                        matters in if-else chains.</p>
+                </div>
+                <div class="tc-explain">
+                    <h4>📏 Guard Clauses Pattern</h4>
+                    <p>Instead of deeply-nested if/else, use <strong>guard clauses</strong> that return early. This
+                        reduces nesting and makes code linear and readable:</p>
+                    <ul>
+                        <li>Check for invalid conditions first and return immediately</li>
+                        <li><code>if (!user) return; if (!user.isActive) return;</code></li>
+                        <li>The "happy path" logic then runs at the bottom with no nesting</li>
+                        <li>This is the single most important code quality pattern</li>
+                    </ul>
+                </div>
+                <div class="tc-callout warn">
+                    <span class="icon">⚠️</span>
+                    <div><strong>Assignment vs Comparison:</strong> A classic bug: <code>if (x = 5)</code>
+                        <em>assigns</em> 5 to x (always truthy), not <em>compares</em> x to 5. You wanted
+                        <code>if (x === 5)</code>. Some developers write <code>if (5 === x)</code> (Yoda condition) to
+                        prevent this — the assignment form throws an error then.</div>
+                </div>
+                <div class="tc-realworld">
+                    <h4>🌍 Real-World Usage</h4>
+                    <p>Access control:
+                        <code>if (user.role === 'admin') showAdminPanel(); else showUserDashboard()</code>. Form
+                        validation: chain of guard clauses checking empty fields, email format, password length. Feature
+                        flags: <code>if (featureFlags.darkMode) applyDarkTheme()</code>. Grade/status display: map
+                        numeric values to UI states like colors, labels, and icons.</p>
+                </div>
+            </div>
+        </article>
+
+        <!-- SWITCH -->
+        <article class="topic-card" id="switch">
+            <div class="tc-head">
+                <h2 class="tc-title">🎛 Switch Statement</h2><span class="tc-badge">switch · case · break · default ·
+                    fall-through</span>
+            </div>
+            <p class="tc-desc">Switch is cleaner than long if-else chains when comparing a variable against many fixed
+                values. Always use <code>break</code> — otherwise cases "fall through" to the next one.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:10px;align-items:stretch">
+                    <div class="demo-label">Select day of week:</div>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap" id="sw-days">
+                        <button class="ac-btn active" onclick="runSwitch('Monday',this)">Mon</button>
+                        <button class="ac-btn" onclick="runSwitch('Tuesday',this)">Tue</button>
+                        <button class="ac-btn" onclick="runSwitch('Wednesday',this)">Wed</button>
+                        <button class="ac-btn" onclick="runSwitch('Thursday',this)">Thu</button>
+                        <button class="ac-btn" onclick="runSwitch('Friday',this)">Fri</button>
+                        <button class="ac-btn" onclick="runSwitch('Saturday',this)">Sat</button>
+                        <button class="ac-btn" onclick="runSwitch('Sunday',this)">Sun</button>
+                    </div>
+                    <div class="js-out" id="sw-out"></div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code" id="sw-code"></pre>
+                </div>
+            </div>
+            <div class="tc-deep">
+                <div class="tc-explain">
+                    <h4>⚡ Switch vs If-Else</h4>
+                    <p>Switch uses <strong>strict equality (<code>===</code>)</strong> to match cases. It's typically
+                        more readable than long if-else chains when comparing one variable to many possible values.
+                        Under the hood, JavaScript can optimize switch with a jump table, making it slightly faster for
+                        many cases. However, switch can't do range comparisons — use if-else for
+                        <code>score >= 90</code>-style checks.</p>
+                </div>
+                <div class="tc-explain">
+                    <h4>🎭 Fall-Through (Intentional & Accidental)</h4>
+                    <ul>
+                        <li>Without <code>break</code>, execution <em>falls through</em> to the next case</li>
+                        <li>Accidental fall-through is a common bug — always add <code>break</code></li>
+                        <li>Intentional fall-through groups cases: <code>case 'Sat': case 'Sun':</code> — both run the
+                            same block</li>
+                        <li>Modern alternative: use an <strong>object map</strong> instead of switch for lookups</li>
+                    </ul>
+                </div>
+                <div class="tc-callout tip">
+                    <span class="icon">💡</span>
+                    <div><strong>Object Map Pattern:</strong> For simple value lookups, an object is often cleaner than
+                        switch: <code>const dayType = { Mon: 'weekday', Sat: 'weekend' }[day] ?? 'unknown'</code>. It's
+                        shorter, works as an expression, and can be stored, passed around, or built dynamically.</div>
+                </div>
+                <div class="tc-realworld">
+                    <h4>🌍 Real-World Usage</h4>
+                    <p>HTTP status handlers:
+                        <code>switch(response.status) { case 200: ...; case 404: ...; case 500: ...; }</code>. Keyboard
+                        event routing: <code>switch(e.key) { case 'ArrowUp': ...; case 'Enter': ...; }</code>. Date
+                        formatting: handling different months/days. Redux reducers in React use switch to handle
+                        different action types.</p>
+                </div>
+            </div>
+        </article>
+
+        <!-- FOR LOOPS -->
+        <article class="topic-card" id="loops">
+            <div class="tc-head">
+                <h2 class="tc-title">🔁 For Loops</h2><span class="tc-badge">for · for...of · for...in · break ·
+                    continue</span>
+            </div>
+            <p class="tc-desc">The classic <code>for</code> loop iterates a set number of times. <code>for...of</code>
+                iterates array values, <code>for...in</code> iterates object keys.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:10px;align-items:stretch">
+                    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+                        <label class="ac-label">Start: <input class="ac-input" id="for-start" type="number" value="1"
+                                style="width:60px" oninput="runForLoop()"></label>
+                        <label class="ac-label">End: <input class="ac-input" id="for-end" type="number" value="5"
+                                style="width:60px" oninput="runForLoop()"></label>
+                        <label class="ac-label">Step: <input class="ac-input" id="for-step" type="number" value="1"
+                                style="width:60px" oninput="runForLoop()"></label>
+                        <label class="ac-label"><input type="checkbox" id="for-skip" onchange="runForLoop()"> skip
+                            even</label>
+                    </div>
+                    <div id="for-visual" style="display:flex;gap:4px;flex-wrap:wrap;min-height:36px"></div>
+                    <div class="js-out" id="for-out"></div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code" id="for-code"></pre>
+                </div>
+            </div>
+            <div class="tc-deep">
+                <div class="tc-explain">
+                    <h4>🔢 The Three Parts of a For Loop</h4>
+                    <p>A <code>for</code> loop has three parts: <code>for (init; condition; update)</code>.
+                        <strong>Init</strong> runs once before the loop. <strong>Condition</strong> is checked before
+                        each iteration — if false, the loop ends. <strong>Update</strong> runs after each iteration. All
+                        three parts are optional: <code>for(;;)</code> is an infinite loop (needs a <code>break</code>).
+                        The <code>i</code> variable is scoped to the loop block when declared with <code>let</code>.</p>
+                </div>
+                <div class="tc-explain">
+                    <h4>🗺️ for...of vs for...in</h4>
+                    <ul>
+                        <li><code>for...of</code> — iterates <strong>values</strong> of any iterable (arrays, strings,
+                            Map, Set)</li>
+                        <li><code>for...in</code> — iterates <strong>keys</strong>/property names of an object</li>
+                        <li>Never use <code>for...in</code> on arrays — it iterates inherited prototype properties too
+                        </li>
+                        <li><code>break</code> exits the loop; <code>continue</code> skips to the next iteration</li>
+                    </ul>
+                </div>
+                <div class="tc-callout danger">
+                    <span class="icon">🚫</span>
+                    <div><strong>Infinite Loop Risk:</strong> A bug in the condition or update part causes the browser
+                        to freeze. Always ensure the loop terminates: the condition must eventually become false. When
+                        in doubt, add a safety counter:
+                        <code>let guard = 0; while (...) { if (++guard > 1000) break; }</code>.</div>
+                </div>
+                <div class="tc-realworld">
+                    <h4>🌍 Real-World Usage</h4>
+                    <p>Rendering lists:
+                        <code>for (const item of cartItems) { html += `&lt;li&gt;${item.name}&lt;/li&gt;` }</code>.
+                        Building pagination: <code>for (let page = 1; page <= totalPages; page++)</code>. Iterating form
+                        fields to validate. Searching through arrays to find a matching record. Generating number
+                        sequences for charts and grids.</p>
+                </div>
+            </div>
+        </article>
+
+        <!-- WHILE & FOREACH -->
+        <article class="topic-card" id="while">
+            <div class="tc-head">
+                <h2 class="tc-title">♾️ While & forEach</h2><span class="tc-badge">while · do...while · Array.forEach ·
+                    callback</span>
+            </div>
+            <p class="tc-desc"><code>while</code> loops run while a condition is true. <code>forEach</code> is the
+                modern way to iterate arrays with a callback — cleaner than a for loop for arrays.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:10px;align-items:stretch">
+                    <div style="display:flex;gap:8px;flex-wrap:wrap">
+                        <button class="ac-btn active" onclick="showWhile('while',this)">while loop</button>
+                        <button class="ac-btn" onclick="showWhile('dowhile',this)">do...while</button>
+                        <button class="ac-btn" onclick="showWhile('foreach',this)">forEach</button>
+                        <button class="ac-btn" onclick="showWhile('forof',this)">for...of</button>
+                    </div>
+                    <div class="demo-label">Array to iterate:</div>
+                    <input class="ac-input" id="wh-arr" value="10,20,30,40,50" oninput="runCurrentWhile()"
+                        style="width:100%" placeholder="comma-separated numbers">
+                    <div class="js-out" id="wh-out"></div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code" id="wh-code"></pre>
+                </div>
+            </div>
+            <div class="tc-deep">
+                <div class="tc-explain">
+                    <h4>🌀 When to Use Which Loop</h4>
+                    <ul>
+                        <li><code>for</code> — when you need the index, or iterate a specific number of times</li>
+                        <li><code>for...of</code> — when you need array values cleanly, also works on strings/Map/Set
+                        </li>
+                        <li><code>while</code> — when the number of iterations is unknown (polling, user input retry)
+                        </li>
+                        <li><code>do...while</code> — when the body must run at least once (show a menu until user picks
+                            valid option)</li>
+                        <li><code>forEach</code> — clean array iteration when you also need the index; can't break out
+                            of it</li>
+                    </ul>
+                </div>
+                <div class="tc-explain">
+                    <h4>🚀 forEach vs map vs for...of</h4>
+                    <p><code>forEach</code> is for <strong>side effects</strong> (logging, updating DOM) — it returns
+                        <code>undefined</code>. Use <code>map</code> when you want to <strong>transform</strong> the
+                        array and get a new one back. Use <code>for...of</code> when you need
+                        <code>break</code>/<code>continue</code> — <code>forEach</code> can't be broken out of. Use
+                        <code>for</code> for maximum control and performance.</p>
+                </div>
+                <div class="tc-callout warn">
+                    <span class="icon">⚠️</span>
+                    <div><strong>forEach Can't Be Stopped:</strong> Once <code>forEach</code> starts, there's no clean
+                        way to exit early (you can throw an exception as a hack, but it's ugly). If you need to stop
+                        early, use <code>for...of</code> with <code>break</code>, or use <code>some()</code> /
+                        <code>find()</code> which stop at the first match.</div>
+                </div>
+                <div class="tc-realworld">
+                    <h4>🌍 Real-World Usage</h4>
+                    <p><code>while</code>: polling an API every 2 seconds until data is ready. Retrying failed
+                        connections. Reading characters from a string until a delimiter. <code>forEach</code>: updating
+                        all DOM elements to show/hide based on a filter. Logging all errors in an array. Attaching event
+                        listeners to multiple buttons. <code>do...while</code>: game loops that must render at least one
+                        frame.</p>
+                </div>
+            </div>
+        </article>
+
+    </main>
+    <footer class="page-footer">
+        <p>🟢 Level 2: Functions & Control Flow — <strong>EthioPro Academy</strong></p>
+    </footer>
+    <script src="academy.js"></script>
+    <script>
+        'use strict';
+        // ── FUNCTIONS ──
+        const fnCfg = {
+            declaration: {
+                out: `<span class="js-log"><span class="val-fn">function</span> <span class="val-ret">multiply</span>(a, b) {...}</span><span class="js-log"><span class="val-fn">// Hoisted — can call BEFORE definition</span></span><span class="js-log">multiply(12, 8) → <span class="val-num">96</span></span>`,
+                code: `// Function Declaration — hoisted to top of scope
+function multiply(a, b) {
+  return a * b;
+}
+
+// Can call BEFORE declaration (hoisting)
+console.log(multiply(12, 8)); // 96
+console.log(multiply(5, 5));  // 25`
+            },
+            expression: {
+                out: `<span class="js-log"><span class="val-fn">const</span> multiply = <span class="val-fn">function</span>(a, b) {...}</span><span class="js-log"><span class="val-fn">// NOT hoisted — must define first</span></span><span class="js-log">multiply(12, 8) → <span class="val-num">96</span></span>`,
+                code: `// Function Expression — stored in a variable
+const multiply = function(a, b) {
+  return a * b;
+};
+
+// Cannot call before the line above
+console.log(multiply(12, 8)); // 96`
+            },
+            arrow: {
+                out: `<span class="js-log"><span class="val-fn">const</span> multiply = (a, b) <span class="val-fn">=></span> a * b</span><span class="js-log"><span class="val-fn">// Shortest syntax — implicit return</span></span><span class="js-log">multiply(12, 8) → <span class="val-num">96</span></span>`,
+                code: `// Arrow Function — concise modern syntax
+const multiply = (a, b) => a * b; // implicit return
+
+// With body (explicit return required)
+const multiplyVerbose = (a, b) => {
+  const result = a * b;
+  return result;
+};
+
+console.log(multiply(12, 8)); // 96`
+            },
+            default: {
+                out: `<span class="js-log">greet("Abigail") → <span class="val-str">"Hello, Abigail! 👋"</span></span><span class="js-log">greet() → <span class="val-str">"Hello, Learner! 👋"</span></span><span class="js-log"><span class="val-fn">// Default params used when arg is undefined</span></span>`,
+                code: `// Default Parameters
+function greet(name = "Learner", emoji = "👋") {
+  return \`Hello, \${name}! \${emoji}\`;
+}
+
+console.log(greet("Abigail")); // "Hello, Abigail! 👋"
+console.log(greet());           // "Hello, Learner! 👋"
+console.log(greet("Dawit", "🚀")); // "Hello, Dawit! 🚀"`
+            }
+        };
+        let _fnType = 'declaration';
+        window.showFn = function (type, btn) {
+            _fnType = type;
+            const cfg = fnCfg[type];
+            document.getElementById('fn-out').innerHTML = cfg.out;
+            document.getElementById('fn-code').textContent = cfg.code;
+            document.querySelectorAll('.fn-tab').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+        };
+        window.callFn = function () {
+            const a = +document.getElementById('fn-a').value || 0;
+            const b = +document.getElementById('fn-b').value || 0;
+            const r = a * b;
+            document.getElementById('fn-call-result').textContent = `→ ${r}`;
+        };
+        showFn('declaration', null); callFn();
+
+        // ── IF / ELSE ──
+        window.runIfElse = function () {
+            const score = +document.getElementById('ie-score').value;
+            const premium = document.getElementById('ie-premium').checked;
+            document.getElementById('ie-score-v').textContent = score;
+            let grade, msg, clr;
+            if (score >= 90) { grade = 'A'; msg = 'Outstanding! 🌟'; clr = '#34d399'; }
+            else if (score >= 75) { grade = 'B'; msg = 'Great job! 👍'; clr = '#60a5fa'; }
+            else if (score >= 60) { grade = 'C'; msg = 'Pass — keep going! ✨'; clr = '#fbbf24'; }
+            else { grade = 'F'; msg = 'Needs improvement 📚'; clr = '#f87171'; }
+            const bonus = premium && score >= 60 ? ' + Premium badge 🏅' : '';
+            const flow = document.getElementById('ie-flow');
+            flow.innerHTML = `<div class="flow-cond">score={${score}}</div><span style="color:rgba(255,255,255,.3)">→</span><div class="flow-${score >= 60 ? 'yes' : 'no'}">${score >= 60 ? `Grade ${grade}` : grade}</div><span style="color:rgba(255,255,255,.3)">→</span><div class="flow-${score >= 60 ? 'yes' : 'no'}" style="border-color:${clr};color:${clr}">${msg}${bonus}</div>`;
+            document.getElementById('ie-out').innerHTML = `<span class="js-log">score = <span class="val-num">${score}</span>, premium = <span class="val-bool">${premium}</span></span><span class="js-log">grade → <span class="val-str">"${grade}"</span>, message → <span class="val-str">"${msg}"</span></span>${premium && score >= 60 ? `<span class="js-log">premium && score>=60 → <span class="val-bool">true</span> 🏅</span>` : ''}`;
+            document.getElementById('ie-code').textContent = `const score = ${score};\nconst premium = ${premium};\n\nlet grade, message;\nif (score >= 90) {\n  grade = "A"; message = "Outstanding! 🌟";\n} else if (score >= 75) {\n  grade = "B"; message = "Great job! 👍";\n} else if (score >= 60) {\n  grade = "C"; message = "Pass — keep going!";\n} else {\n  grade = "F"; message = "Needs improvement 📚";\n}\n\n// Short-circuit bonus\nif (premium && score >= 60) {\n  message += " + Premium badge 🏅";\n}`;
+        };
+        runIfElse();
+
+        // ── SWITCH ──
+        window.runSwitch = function (day, btn) {
+            document.querySelectorAll('#sw-days .ac-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            const weekdays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+            const weekend = ['Saturday', 'Sunday'];
+            let type, emoji, msg;
+            switch (day) {
+                case 'Monday': type = 'weekday'; emoji = '😴'; msg = 'Start of the week. Time to code!'; break;
+                case 'Tuesday': type = 'weekday'; emoji = '💻'; msg = 'Deep focus day. Build something!'; break;
+                case 'Wednesday': type = 'weekday'; emoji = '⚡'; msg = 'Mid-week energy. Keep pushing!'; break;
+                case 'Thursday': type = 'weekday'; emoji = '🚀'; msg = 'Almost there. One more day!'; break;
+                case 'Friday': type = 'weekday'; emoji = '🎉'; msg = 'TGIF! Ship that feature!'; break;
+                case 'Saturday': case 'Sunday': type = 'weekend'; emoji = '😎'; msg = 'Weekend! Rest or side-project time.'; break;
+                default: type = 'unknown'; emoji = '❓'; msg = 'Unknown day.';
+            }
+            document.getElementById('sw-out').innerHTML = `<span class="js-log">day = <span class="val-str">"${day}"</span></span><span class="js-log">type → <span class="val-str">"${type}"</span> ${emoji}</span><span class="js-log">message → <span class="val-str">"${msg}"</span></span>`;
+            document.getElementById('sw-code').textContent = `const day = "${day}";\nlet message;\n\nswitch (day) {\n  case "Monday":  message = "Start of the week!"; break;\n  case "Tuesday": message = "Deep focus day!";    break;\n  // ...\n  case "Saturday":\n  case "Sunday":  // fall-through: both share same block\n    message = "Weekend rest time 😎"; break;\n  default:\n    message = "Unknown day";\n}\n\nconsole.log(message); // "${msg}"`;
+        };
+        runSwitch('Monday', document.querySelector('#sw-days .ac-btn'));
+
+        // ── FOR LOOPS ──
+        window.runForLoop = function () {
+            const start = +document.getElementById('for-start').value || 1;
+            const end = Math.min(+document.getElementById('for-end').value || 5, 20);
+            const step = Math.max(+document.getElementById('for-step').value || 1, 1);
+            const skipEven = document.getElementById('for-skip').checked;
+            const visual = document.getElementById('for-visual');
+            const out = document.getElementById('for-out');
+            const code = document.getElementById('for-code');
+            visual.innerHTML = ''; let logs = '', iterations = [];
+            for (let i = start; i <= end; i += step) {
+                if (skipEven && i % 2 === 0) { continue; }
+                iterations.push(i);
+                const chip = document.createElement('div');
+                chip.style.cssText = `width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.3);color:#4ade80;font-family:'Fira Code',monospace;font-size:.85rem;font-weight:700;`;
+                chip.textContent = i;
+                visual.appendChild(chip);
+                logs += `<span class="js-log">i = <span class="val-num">${i}</span>${skipEven ? ' (odd — not skipped)' : ''}</span>`;
+            }
+            out.innerHTML = logs || `<span class="js-log val-null">// No iterations</span>`;
+            code.textContent = `for (let i = ${start}; i <= ${end}; i += ${step}) {\n${skipEven ? '  if (i % 2 === 0) continue; // skip even\n' : ''}  console.log(i);\n}\n// Output: ${iterations.join(', ')}`;
+        };
+        runForLoop();
+
+        // ── WHILE & FOREACH ──
+        const wh_cfg = {
+            while: {
+                buildCode: (arr) => `const nums = [${arr.join(', ')}];\nlet i = 0;\nwhile (i < nums.length) {\n  console.log(nums[i]);\n  i++;\n}\n// Runs ${arr.length} time(s)`,
+                buildLog: (arr) => arr.map(v => `<span class="js-log">i=${arr.indexOf(v)}: nums[i] = <span class="val-num">${v}</span></span>`).join('')
+            },
+            dowhile: {
+                buildCode: (arr) => `const nums = [${arr.join(', ')}];\nlet i = 0;\ndo {\n  console.log(nums[i]);\n  i++;\n} while (i < nums.length);\n// do...while runs at least ONCE even if condition is false`,
+                buildLog: (arr) => arr.map((v, i) => `<span class="js-log">iteration ${i + 1}: <span class="val-num">${v}</span></span>`).join('')
+            },
+            foreach: {
+                buildCode: (arr) => `const nums = [${arr.join(', ')}];\nnums.forEach((value, index) => {\n  console.log(\`[\${index}] = \${value}\`);\n});\n// forEach is the modern, readable way to loop arrays`,
+                buildLog: (arr) => arr.map((v, i) => `<span class="js-log">[<span class="val-num">${i}</span>] = <span class="val-num">${v}</span></span>`).join('')
+            },
+            forof: {
+                buildCode: (arr) => `const nums = [${arr.join(', ')}];\nfor (const value of nums) {\n  console.log(value);\n}\n// for...of gives VALUES (use for...in for KEYS)`,
+                buildLog: (arr) => arr.map(v => `<span class="js-log">value = <span class="val-num">${v}</span></span>`).join('')
+            }
+        };
+        let _whType = 'while';
+        window.showWhile = function (type, btn) {
+            _whType = type;
+            document.querySelectorAll('article#while .ac-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            runCurrentWhile();
+        };
+        window.runCurrentWhile = function () {
+            const raw = document.getElementById('wh-arr').value;
+            const arr = raw.split(',').map(v => +v.trim()).filter(v => !isNaN(v)).slice(0, 10);
+            if (!arr.length) return;
+            const cfg = wh_cfg[_whType];
+            document.getElementById('wh-out').innerHTML = cfg.buildLog(arr);
+            document.getElementById('wh-code').textContent = cfg.buildCode(arr);
+        };
+        runCurrentWhile();
+    </script>
+</body>
+
+</html>

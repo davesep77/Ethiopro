@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Level 5: Expert Topics — CSS Academy</title>
+    <link rel="stylesheet" href="academy.css">
+    <style>
+        :root {
+            --level-color: #c084fc;
+            --level-color-faint: rgba(192, 132, 252, .18);
+            --level-gradient: linear-gradient(135deg, #c084fc, #9333ea);
+            --badge-bg: rgba(192, 132, 252, .15);
+            --badge-color: #c084fc;
+        }
+
+        .bem-good {
+            color: #34d399;
+        }
+
+        .bem-bad {
+            color: #f87171;
+        }
+
+        .code-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            height: 100%;
+        }
+
+        .code-split pre {
+            margin: 0;
+            height: 100%;
+            border-right: 1px solid rgba(255, 255, 255, .07);
+        }
+
+        .func-result {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #c084fc;
+            background: rgba(192, 132, 252, .1);
+            padding: 8px 14px;
+            border-radius: 8px;
+            transition: all .3s;
+        }
+
+        .perf-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .perf-bad,
+        .perf-good {
+            flex: 1;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-family: 'Fira Code', monospace;
+            font-size: .72rem;
+            line-height: 1.6;
+        }
+
+        .perf-bad {
+            background: rgba(248, 113, 113, .1);
+            border: 1px solid rgba(248, 113, 113, .3);
+            color: #f87171;
+        }
+
+        .perf-good {
+            background: rgba(52, 211, 153, .1);
+            border: 1px solid rgba(52, 211, 153, .3);
+            color: #34d399;
+        }
+
+        .itcss-layer {
+            padding: 8px 16px;
+            margin-bottom: 4px;
+            border-radius: 6px;
+            font-size: .78rem;
+            font-weight: 600;
+            color: #fff;
+            text-align: center;
+            transition: all .3s;
+            cursor: default;
+        }
+
+        .itcss-layer:hover {
+            transform: scaleX(1.02);
+            filter: brightness(1.2);
+        }
+
+        .fluid-preview {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            color: #fff;
+            transition: font-size .3s;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="main-nav" id="main-nav"></nav>
+
+    <header class="page-hero">
+        <h1>🟣 <span>Expert Topics</span></h1>
+        <p>BEM, Architecture, SCSS, CSS Functions, Performance and Advanced Responsive Patterns</p>
+        <div class="level-pills">
+            <a href="#bem">BEM</a><a href="#architecture">Architecture</a>
+            <a href="#scss">SCSS/SASS</a><a href="#functions">CSS Functions</a>
+            <a href="#performance">Performance</a><a href="#advanced-responsive">Adv. Responsive</a>
+        </div>
+    </header>
+
+    <main class="page-body">
+
+        <!-- BEM -->
+        <article class="topic-card" id="bem">
+            <div class="tc-head">
+                <h2 class="tc-title">🧱 BEM Methodology</h2><span class="tc-badge">Block__Element--Modifier</span>
+            </div>
+            <p class="tc-desc">BEM is a CSS naming convention: <strong>Block</strong> (component),
+                <strong>__Element</strong> (part of block), <strong>--Modifier</strong> (variation). It prevents
+                conflicts and makes CSS scalable.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:8px;align-items:stretch">
+                    <div class="demo-label">Type a component name:</div>
+                    <input class="ac-input" id="bem-block" value="card" placeholder="block name" oninput="updateBEM()"
+                        style="width:100%">
+                    <div id="bem-output"
+                        style="width:100%;display:flex;flex-direction:column;gap:4px;font-family:'Fira Code',monospace;font-size:.75rem;line-height:1.8">
+                        <span class="bem-good">.card { } /* Block */</span>
+                        <span class="bem-good">.card__title { } /* Element */</span>
+                        <span class="bem-good">.card__image { } /* Element */</span>
+                        <span class="bem-good">.card--featured { } /* Modifier */</span>
+                        <span class="bem-good">.card--dark { } /* Modifier */</span>
+                        <div style="margin-top:8px;color:#f87171">❌ Wrong:</div>
+                        <span class="bem-bad">.card .title { } /* descendant — avoid */</span>
+                        <span class="bem-bad">.card-title { } /* not BEM naming */</span>
+                    </div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code">/* BEM: Block__Element--Modifier */
+
+/* HTML */
+&lt;div class="card card--featured"&gt;
+  &lt;h2 class="card__title"&gt;...&lt;/h2&gt;
+  &lt;img class="card__image"&gt;
+  &lt;p class="card__body"&gt;...&lt;/p&gt;
+&lt;/div&gt;
+
+/* CSS */
+.card          { /* block styles */ }
+.card__title   { /* element */      }
+.card__image   { /* element */      }
+.card--featured{ /* modifier */     }
+.card--dark    { /* modifier */     }</pre>
+                </div>
+            </div>
+            <div class="tc-ctrl">
+                <span class="ac-label">Type a block name above to generate BEM class examples →</span>
+            </div>
+        </article>
+
+        <!-- ARCHITECTURE -->
+        <article class="topic-card" id="architecture">
+            <div class="tc-head">
+                <h2 class="tc-title">🏛 CSS Architecture</h2><span class="tc-badge">ITCSS · SMACSS · OOCSS</span>
+            </div>
+            <p class="tc-desc">CSS architecture keeps large codebases maintainable. ITCSS organizes CSS from generic to
+                specific as an inverted triangle.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:4px;align-items:stretch">
+                    <div class="demo-label" style="margin-bottom:6px">ITCSS Layers (hover each):</div>
+                    <div class="itcss-layer" style="background:rgba(255,255,255,.1)">⚙ Settings — variables, config
+                    </div>
+                    <div class="itcss-layer" style="background:rgba(192,132,252,.2)">🔧 Tools — mixins, functions</div>
+                    <div class="itcss-layer" style="background:rgba(96,165,250,.25)">🔄 Generic — resets, box-sizing
+                    </div>
+                    <div class="itcss-layer" style="background:rgba(52,211,153,.25)">🏷 Elements — bare HTML styles
+                    </div>
+                    <div class="itcss-layer" style="background:rgba(251,191,36,.25)">🧩 Objects — layout patterns</div>
+                    <div class="itcss-layer" style="background:rgba(251,146,60,.3)">🎨 Components — UI components</div>
+                    <div class="itcss-layer" style="background:rgba(244,114,182,.35)">⚡ Utilities — !important helpers
+                    </div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code">/* ITCSS folder structure */
+styles/
+  1-settings/      /* _variables.scss */
+  2-tools/         /* _mixins.scss    */
+  3-generic/       /* _reset.scss     */
+  4-elements/      /* _body.scss      */
+  5-objects/       /* _container.scss */
+  6-components/    /* _button.scss    */
+  7-utilities/     /* _spacing.scss   */
+
+/* SMACSS categories */
+Base → Layout → Modules
+States → Themes</pre>
+                </div>
+            </div>
+            <div class="tc-ctrl">
+                <span class="ac-label">Click a layer to learn more</span>
+                <button class="ac-btn"
+                    onclick="alert('Settings: CSS custom properties, SASS variables, color palette, breakpoints, spacing scale')">Settings</button>
+                <button class="ac-btn"
+                    onclick="alert('Components: Self-contained UI — .card, .btn, .modal, .navbar. One file per component.')">Components</button>
+                <button class="ac-btn"
+                    onclick="alert('Utilities: Single-purpose helpers like .u-hidden, .u-flex, .u-mt-4. Use sparingly, can use !important')">Utilities</button>
+            </div>
+        </article>
+
+        <!-- SCSS / SASS -->
+        <article class="topic-card" id="scss">
+            <div class="tc-head">
+                <h2 class="tc-title">🔷 SCSS / SASS</h2><span class="tc-badge">Variables · Nesting · Mixins ·
+                    Functions</span>
+            </div>
+            <p class="tc-desc">SCSS extends CSS with variables, nesting, mixins and more. It compiles to plain CSS.
+                Click each feature to see SCSS vs CSS.</p>
+            <div class="tc-body">
+                <div class="tc-code" style="border-right:none">
+                    <div class="code-split">
+                        <pre class="code" id="scss-left">// SCSS
+$primary: #a78bfa;
+$radius: 8px;
+
+.card {
+  background: $primary;
+  border-radius: $radius;
+
+  &:hover {
+    background: darken($primary, 10%);
+  }
+
+  &__title {
+    font-size: 1.2rem;
+    color: white;
+  }
+}</pre>
+                        <pre class="code" id="scss-right">/* Compiled CSS */
+.card {
+  background: #a78bfa;
+  border-radius: 8px;
+}
+
+.card:hover {
+  background: #8b6ff0;
+}
+
+.card__title {
+  font-size: 1.2rem;
+  color: white;
+}</pre>
+                    </div>
+                </div>
+            </div>
+            <div class="tc-ctrl">
+                <button class="ac-btn active" onclick="showScss('nesting',this)">Nesting</button>
+                <button class="ac-btn" onclick="showScss('mixin',this)">Mixins</button>
+                <button class="ac-btn" onclick="showScss('loop',this)">@each loop</button>
+                <button class="ac-btn" onclick="showScss('extend',this)">@extend</button>
+            </div>
+        </article>
+
+        <!-- CSS FUNCTIONS -->
+        <article class="topic-card" id="functions">
+            <div class="tc-head">
+                <h2 class="tc-title">🧮 CSS Functions</h2><span class="tc-badge">calc() · clamp() · min() · max()</span>
+            </div>
+            <p class="tc-desc">CSS has built-in math functions. Use sliders to see their results in real time.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:14px;align-items:stretch">
+                    <div>
+                        <div class="demo-label">calc(100% - <span id="calc-sub">40px</span>) = <span id="calc-result"
+                                class="func-result">calc(100% - 40px)</span></div>
+                        <input class="ac-range" id="calc-slider" type="range" min="0" max="200" value="40"
+                            style="width:100%;margin-top:6px" oninput="updateFunctions()">
+                    </div>
+                    <div>
+                        <div class="demo-label">clamp(<span id="clamp-min">14px</span>, 2vw, <span
+                                id="clamp-max">24px</span>) → fluid size</div>
+                        <div style="display:flex;gap:8px;margin-top:6px">
+                            <input class="ac-range" id="clamp-min-s" type="range" min="10" max="20" value="14"
+                                style="flex:1" oninput="updateFunctions()">
+                            <input class="ac-range" id="clamp-max-s" type="range" min="20" max="60" value="24"
+                                style="flex:1" oninput="updateFunctions()">
+                        </div>
+                        <div class="fluid-preview" id="clamp-preview"
+                            style="font-size:clamp(14px,2vw,24px);margin-top:8px">Fluid Typography!</div>
+                    </div>
+                    <div>
+                        <div class="demo-label">min(<span id="min-v1">50%</span>, <span id="min-v2">300px</span>) =
+                            picks the smaller</div>
+                        <div class="func-result" id="min-result">min(50%, 300px)</div>
+                    </div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code">/* calc() — math operations */
+.sidebar { width: calc(100% - 40px); }
+
+/* clamp(min, preferred, max) */
+h1 { font-size: clamp(1.2rem, 4vw, 3rem); }
+/* → auto fluid between 1.2rem and 3rem */
+
+/* min() — smallest value wins */
+.box { width: min(50%, 400px); }
+
+/* max() — largest value wins */
+.text { font-size: max(1rem, 2vw); }</pre>
+                </div>
+            </div>
+            <div class="tc-ctrl">
+                <span class="ac-label">Drag the sliders above to see live calculations</span>
+            </div>
+        </article>
+
+        <!-- PERFORMANCE -->
+        <article class="topic-card" id="performance">
+            <div class="tc-head">
+                <h2 class="tc-title">⚡ Performance Optimization</h2><span class="tc-badge">Paint · Reflow · GPU ·
+                    will-change</span>
+            </div>
+            <p class="tc-desc">CSS can be fast or slow depending on how you write it. Avoid triggering layout reflows —
+                animate transform and opacity instead.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:10px;align-items:stretch">
+                    <div class="perf-row">
+                        <div class="perf-bad">❌ Causes reflow:<br>.box { left: 100px; }<br>Changing: top,
+                            left,<br>width, height</div>
+                        <div class="perf-good">✅ GPU-accelerated:<br>.box { transform:<br> translateX(100px); }<br>Only
+                            compositing</div>
+                    </div>
+                    <div class="perf-row">
+                        <div class="perf-bad">❌ Expensive:<br>* { box-shadow: 0 0<br> 20px rgba(0,0,0,.5); }</div>
+                        <div class="perf-good">✅ Efficient:<br>.important {<br> will-change: transform;<br>}</div>
+                    </div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code">/* ❌ Triggers Layout (reflow) */
+.animate { left: 100px; }     /* layout */
+.animate { width: 200px; }    /* layout */
+.animate { margin: 20px; }    /* layout */
+
+/* ✅ GPU compositing only */
+.animate { transform: translateX(100px); }
+.animate { opacity: 0.5; }
+
+/* Signal future changes */
+.animated-el {
+  will-change: transform, opacity;
+  /* Remove after use! */
+}
+
+/* Use contain for isolated sections */
+.widget { contain: layout paint; }</pre>
+                </div>
+            </div>
+            <div class="tc-ctrl">
+                <button class="ac-btn"
+                    onclick="alert('Properties that cause REFLOW (expensive):\nleft, top, right, bottom\nwidth, height, margin, padding\nfont-size, border, display')">🔴
+                    Reflow triggers</button>
+                <button class="ac-btn"
+                    onclick="alert('GPU-accelerated properties (fast):\ntransform: translate/scale/rotate\nopacity\nfilter (some browsers)\nwill-change: transform')">🟢
+                    GPU properties</button>
+                <button class="ac-btn"
+                    onclick="alert('contain: layout — isolates layout\ncontain: paint — isolates painting\ncontain: strict — both\n\nImproves rendering performance for complex widgets')">📦
+                    CSS contain</button>
+            </div>
+        </article>
+
+        <!-- ADVANCED RESPONSIVE -->
+        <article class="topic-card" id="advanced-responsive">
+            <div class="tc-head">
+                <h2 class="tc-title">📐 Advanced Responsive Patterns</h2><span class="tc-badge">clamp() · Container
+                    Queries · Logical Props</span>
+            </div>
+            <p class="tc-desc">Beyond media queries — fluid typography with clamp(), container queries for
+                component-level responsiveness, and logical CSS properties.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:14px;align-items:stretch">
+                    <div>
+                        <div class="demo-label">Fluid typography (resize window or drag slider):</div>
+                        <p class="fluid-preview" id="fluid-text" style="font-size:clamp(14px,3vw,36px)">Fluid Typography
+                            Demo!</p>
+                    </div>
+                    <div style="display:flex;gap:8px">
+                        <div
+                            style="flex:1;padding:10px;background:rgba(192,132,252,.1);border:1px solid rgba(192,132,252,.3);border-radius:8px;font-size:.75rem;font-family:'Fira Code',monospace;color:#c4b5fd">
+                            @container sidebar (min-width: 400px) {'{'}
+                            &nbsp; .widget { font-size: 1.2rem; }
+                            {'}'}
+                            /* Component responds to
+                            its own container! */
+                        </div>
+                    </div>
+                    <div>
+                        <div class="demo-label">Logical Properties (RTL-friendly):</div>
+                        <div
+                            style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:.72rem;font-family:'Fira Code',monospace">
+                            <div style="color:#f87171">margin-left: 16px</div>
+                            <div style="color:#34d399">margin-inline-start: 16px</div>
+                            <div style="color:#f87171">padding-top: 8px</div>
+                            <div style="color:#34d399">padding-block-start: 8px</div>
+                            <div style="color:#f87171">border-right: …</div>
+                            <div style="color:#34d399">border-inline-end: …</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code">/* Fluid Typography — no breakpoints! */
+h1 { font-size: clamp(1.5rem, 5vw, 4rem); }
+p  { font-size: clamp(1rem, 2.5vw, 1.4rem); }
+
+/* Container Queries */
+.card-container { container-type: inline-size; }
+
+@container (min-width: 400px) {
+  .card { flex-direction: row; }
+}
+
+/* Logical Properties (RTL support) */
+.box {
+  margin-inline: 16px; /* left + right */
+  padding-block: 8px;  /* top + bottom */
+  border-inline-start: 2px solid #a78bfa;
+}</pre>
+                </div>
+            </div>
+            <div class="tc-ctrl">
+                <label class="ac-label">Font size range — min:
+                    <input class="ac-range" id="fluid-min" type="range" min="10" max="20" value="14"
+                        oninput="updateFluid()"><span id="fluid-min-v">14px</span>
+                </label>
+                <label class="ac-label">max:
+                    <input class="ac-range" id="fluid-max" type="range" min="24" max="64" value="36"
+                        oninput="updateFluid()"><span id="fluid-max-v">36px</span>
+                </label>
+            </div>
+        </article>
+
+    </main>
+    <footer class="page-footer">
+        <p>🟣 Level 5: Expert Topics — <strong>CSS Academy</strong> by Abigail</p>
+    </footer>
+    <script src="academy.js"></script>
+</body>
+
+</html>

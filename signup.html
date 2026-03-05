@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Sign Up — EthioPro</title>
+    <link rel="stylesheet" href="ethiopro.css">
+    <style>
+        /* ── Password Generator Panel ── */
+        .gen-wrap {
+            position: relative;
+        }
+
+        .gen-trigger {
+            position: absolute;
+            right: 40px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: linear-gradient(135deg, #7c3aed, #db2777);
+            border: none;
+            border-radius: 8px;
+            padding: 4px 10px;
+            color: #fff;
+            font-size: .72rem;
+            font-weight: 700;
+            cursor: pointer;
+            letter-spacing: .3px;
+            transition: opacity .2s;
+            white-space: nowrap;
+            z-index: 2;
+        }
+
+        .gen-trigger:hover {
+            opacity: .85;
+        }
+
+        .gen-panel {
+            display: none;
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: calc(100% + 8px);
+            background: #1e1b2e;
+            border: 1px solid rgba(124, 58, 237, .4);
+            border-radius: 14px;
+            padding: 18px;
+            z-index: 100;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, .6);
+            animation: genSlide .18s ease;
+        }
+
+        .gen-panel.open {
+            display: block;
+        }
+
+        @keyframes genSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-8px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .gen-output {
+            background: rgba(0, 0, 0, .3);
+            border: 1px solid rgba(124, 58, 237, .3);
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-family: 'Fira Code', monospace;
+            font-size: .88rem;
+            color: #e9d5ff;
+            word-break: break-all;
+            letter-spacing: .5px;
+            min-height: 40px;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .gen-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .gen-label {
+            font-size: .75rem;
+            color: rgba(240, 240, 255, .5);
+            min-width: 90px;
+        }
+
+        .gen-range {
+            flex: 1;
+            accent-color: #7c3aed;
+            height: 4px;
+        }
+
+        .gen-len-val {
+            font-size: .8rem;
+            color: #a78bfa;
+            font-weight: 700;
+            min-width: 24px;
+            text-align: right;
+        }
+
+        .gen-checks {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .gen-check {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: .75rem;
+            color: rgba(240, 240, 255, .6);
+            cursor: pointer;
+        }
+
+        .gen-check input {
+            accent-color: #7c3aed;
+        }
+
+        .gen-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .gen-btn {
+            flex: 1;
+            padding: 9px;
+            border-radius: 9px;
+            border: none;
+            font-size: .8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .2s;
+        }
+
+        .gen-btn-new {
+            background: rgba(124, 58, 237, .15);
+            color: #a78bfa;
+            border: 1px solid rgba(124, 58, 237, .3);
+        }
+
+        .gen-btn-new:hover {
+            background: rgba(124, 58, 237, .25);
+        }
+
+        .gen-btn-copy {
+            background: rgba(52, 211, 153, .12);
+            color: #34d399;
+            border: 1px solid rgba(52, 211, 153, .25);
+        }
+
+        .gen-btn-copy:hover {
+            background: rgba(52, 211, 153, .22);
+        }
+
+        .gen-btn-use {
+            background: linear-gradient(135deg, #7c3aed, #db2777);
+            color: #fff;
+            border: none;
+        }
+
+        .gen-btn-use:hover {
+            opacity: .88;
+        }
+
+        .gen-strength {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 10px;
+        }
+
+        .gen-seg {
+            flex: 1;
+            height: 3px;
+            border-radius: 2px;
+            background: rgba(255, 255, 255, .08);
+            transition: background .3s;
+        }
+    </style>
+</head>
+
+<body style="min-height:100vh;background:var(--ep-bg)">
+
+    <div class="auth-page">
+        <!-- LEFT PANEL -->
+        <div class="auth-left">
+            <div class="auth-left-orb"
+                style="width:350px;height:350px;background:rgba(219,39,119,.3);top:-80px;right:-40px;animation-duration:11s">
+            </div>
+            <div class="auth-left-orb"
+                style="width:250px;height:250px;background:rgba(124,58,237,.35);bottom:60px;left:40px;animation-duration:8s;animation-direction:alternate">
+            </div>
+            <a href="home.html" class="auth-left-brand">EthioPro</a>
+            <h2>Start your<br><span class="text-grad">CSS journey</span><br>today. 🚀</h2>
+            <p>Create a free account to track your progress, access all 6 modules, and become a CSS expert at your own
+                pace.</p>
+            <div class="auth-features">
+                <div class="auth-feature">
+                    <div class="auth-feature-icon">🟢</div>
+                    <span>Level 1 → Expert in 5 progressive stages</span>
+                </div>
+                <div class="auth-feature">
+                    <div class="auth-feature-icon">⚡</div>
+                    <span>Ready in 30 seconds — no credit card needed</span>
+                </div>
+                <div class="auth-feature">
+                    <div class="auth-feature-icon">🔒</div>
+                    <span>Your data stays on your device — 100% private</span>
+                </div>
+                <div class="auth-feature">
+                    <div class="auth-feature-icon">🇪🇹</div>
+                    <span>Built by Abigail — made for every learner</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT PANEL -->
+        <div class="auth-right">
+            <div class="auth-form-title">Create account</div>
+            <p class="auth-form-sub">Already have one? <a href="signin.html">Sign in →</a></p>
+
+            <div class="auth-alert" id="signup-alert"></div>
+
+            <form id="signup-form" onsubmit="handleSignUp(event)" novalidate>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                    <div class="field-group" style="margin-bottom:0">
+                        <label class="field-label">First name</label>
+                        <input class="field-input" type="text" id="su-fname" placeholder="Abigail" required>
+                        <span class="field-error" id="su-fname-err">Required.</span>
+                    </div>
+                    <div class="field-group" style="margin-bottom:0">
+                        <label class="field-label">Last name</label>
+                        <input class="field-input" type="text" id="su-lname" placeholder="Haile" required>
+                    </div>
+                </div>
+                <div style="margin-bottom:16px"></div>
+
+                <div class="field-group">
+                    <label class="field-label">Email address</label>
+                    <input class="field-input" type="email" id="su-email" placeholder="you@example.com"
+                        autocomplete="email" required>
+                    <span class="field-error" id="su-email-err">Please enter a valid email.</span>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label">Password</label>
+                    <div class="field-wrap gen-wrap">
+                        <input class="field-input has-icon" type="password" id="su-pass" placeholder="Min. 6 characters"
+                            autocomplete="new-password" oninput="checkStrength(this.value)" required
+                            style="padding-right:120px">
+                        <button type="button" class="gen-trigger" onclick="toggleGenPanel()">⚡ Generate</button>
+                        <span class="field-icon" id="su-eye" onclick="toggleVisibility('su-pass','su-eye')">👁</span>
+                        <!-- GENERATOR PANEL -->
+                        <div class="gen-panel" id="gen-panel">
+                            <div style="font-size:.78rem;font-weight:700;color:#c4b5fd;margin-bottom:10px">⚡ Strong
+                                Password Generator</div>
+                            <div class="gen-output" id="gen-output">Click Refresh to generate ↓</div>
+                            <div class="gen-strength" id="gen-str">
+                                <div class="gen-seg" id="gs1"></div>
+                                <div class="gen-seg" id="gs2"></div>
+                                <div class="gen-seg" id="gs3"></div>
+                                <div class="gen-seg" id="gs4"></div>
+                            </div>
+                            <div class="gen-row">
+                                <span class="gen-label">Length:</span>
+                                <input class="gen-range" type="range" id="gen-len" min="8" max="32" value="16"
+                                    oninput="refreshGen()">
+                                <span class="gen-len-val" id="gen-len-val">16</span>
+                            </div>
+                            <div class="gen-checks">
+                                <label class="gen-check"><input type="checkbox" id="gc-upper" checked
+                                        onchange="refreshGen()"> ABC</label>
+                                <label class="gen-check"><input type="checkbox" id="gc-lower" checked
+                                        onchange="refreshGen()"> abc</label>
+                                <label class="gen-check"><input type="checkbox" id="gc-num" checked
+                                        onchange="refreshGen()"> 123</label>
+                                <label class="gen-check"><input type="checkbox" id="gc-sym" checked
+                                        onchange="refreshGen()"> !@#</label>
+                                <label class="gen-check"><input type="checkbox" id="gc-noamb" onchange="refreshGen()">
+                                    No ambiguous</label>
+                            </div>
+                            <div class="gen-actions">
+                                <button type="button" class="gen-btn gen-btn-new" onclick="refreshGen()">🔄
+                                    Refresh</button>
+                                <button type="button" class="gen-btn gen-btn-copy" onclick="copyGenPass()">📋
+                                    Copy</button>
+                                <button type="button" class="gen-btn gen-btn-use" onclick="useGenPass()">✅ Use
+                                    This</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="strength-bar" id="strength-bar">
+                        <div class="strength-seg" id="s1"></div>
+                        <div class="strength-seg" id="s2"></div>
+                        <div class="strength-seg" id="s3"></div>
+                        <div class="strength-seg" id="s4"></div>
+                    </div>
+                    <div class="strength-label" id="strength-label" style="color:rgba(240,240,255,.4)">Enter a password
+                        or click ⚡ Generate
+                    </div>
+                    <span class="field-error" id="su-pass-err">Password must be at least 6 characters.</span>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label">Confirm password</label>
+                    <div class="field-wrap">
+                        <input class="field-input has-icon" type="password" id="su-confirm"
+                            placeholder="Repeat password" autocomplete="new-password" required>
+                        <span class="field-icon" id="su-eye2"
+                            onclick="toggleVisibility('su-confirm','su-eye2')">👁</span>
+                    </div>
+                    <span class="field-error" id="su-confirm-err">Passwords do not match.</span>
+                </div>
+
+                <label class="auth-check" style="margin-bottom:16px;font-size:.83rem;line-height:1.5">
+                    <input type="checkbox" id="su-terms" required>
+                    <span>I agree to the <a href="#" class="auth-link">Terms of Service</a> and <a href="#"
+                            class="auth-link">Privacy Policy</a></span>
+                </label>
+                <span class="field-error" id="su-terms-err"
+                    style="display:none;margin-top:-10px;margin-bottom:10px">Please accept the terms.</span>
+
+                <button class="auth-btn" type="submit" id="su-btn">
+                    <span id="su-btn-text">Create Free Account →</span>
+                </button>
+            </form>
+
+            <div class="auth-divider">or sign up with</div>
+            <div class="social-btns">
+                <button class="social-btn" onclick="socialAuth('Google')">
+                    <svg width="18" height="18" viewBox="0 0 24 24">
+                        <path fill="#4285F4"
+                            d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                        <path fill="#34A853"
+                            d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                        <path fill="#FBBC05"
+                            d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
+                        <path fill="#EA4335"
+                            d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+                    </svg>
+                    Google
+                </button>
+                <button class="social-btn" onclick="socialAuth('GitHub')">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="white">
+                        <path
+                            d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+                    </svg>
+                    GitHub
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+        // ── STRENGTH METER ──
+        function checkStrength(pass) {
+            const segs = ['s1', 's2', 's3', 's4'].map(id => document.getElementById(id));
+            const label = document.getElementById('strength-label');
+            let score = 0;
+            if (pass.length >= 6) score++;
+            if (pass.length >= 12) score++;
+            if (/[A-Z]/.test(pass) && /[a-z]/.test(pass)) score++;
+            if (/\d/.test(pass) && /[^A-Za-z0-9]/.test(pass)) score++;
+            const configs = [
+                { color: '#f87171', label: 'Weak 😟', lc: '#f87171' },
+                { color: '#fbbf24', label: 'Fair 🙂', lc: '#fbbf24' },
+                { color: '#a3e635', label: 'Good 👍', lc: '#a3e635' },
+                { color: '#34d399', label: 'Strong 💪', lc: '#34d399' },
+            ];
+            segs.forEach((s, i) => s.style.background = i < score ? configs[score - 1].color : 'rgba(255,255,255,.1)');
+            if (score > 0) { label.textContent = configs[score - 1].label; label.style.color = configs[score - 1].lc; }
+            else { label.textContent = 'Enter a password or click ⚡ Generate'; label.style.color = 'rgba(240,240,255,.4)'; }
+        }
+
+        // ── PASSWORD GENERATOR ──
+        let _genPass = '';
+
+        function toggleGenPanel() {
+            const panel = document.getElementById('gen-panel');
+            const isOpen = panel.classList.toggle('open');
+            if (isOpen) refreshGen();
+            // close on outside click
+            if (isOpen) setTimeout(() => document.addEventListener('click', outsideGenClose, { once: true }), 10);
+        }
+        function outsideGenClose(e) {
+            const panel = document.getElementById('gen-panel');
+            if (panel && !panel.contains(e.target) && !e.target.classList.contains('gen-trigger')) {
+                panel.classList.remove('open');
+            }
+        }
+
+        function refreshGen() {
+            const len = +document.getElementById('gen-len').value;
+            const upper = document.getElementById('gc-upper').checked;
+            const lower = document.getElementById('gc-lower').checked;
+            const nums = document.getElementById('gc-num').checked;
+            const syms = document.getElementById('gc-sym').checked;
+            const noAmb = document.getElementById('gc-noamb')?.checked;
+            document.getElementById('gen-len-val').textContent = len;
+
+            let chars = '';
+            if (upper) chars += noAmb ? 'ABCDEFGHJKLMNPQRSTUVWXYZ' : 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            if (lower) chars += noAmb ? 'abcdefghjkmnpqrstuvwxyz' : 'abcdefghijklmnopqrstuvwxyz';
+            if (nums) chars += noAmb ? '23456789' : '0123456789';
+            if (syms) chars += '!@#$%^&*()-_=+[]{}|;:,.<>?';
+            if (!chars) chars = 'abcdefghijklmnopqrstuvwxyz';
+
+            // Cryptographically random via crypto API
+            const arr = new Uint32Array(len);
+            crypto.getRandomValues(arr);
+            _genPass = Array.from(arr).map(v => chars[v % chars.length]).join('');
+
+            // Guarantee at least one of each selected type if length permits
+            const guaranteed = [];
+            if (upper && chars.match(/[A-Z]/)) guaranteed.push('ABCDEFGHIJKLMNOPQRSTUVWXYZ'.replace(/[IO]/g, ''));
+            if (lower && chars.match(/[a-z]/)) guaranteed.push('abcdefghijklmnopqrstuvwxyz'.replace(/[lo]/g, ''));
+            if (nums && chars.match(/[0-9]/)) guaranteed.push('23456789');
+            if (syms) guaranteed.push('!@#$%^&*');
+            if (guaranteed.length > 0 && len >= guaranteed.length) {
+                const passArr = _genPass.split('');
+                guaranteed.forEach((pool, i) => {
+                    const rnd = new Uint32Array(1);
+                    crypto.getRandomValues(rnd);
+                    passArr[i] = pool[rnd[0] % pool.length];
+                });
+                // Shuffle
+                for (let i = passArr.length - 1; i > 0; i--) {
+                    const rnd = new Uint32Array(1);
+                    crypto.getRandomValues(rnd);
+                    const j = rnd[0] % (i + 1);
+                    [passArr[i], passArr[j]] = [passArr[j], passArr[i]];
+                }
+                _genPass = passArr.join('');
+            }
+
+            document.getElementById('gen-output').textContent = _genPass;
+            updateGenStrength(_genPass);
+        }
+
+        function updateGenStrength(pass) {
+            const segs = ['gs1', 'gs2', 'gs3', 'gs4'].map(id => document.getElementById(id));
+            let score = 0;
+            if (pass.length >= 8) score++;
+            if (pass.length >= 14) score++;
+            if (/[A-Z]/.test(pass) && /[a-z]/.test(pass)) score++;
+            if (/\d/.test(pass) && /[^A-Za-z0-9]/.test(pass)) score++;
+            const colors = ['#f87171', '#fbbf24', '#a3e635', '#34d399'];
+            segs.forEach((s, i) => s.style.background = i < score ? colors[score - 1] : 'rgba(255,255,255,.08)');
+        }
+
+        function copyGenPass() {
+            if (!_genPass) return;
+            navigator.clipboard.writeText(_genPass).then(() => {
+                const btn = document.querySelector('.gen-btn-copy');
+                const orig = btn.textContent;
+                btn.textContent = '✅ Copied!';
+                btn.style.background = 'rgba(52,211,153,.3)';
+                setTimeout(() => { btn.textContent = orig; btn.style.background = ''; }, 1800);
+            });
+        }
+
+        function useGenPass() {
+            if (!_genPass) refreshGen();
+            const passInp = document.getElementById('su-pass');
+            const confirmInp = document.getElementById('su-confirm');
+            passInp.value = _genPass;
+            confirmInp.value = _genPass;
+            passInp.type = 'text';
+            document.getElementById('su-eye').textContent = '🙈';
+            checkStrength(_genPass);
+            document.getElementById('gen-panel').classList.remove('open');
+            // Pulse the field
+            passInp.style.borderColor = '#34d399';
+            passInp.style.boxShadow = '0 0 0 3px rgba(52,211,153,.2)';
+            setTimeout(() => { passInp.style.borderColor = ''; passInp.style.boxShadow = ''; }, 1500);
+        }
+
+        function toggleVisibility(inputId, eyeId) {
+            const inp = document.getElementById(inputId);
+            const eye = document.getElementById(eyeId);
+            inp.type = inp.type === 'password' ? 'text' : 'password';
+            eye.textContent = inp.type === 'password' ? '👁' : '🙈';
+        }
+
+        function handleSignUp(e) {
+            e.preventDefault();
+            const fname = document.getElementById('su-fname').value.trim();
+            const lname = document.getElementById('su-lname').value.trim();
+            const email = document.getElementById('su-email').value.trim();
+            const pass = document.getElementById('su-pass').value;
+            const confirm = document.getElementById('su-confirm').value;
+            const terms = document.getElementById('su-terms').checked;
+            const alert = document.getElementById('signup-alert');
+            let valid = true;
+
+            const setErr = (id, show) => {
+                const el = document.getElementById(id);
+                if (el) el.style.display = show ? 'block' : 'none';
+            };
+            const setFieldErr = (id, show) => {
+                const el = document.getElementById(id);
+                if (el) el.classList.toggle('error', show);
+            };
+
+            if (!fname) { setErr('su-fname-err', true); setFieldErr('su-fname', true); valid = false; } else { setErr('su-fname-err', false); setFieldErr('su-fname', false); }
+            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setErr('su-email-err', true); setFieldErr('su-email', true); valid = false; } else { setErr('su-email-err', false); setFieldErr('su-email', false); }
+            if (pass.length < 6) { setErr('su-pass-err', true); setFieldErr('su-pass', true); valid = false; } else { setErr('su-pass-err', false); setFieldErr('su-pass', false); }
+            if (pass !== confirm) { setErr('su-confirm-err', true); setFieldErr('su-confirm', true); valid = false; } else { setErr('su-confirm-err', false); setFieldErr('su-confirm', false); }
+            if (!terms) { setErr('su-terms-err', true); valid = false; } else { setErr('su-terms-err', false); }
+            if (!valid) return;
+
+            const btn = document.getElementById('su-btn');
+            btn.textContent = '⏳ Creating account...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                const result = epSignUp(`${fname} ${lname}`, email, pass);
+                if (result.ok) {
+                    alert.className = 'auth-alert success';
+                    alert.style.display = 'block';
+                    alert.textContent = `🎉 Welcome to EthioPro, ${fname}! Redirecting to home...`;
+                    setTimeout(() => window.location.href = 'home.html', 1400);
+                } else {
+                    alert.className = 'auth-alert error';
+                    alert.style.display = 'block';
+                    alert.textContent = '❌ ' + result.message;
+                    btn.textContent = 'Create Free Account →';
+                    btn.disabled = false;
+                }
+            }, 900);
+        }
+
+        function socialAuth(provider) {
+            alert(`🔐 ${provider} Sign-Up is a demo feature.\n\nIn production, OAuth 2.0 would handle authentication with ${provider}.`);
+        }
+
+        // Redirect if already logged in
+        if (epGetUser()) window.location.href = 'home.html';
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Level 1: HTML Basics — EthioPro Academy</title>
+    <link rel="stylesheet" href="academy.css">
+    <style>
+        :root {
+            --level-color: #ef4444;
+            --level-color-faint: rgba(239, 68, 68, .18);
+            --level-gradient: linear-gradient(135deg, #ef4444, #f97316);
+            --badge-bg: rgba(239, 68, 68, .15);
+            --badge-color: #ef4444;
+        }
+
+        .html-preview {
+            background: #fff;
+            color: #111;
+            border-radius: 10px;
+            padding: 18px;
+            min-height: 80px;
+            font-family: sans-serif;
+            border: 2px solid rgba(239, 68, 68, .3);
+        }
+
+        .html-preview h1 {
+            font-size: 2em;
+            margin: 0
+        }
+
+        .html-preview h2 {
+            font-size: 1.5em;
+            margin: 0
+        }
+
+        .html-preview h3 {
+            font-size: 1.17em;
+            margin: 0
+        }
+
+        .html-preview h4 {
+            font-size: 1em;
+            margin: 0
+        }
+
+        .html-preview h5 {
+            font-size: .83em;
+            margin: 0
+        }
+
+        .html-preview h6 {
+            font-size: .67em;
+            margin: 0
+        }
+
+        .tag-btn {
+            padding: 6px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(239, 68, 68, .3);
+            background: rgba(239, 68, 68, .08);
+            color: #fca5a5;
+            font-family: 'Fira Code', monospace;
+            font-size: .8rem;
+            cursor: pointer;
+            transition: all .2s;
+        }
+
+        .tag-btn:hover,
+        .tag-btn.active {
+            background: rgba(239, 68, 68, .25);
+            border-color: #ef4444;
+            color: #fff;
+        }
+
+        .struct-tree {
+            font-family: 'Fira Code', monospace;
+            font-size: .8rem;
+            line-height: 2;
+        }
+
+        .struct-tag {
+            cursor: pointer;
+            padding: 2px 8px;
+            border-radius: 5px;
+            transition: background .2s;
+        }
+
+        .struct-tag:hover {
+            background: rgba(239, 68, 68, .2);
+        }
+
+        .list-items {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .list-item-row {
+            display: flex;
+            gap: 6px;
+        }
+
+        .list-item-input {
+            flex: 1;
+            padding: 6px 10px;
+            border-radius: 7px;
+            background: rgba(255, 255, 255, .06);
+            border: 1px solid rgba(255, 255, 255, .1);
+            color: #fff;
+            font-family: 'Outfit', sans-serif;
+            font-size: .85rem;
+            outline: none;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="main-nav" id="main-nav"></nav>
+    <header class="page-hero">
+        <h1>🔴 <span>HTML Basics</span></h1>
+        <p>The foundation of every webpage — structure, elements, attributes and content</p>
+        <div class="level-pills">
+            <a href="#structure">Structure</a><a href="#headings">Headings</a>
+            <a href="#text">Text Elements</a><a href="#links">Links</a>
+            <a href="#images">Images</a><a href="#lists">Lists</a>
+        </div>
+    </header>
+    <main class="page-body">
+
+        <!-- HTML STRUCTURE -->
+        <article class="topic-card" id="structure">
+            <div class="tc-head">
+                <h2 class="tc-title">🏗 HTML Document Structure</h2><span class="tc-badge">doctype · html · head ·
+                    body</span>
+            </div>
+            <p class="tc-desc">Every HTML page has the same skeleton. Click each part to highlight it and understand its
+                role.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:8px;align-items:stretch">
+                    <div class="demo-label">Click any part to learn:</div>
+                    <div class="struct-tree" id="struct-tree">
+                        <span class="struct-tag" onclick="explainStruct('doctype')" style="color:#f87171">&lt;!DOCTYPE
+                            html&gt;</span>
+                        <span class="struct-tag" onclick="explainStruct('html')" style="color:#fb923c">&lt;html
+                            lang="en"&gt;</span>
+                        <span class="struct-tag" onclick="explainStruct('head')"
+                            style="color:#fbbf24;margin-left:20px">&lt;head&gt;</span>
+                        <span style="margin-left:40px;color:rgba(255,255,255,.4)">&lt;meta charset="UTF-8"&gt;</span>
+                        <span style="margin-left:40px;color:rgba(255,255,255,.4)">&lt;title&gt;My
+                            Page&lt;/title&gt;</span>
+                        <span class="struct-tag" onclick="explainStruct('head')"
+                            style="color:#fbbf24;margin-left:20px">&lt;/head&gt;</span>
+                        <span class="struct-tag" onclick="explainStruct('body')"
+                            style="color:#34d399;margin-left:20px">&lt;body&gt;</span>
+                        <span style="margin-left:40px;color:rgba(255,255,255,.4)">&lt;h1&gt;Hello
+                            World&lt;/h1&gt;</span>
+                        <span style="margin-left:40px;color:rgba(255,255,255,.4)">&lt;p&gt;My first
+                            page&lt;/p&gt;</span>
+                        <span class="struct-tag" onclick="explainStruct('body')"
+                            style="color:#34d399;margin-left:20px">&lt;/body&gt;</span>
+                        <span class="struct-tag" onclick="explainStruct('html')"
+                            style="color:#fb923c">&lt;/html&gt;</span>
+                    </div>
+                    <div id="struct-note"
+                        style="margin-top:8px;padding:10px 14px;border-radius:8px;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);font-size:.83rem;color:#fca5a5;display:none;">
+                    </div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport"
+      content="width=device-width,
+               initial-scale=1.0"&gt;
+    &lt;title&gt;Page Title&lt;/title&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Hello World!&lt;/h1&gt;
+    &lt;script src="app.js"&gt;&lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</pre>
+                </div>
+            </div>
+        </article>
+
+        <!-- HEADINGS -->
+        <article class="topic-card" id="headings">
+            <div class="tc-head">
+                <h2 class="tc-title">📏 Headings h1–h6</h2><span class="tc-badge">hierarchy · SEO · accessibility</span>
+            </div>
+            <p class="tc-desc">HTML has 6 heading levels. h1 is the most important (one per page for SEO). h6 is least
+                important. Use them in order — don't skip levels.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:10px;align-items:stretch">
+                    <div class="demo-label">Custom text: <input class="ac-input" id="h-text" value="EthioPro Academy"
+                            oninput="updateHeading()" style="width:200px;display:inline-block;margin-left:8px"></div>
+                    <div id="heading-preview" class="html-preview"></div>
+                    <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:4px">
+                        <button class="ac-btn active" onclick="setHeading(1,this)">h1</button>
+                        <button class="ac-btn" onclick="setHeading(2,this)">h2</button>
+                        <button class="ac-btn" onclick="setHeading(3,this)">h3</button>
+                        <button class="ac-btn" onclick="setHeading(4,this)">h4</button>
+                        <button class="ac-btn" onclick="setHeading(5,this)">h5</button>
+                        <button class="ac-btn" onclick="setHeading(6,this)">h6</button>
+                    </div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code" id="heading-code">&lt;h1&gt;EthioPro Academy&lt;/h1&gt;</pre>
+                </div>
+            </div>
+            <div class="tc-ctrl">
+                <span class="ac-label">Rule: Use only one &lt;h1&gt; per page · h2–h6 for structure</span>
+            </div>
+        </article>
+
+        <!-- TEXT ELEMENTS -->
+        <article class="topic-card" id="text">
+            <div class="tc-head">
+                <h2 class="tc-title">✍ Text & Inline Elements</h2><span class="tc-badge">strong · em · mark · code · del
+                    · ins</span>
+            </div>
+            <p class="tc-desc">HTML provides semantic inline elements to give text meaning. Click each tag to apply it
+                to the preview text.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:10px;align-items:stretch">
+                    <input class="ac-input" id="text-content" value="The quick brown fox jumps over the lazy dog"
+                        oninput="wrapPreview()" style="width:100%">
+                    <div id="text-preview" class="html-preview" style="font-size:1rem;line-height:1.8"></div>
+                    <div style="display:flex;flex-wrap:wrap;gap:6px">
+                        <button class="tag-btn" onclick="applyTag('strong',this)"
+                            title="Bold / Important">&lt;strong&gt;</button>
+                        <button class="tag-btn" onclick="applyTag('em',this)"
+                            title="Italic / Emphasis">&lt;em&gt;</button>
+                        <button class="tag-btn" onclick="applyTag('mark',this)"
+                            title="Highlighted">&lt;mark&gt;</button>
+                        <button class="tag-btn" onclick="applyTag('del',this)"
+                            title="Struck through">&lt;del&gt;</button>
+                        <button class="tag-btn" onclick="applyTag('ins',this)"
+                            title="Underlined / Inserted">&lt;ins&gt;</button>
+                        <button class="tag-btn" onclick="applyTag('code',this)"
+                            title="Inline code">&lt;code&gt;</button>
+                        <button class="tag-btn" onclick="applyTag('sub',this)" title="Subscript">&lt;sub&gt;</button>
+                        <button class="tag-btn" onclick="applyTag('sup',this)" title="Superscript">&lt;sup&gt;</button>
+                        <button class="tag-btn" onclick="applyTag('small',this)"
+                            title="Small print">&lt;small&gt;</button>
+                        <button class="tag-btn" onclick="resetTags()"
+                            style="background:rgba(255,255,255,.05);color:rgba(255,255,255,.5)">Reset</button>
+                    </div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code" id="text-code">&lt;p&gt;The quick brown fox...&lt;/p&gt;</pre>
+                </div>
+            </div>
+        </article>
+
+        <!-- LINKS -->
+        <article class="topic-card" id="links">
+            <div class="tc-head">
+                <h2 class="tc-title">🔗 Links — Anchor Tags</h2><span class="tc-badge">href · target · rel ·
+                    download</span>
+            </div>
+            <p class="tc-desc">The &lt;a&gt; tag creates hyperlinks. Build one using the controls below and see the live
+                HTML output.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:8px;align-items:stretch">
+                    <div class="demo-label">href (URL):</div>
+                    <input class="ac-input" id="link-href" value="https://ethiopro.com" oninput="buildLink()"
+                        style="width:100%">
+                    <div class="demo-label">Link text:</div>
+                    <input class="ac-input" id="link-text" value="Visit EthioPro" oninput="buildLink()"
+                        style="width:100%">
+                    <div style="display:flex;gap:8px;flex-wrap:wrap">
+                        <label class="ac-label">Target:
+                            <select class="ac-input" id="link-target" onchange="buildLink()" style="padding:6px 10px">
+                                <option value="_self">_self (same tab)</option>
+                                <option value="_blank">_blank (new tab)</option>
+                                <option value="_parent">_parent</option>
+                            </select>
+                        </label>
+                        <label class="ac-label"><input type="checkbox" id="link-dl" onchange="buildLink()"> download
+                            attribute</label>
+                        <label class="ac-label"><input type="checkbox" id="link-nofollow" onchange="buildLink()">
+                            rel="nofollow"</label>
+                    </div>
+                    <div id="link-preview" class="html-preview" style="text-align:center;font-size:1.1rem"></div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code" id="link-code">&lt;a href="https://ethiopro.com"
+   target="_self"&gt;
+  Visit EthioPro
+&lt;/a&gt;</pre>
+                </div>
+            </div>
+        </article>
+
+        <!-- IMAGES -->
+        <article class="topic-card" id="images">
+            <div class="tc-head">
+                <h2 class="tc-title">🖼 Images</h2><span class="tc-badge">src · alt · width · loading ·
+                    aspect-ratio</span>
+            </div>
+            <p class="tc-desc">The &lt;img&gt; tag embeds images. The <code>alt</code> attribute is required for
+                accessibility — screen readers read it aloud.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:8px;align-items:stretch">
+                    <div class="demo-label">alt text: <input class="ac-input" id="img-alt"
+                            value="A beautiful mountain landscape" oninput="buildImg()"
+                            style="width:220px;display:inline-block;margin-left:8px"></div>
+                    <div><span class="ac-label">Width: <span id="img-w-v">300px</span></span>
+                        <input class="ac-range" id="img-w" type="range" min="80" max="400" value="300"
+                            oninput="buildImg()">
+                    </div>
+                    <select class="ac-input" id="img-loading" onchange="buildImg()"
+                        style="padding:6px 10px;margin-top:4px">
+                        <option value="eager">loading="eager" (default)</option>
+                        <option value="lazy">loading="lazy" (performance 🚀)</option>
+                    </select>
+                    <div id="img-preview" class="html-preview" style="text-align:center">
+                        <img id="img-demo" src="https://picsum.photos/seed/ethiopro/300/180"
+                            alt="A beautiful mountain landscape" width="300" style="border-radius:8px;max-width:100%">
+                    </div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code" id="img-code">&lt;img
+  src="photo.jpg"
+  alt="A beautiful mountain landscape"
+  width="300"
+  loading="eager"
+&gt;</pre>
+                </div>
+            </div>
+        </article>
+
+        <!-- LISTS -->
+        <article class="topic-card" id="lists">
+            <div class="tc-head">
+                <h2 class="tc-title">📋 Lists</h2><span class="tc-badge">ul · ol · li · dl · dt · dd</span>
+            </div>
+            <p class="tc-desc">HTML has unordered (bulleted) and ordered (numbered) lists. Use &lt;dl&gt; for
+                definition/glossary lists.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:8px;align-items:stretch">
+                    <div style="display:flex;gap:8px;flex-wrap:wrap">
+                        <button class="ac-btn active" onclick="setListType('ul',this)">● ul (unordered)</button>
+                        <button class="ac-btn" onclick="setListType('ol',this)">1. ol (ordered)</button>
+                        <button class="ac-btn" onclick="setListType('dl',this)">📖 dl (definition)</button>
+                    </div>
+                    <div class="list-items" id="list-items"></div>
+                    <button class="ac-btn" onclick="addListItem()" style="align-self:flex-start">+ Add Item</button>
+                    <div id="list-preview" class="html-preview"></div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code" id="list-code"></pre>
+                </div>
+            </div>
+        </article>
+
+    </main>
+    <footer class="page-footer">
+        <p>🔴 Level 1: HTML Basics — <strong>EthioPro Academy</strong></p>
+    </footer>
+    <script src="academy.js"></script>
+    <script>
+        'use strict';
+        // ── STRUCTURE ──
+        const structNotes = {
+            doctype: '&lt;!DOCTYPE html&gt; tells the browser this is an HTML5 document. Always the very first line. Without it, browsers enter "quirks mode" which causes layout bugs.',
+            html: '&lt;html&gt; is the root element containing everything. The lang attribute declares the page language — important for screen readers and SEO.',
+            head: '&lt;head&gt; contains metadata: title (shown in browser tab), charset, links to CSS files, SEO meta tags, and more. Nothing in &lt;head&gt; is visible on the page.',
+            body: '&lt;body&gt; contains all visible content — headings, paragraphs, images, forms, etc. Everything users see lives here.',
+        };
+        window.explainStruct = function (part) {
+            const note = document.getElementById('struct-note');
+            note.style.display = 'block';
+            note.innerHTML = structNotes[part] || '';
+        };
+
+        // ── HEADINGS ──
+        let curLevel = 1;
+        window.setHeading = function (lv, btn) {
+            curLevel = lv;
+            document.querySelectorAll('.tc-ctrl .ac-btn, article#headings .ac-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            updateHeading();
+        };
+        window.updateHeading = function () {
+            const txt = document.getElementById('h-text')?.value || 'EthioPro Academy';
+            const prev = document.getElementById('heading-preview');
+            const code = document.getElementById('heading-code');
+            if (prev) prev.innerHTML = `<h${curLevel}>${txt}</h${curLevel}>`;
+            if (code) code.textContent = `<h${curLevel}>${txt}</h${curLevel}>`;
+        };
+        updateHeading();
+
+        // ── TEXT ELEMENTS ──
+        let activeTag = null;
+        window.applyTag = function (tag, btn) {
+            activeTag = activeTag === tag ? null : tag;
+            document.querySelectorAll('.tag-btn').forEach(b => b.classList.remove('active'));
+            if (activeTag) btn.classList.add('active');
+            wrapPreview();
+        };
+        window.resetTags = function () { activeTag = null; document.querySelectorAll('.tag-btn').forEach(b => b.classList.remove('active')); wrapPreview(); };
+        window.wrapPreview = function () {
+            const txt = document.getElementById('text-content')?.value || '';
+            const prev = document.getElementById('text-preview');
+            const code = document.getElementById('text-code');
+            const safe = txt.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            if (prev) prev.innerHTML = activeTag ? `<${activeTag}>${txt}</${activeTag}>` : txt;
+            if (code) code.textContent = activeTag ? `<p><${activeTag}>${safe}</${activeTag}></p>` : `<p>${safe}</p>`;
+        };
+        wrapPreview();
+
+        // ── LINKS ──
+        window.buildLink = function () {
+            const href = document.getElementById('link-href')?.value || '#';
+            const txt = document.getElementById('link-text')?.value || 'Click here';
+            const target = document.getElementById('link-target')?.value || '_self';
+            const dl = document.getElementById('link-dl')?.checked;
+            const nofollow = document.getElementById('link-nofollow')?.checked;
+            const prev = document.getElementById('link-preview');
+            const code = document.getElementById('link-code');
+            const rels = [];
+            if (target === '_blank') rels.push('noopener', 'noreferrer');
+            if (nofollow) rels.push('nofollow');
+            const relAttr = rels.length ? ` rel="${rels.join(' ')}"` : '';
+            const dlAttr = dl ? ' download' : '';
+            if (prev) prev.innerHTML = `<a href="${href}" target="${target}"${relAttr}${dlAttr} style="color:#3b82f6">${txt}</a>`;
+            const lines = [`<a href="${href}"`];
+            if (target !== '_self') lines.push(`   target="${target}"`);
+            if (relAttr) lines.push(`  ${relAttr.trim()}`);
+            if (dlAttr) lines.push(`   download`);
+            lines.push(`>${txt}</a>`);
+            if (code) code.textContent = lines.join('\n');
+        };
+        buildLink();
+
+        // ── IMAGES ──
+        window.buildImg = function () {
+            const alt = document.getElementById('img-alt')?.value || '';
+            const w = document.getElementById('img-w')?.value || 300;
+            const loading = document.getElementById('img-loading')?.value || 'eager';
+            document.getElementById('img-w-v').textContent = w + 'px';
+            const img = document.getElementById('img-demo');
+            if (img) { img.alt = alt; img.width = w; img.loading = loading; }
+            const code = document.getElementById('img-code');
+            if (code) code.textContent = `<img\n  src="photo.jpg"\n  alt="${alt}"\n  width="${w}"\n  loading="${loading}"\n>`;
+        };
+
+        // ── LISTS ──
+        let listType = 'ul';
+        let listItems = ['HTML is awesome', 'CSS makes it beautiful', 'JavaScript brings it to life'];
+        window.setListType = function (type, btn) {
+            listType = type;
+            document.querySelectorAll('article#lists .ac-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderListItems(); renderList();
+        };
+        window.addListItem = function () { listItems.push('New item'); renderListItems(); renderList(); };
+        function renderListItems() {
+            const container = document.getElementById('list-items');
+            if (!container) return;
+            container.innerHTML = '';
+            listItems.forEach((item, i) => {
+                const row = document.createElement('div');
+                row.className = 'list-item-row';
+                row.innerHTML = `<input class="list-item-input" value="${item}" oninput="listItems[${i}]=this.value;renderList()">
+      <button class="tag-btn" onclick="listItems.splice(${i},1);renderListItems();renderList()" style="padding:4px 10px">✕</button>`;
+                container.appendChild(row);
+            });
+        }
+        function renderList() {
+            const prev = document.getElementById('list-preview');
+            const code = document.getElementById('list-code');
+            if (!prev) return;
+            if (listType === 'ul') {
+                prev.innerHTML = '<ul>' + listItems.map(i => `<li>${i}</li>`).join('') + '</ul>';
+                if (code) code.textContent = '<ul>\n' + listItems.map(i => `  <li>${i}</li>`).join('\n') + '\n</ul>';
+            } else if (listType === 'ol') {
+                prev.innerHTML = '<ol>' + listItems.map(i => `<li>${i}</li>`).join('') + '</ol>';
+                if (code) code.textContent = '<ol>\n' + listItems.map(i => `  <li>${i}</li>`).join('\n') + '\n</ol>';
+            } else {
+                prev.innerHTML = '<dl>' + listItems.map(i => `<dt><strong>${i}</strong></dt><dd>Description of "${i}"</dd>`).join('') + '</dl>';
+                if (code) code.textContent = '<dl>\n' + listItems.map(i => `  <dt>${i}</dt>\n  <dd>Description...</dd>`).join('\n') + '\n</dl>';
+            }
+        }
+        renderListItems(); renderList();
+    </script>
+</body>
+
+</html>

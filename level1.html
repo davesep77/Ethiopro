@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Level 1: CSS Basics — CSS Academy</title>
+    <link rel="stylesheet" href="academy.css">
+    <style>
+        :root {
+            --level-color: #34d399;
+            --level-color-faint: rgba(52, 211, 153, .18);
+            --level-gradient: linear-gradient(135deg, #34d399, #059669);
+            --badge-bg: rgba(52, 211, 153, .15);
+            --badge-color: #34d399;
+        }
+
+        /* Selector demo */
+        #sel-area * {
+            transition: all .3s;
+        }
+
+        .sel-p {
+            padding: 6px 10px;
+            border-radius: 6px;
+            margin-bottom: 4px;
+            color: #aaa;
+            font-size: .85rem;
+        }
+
+        .sel-cls {
+            background: rgba(255, 255, 255, .05);
+        }
+
+        #sel-id {
+            background: rgba(255, 255, 255, .05);
+        }
+
+        .sel-highlighted {
+            background: rgba(52, 211, 153, .25) !important;
+            color: #fff !important;
+            border-left: 3px solid #34d399;
+        }
+
+        /* Box model */
+        .bm-outer {
+            background: rgba(251, 191, 36, .18);
+            border: 1px dashed #fbbf24;
+            padding: var(--bm-margin, 16px);
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        .bm-border {
+            background: rgba(96, 165, 250, .2);
+            border: var(--bm-border, 4px) solid #60a5fa;
+            padding: var(--bm-padding, 12px);
+            border-radius: 4px;
+        }
+
+        .bm-content {
+            background: rgba(52, 211, 153, .3);
+            color: #fff;
+            font-size: .8rem;
+            font-weight: 700;
+            padding: 8px 14px;
+            white-space: nowrap;
+            border-radius: 2px;
+        }
+
+        /* Unit compare */
+        .unit-row {
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+        }
+
+        .unit-box {
+            background: linear-gradient(135deg, #a78bfa, #6366f1);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: .65rem;
+            font-weight: 700;
+            min-height: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="main-nav" id="main-nav"></nav>
+
+    <header class="page-hero">
+        <h1>🟢 <span>CSS Basics</span></h1>
+        <p>The foundation of every website — selectors, colors, fonts, the box model and more</p>
+        <div class="level-pills">
+            <a href="#selectors">Selectors</a><a href="#colors">Colors</a>
+            <a href="#backgrounds">Backgrounds</a><a href="#fonts">Fonts & Text</a>
+            <a href="#units">Units</a><a href="#boxmodel">Box Model</a>
+        </div>
+    </header>
+
+    <main class="page-body">
+
+        <!-- SELECTORS -->
+        <article class="topic-card" id="selectors">
+            <div class="tc-head">
+                <h2 class="tc-title">🎯 Selectors</h2><span class="tc-badge">Element · Class · ID</span>
+            </div>
+            <p class="tc-desc">Selectors tell CSS which HTML elements to style. Choose a selector type below to see it
+                highlighted.</p>
+            <div class="tc-body">
+                <div class="tc-demo">
+                    <div id="sel-area" style="width:100%">
+                        <p class="sel-p">Paragraph element</p>
+                        <p class="sel-p sel-cls">Paragraph with class .highlight</p>
+                        <p class="sel-p sel-cls">Another .highlight element</p>
+                        <p class="sel-p" id="sel-id">#unique — ID selector</p>
+                    </div>
+                </div>
+                <div class="tc-code">
+                    <pre id="sel-code" class="code">/* Select an element type */
+p {
+  color: white;
+  background: rgba(52,211,153,.25);
+}</pre>
+                </div>
+            </div>
+            <div class="tc-ctrl">
+                <button class="ac-btn active" onclick="selectDemo('element')">Element (p)</button>
+                <button class="ac-btn" onclick="selectDemo('class')">.class</button>
+                <button class="ac-btn" onclick="selectDemo('id')">#id</button>
+                <button class="ac-btn" onclick="selectDemo('universal')">* universal</button>
+            </div>
+        </article>
+
+        <!-- COLORS -->
+        <article class="topic-card" id="colors">
+            <div class="tc-head">
+                <h2 class="tc-title">🎨 Colors</h2><span class="tc-badge">hex · rgb · hsl · named</span>
+            </div>
+            <p class="tc-desc">CSS supports many color formats. Pick a color and see it expressed in every format.</p>
+            <div class="tc-body">
+                <div class="tc-demo">
+                    <div id="color-swatch"
+                        style="width:100%;height:90px;border-radius:10px;background:#a78bfa;transition:background .3s;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;color:#fff">
+                        Color Preview</div>
+                    <div id="color-formats" style="display:flex;flex-direction:column;gap:4px;width:100%">
+                        <div class="demo-label" id="cf-hex">HEX: #a78bfa</div>
+                        <div class="demo-label" id="cf-rgb">RGB: rgb(167, 139, 250)</div>
+                        <div class="demo-label" id="cf-hsl">HSL: hsl(263, 90%, 76%)</div>
+                        <div class="demo-label" id="cf-named">Named: — not a named color</div>
+                    </div>
+                </div>
+                <div class="tc-code">
+                    <pre id="color-code" class="code">/* All formats for the same color */
+.element {
+  color: #a78bfa;            /* HEX */
+  color: rgb(167, 139, 250); /* RGB */
+  color: hsl(263, 90%, 76%); /* HSL */
+  color: mediumpurple;       /* Named */
+  color: rgba(167,139,250,.8);/* RGBA */
+}</pre>
+                </div>
+            </div>
+            <div class="tc-ctrl">
+                <label class="ac-label">Pick a color: <input type="color" id="color-picker" value="#a78bfa"
+                        oninput="updateColor(this.value)"></label>
+                <select class="ac-select" id="color-fmt" onchange="updateColorFormat()">
+                    <option>HEX</option>
+                    <option>RGB</option>
+                    <option>HSL</option>
+                </select>
+            </div>
+        </article>
+
+        <!-- BACKGROUNDS -->
+        <article class="topic-card" id="backgrounds">
+            <div class="tc-head">
+                <h2 class="tc-title">🖼 Backgrounds</h2><span class="tc-badge">background-color · image · size ·
+                    repeat</span>
+            </div>
+            <p class="tc-desc">Background properties control the visual fill of an element — color, image, position,
+                size, repeat.</p>
+            <div class="tc-body">
+                <div class="tc-demo">
+                    <div id="bg-preview"
+                        style="width:100%;height:120px;border-radius:10px;background:#a78bfa;transition:all .4s;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:.85rem">
+                        Background Preview</div>
+                </div>
+                <div class="tc-code">
+                    <pre id="bg-code" class="code">.box {
+  background-color: #a78bfa;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}</pre>
+                </div>
+            </div>
+            <div class="tc-ctrl">
+                <label class="ac-label">Color: <input type="color" id="bg-color" value="#a78bfa"
+                        oninput="updateBg()"></label>
+                <select class="ac-select" id="bg-type" onchange="updateBg()">
+                    <option value="solid">Solid Color</option>
+                    <option value="gradient-l">Linear Gradient →</option>
+                    <option value="gradient-r">Radial Gradient</option>
+                    <option value="stripes">Stripes Pattern</option>
+                </select>
+                <label class="ac-label">Color 2: <input type="color" id="bg-color2" value="#f472b6"
+                        oninput="updateBg()"></label>
+            </div>
+        </article>
+
+        <!-- FONTS & TEXT -->
+        <article class="topic-card" id="fonts">
+            <div class="tc-head">
+                <h2 class="tc-title">🔤 Fonts & Text Styling</h2><span class="tc-badge">font-family · size · weight ·
+                    align</span>
+            </div>
+            <p class="tc-desc">Typography controls readability and aesthetics. Every text property is adjustable below.
+            </p>
+            <div class="tc-body">
+                <div class="tc-demo">
+                    <p id="font-preview"
+                        style="transition:all .3s;font-size:22px;color:#fff;font-weight:400;text-align:left;line-height:1.5;letter-spacing:0px;font-family:Outfit,sans-serif;max-width:100%">
+                        Hello, Abigail! This is CSS Typography.</p>
+                </div>
+                <div class="tc-code">
+                    <pre id="font-code" class="code">.text {
+  font-family: 'Outfit', sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+  color: #ffffff;
+  text-align: left;
+  line-height: 1.5;
+  letter-spacing: 0px;
+}</pre>
+                </div>
+            </div>
+            <div class="tc-ctrl">
+                <select class="ac-select" id="font-family" onchange="updateFont()">
+                    <option>Outfit, sans-serif</option>
+                    <option>Georgia, serif</option>
+                    <option>'Fira Code', monospace</option>
+                    <option>Arial, sans-serif</option>
+                </select>
+                <label class="ac-label">Size: <input class="ac-range" id="font-size" type="range" min="12" max="48"
+                        value="22" oninput="updateFont()"></label>
+                <select class="ac-select" id="font-weight" onchange="updateFont()">
+                    <option value="300">Light 300</option>
+                    <option value="400" selected>Normal 400</option>
+                    <option value="600">Semi 600</option>
+                    <option value="700">Bold 700</option>
+                    <option value="900">Black 900</option>
+                </select>
+                <select class="ac-select" id="text-align" onchange="updateFont()">
+                    <option>left</option>
+                    <option>center</option>
+                    <option>right</option>
+                    <option>justify</option>
+                </select>
+                <label class="ac-label">Spacing: <input class="ac-range" id="letter-spacing" type="range" min="0"
+                        max="10" value="0" oninput="updateFont()"></label>
+            </div>
+        </article>
+
+        <!-- UNITS -->
+        <article class="topic-card" id="units">
+            <div class="tc-head">
+                <h2 class="tc-title">📏 Units</h2><span class="tc-badge">px · % · em · rem · vw</span>
+            </div>
+            <p class="tc-desc">CSS has absolute (px) and relative units (em, rem, %, vw). Change the parent font-size to
+                see how em differs from rem and px.</p>
+            <div class="tc-body">
+                <div class="tc-demo">
+                    <p class="demo-label" style="margin-bottom:8px">Parent font-size: <span
+                            id="parent-fs-val">16px</span></p>
+                    <div class="unit-row" id="unit-row">
+                        <div>
+                            <div class="unit-box" id="u-px" style="width:100px;height:40px">100px</div>
+                            <div class="demo-label">px (fixed)</div>
+                        </div>
+                        <div>
+                            <div class="unit-box" id="u-em" style="width:100px;height:40px">6.25em</div>
+                            <div class="demo-label">em (parent)</div>
+                        </div>
+                        <div>
+                            <div class="unit-box" id="u-rem" style="width:100px;height:40px">6.25rem</div>
+                            <div class="demo-label">rem (root)</div>
+                        </div>
+                        <div>
+                            <div class="unit-box" id="u-pct" style="width:80px;height:40px">80%</div>
+                            <div class="demo-label">% (parent)</div>
+                        </div>
+                        <div>
+                            <div class="unit-box" id="u-vw" style="width:10vw;height:40px">10vw</div>
+                            <div class="demo-label">vw</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code">/* Absolute vs Relative units */
+.parent { font-size: 16px; }
+
+.child-px  { width: 100px; }   /* fixed */
+.child-em  { width: 6.25em; }  /* parent × em */
+.child-rem { width: 6.25rem; } /* root × rem */
+.child-pct { width: 80%; }     /* % of parent */
+.child-vw  { width: 10vw; }    /* % of viewport */</pre>
+                </div>
+            </div>
+            <div class="tc-ctrl">
+                <label class="ac-label">Parent font-size:
+                    <input class="ac-range" id="parent-fs" type="range" min="8" max="24" value="16"
+                        oninput="updateUnits(this.value)">
+                </label>
+            </div>
+        </article>
+
+        <!-- BOX MODEL -->
+        <article class="topic-card" id="boxmodel">
+            <div class="tc-head">
+                <h2 class="tc-title">📦 Box Model</h2><span class="tc-badge">margin · border · padding · content</span>
+            </div>
+            <p class="tc-desc">Every HTML element is a rectangular box with content, padding, border, and margin. Adjust
+                the sliders to visualize each layer.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="justify-content:center;align-items:center">
+                    <div class="bm-outer" id="bm-outer">
+                        <div class="bm-border" id="bm-border">
+                            <div class="bm-content">Content</div>
+                        </div>
+                    </div>
+                    <div style="display:flex;gap:12px;margin-top:10px">
+                        <span
+                            style="width:10px;height:10px;display:inline-block;background:rgba(251,191,36,.5);border:1px solid #fbbf24;border-radius:2px"></span><span
+                            class="demo-label">Margin</span>
+                        <span
+                            style="width:10px;height:10px;display:inline-block;background:rgba(96,165,250,.4);border-radius:2px"></span><span
+                            class="demo-label">Border</span>
+                        <span
+                            style="width:10px;height:10px;display:inline-block;background:rgba(52,211,153,.4);border-radius:2px"></span><span
+                            class="demo-label">Padding+Content</span>
+                    </div>
+                </div>
+                <div class="tc-code">
+                    <pre id="bm-code" class="code">.box {
+  /* Content size */
+  width: 140px;
+  height: 50px;
+
+  /* Spacing layers */
+  margin: 16px;
+  border: 4px solid #60a5fa;
+  padding: 12px;
+
+  box-sizing: border-box;
+}</pre>
+                </div>
+            </div>
+            <div class="tc-ctrl">
+                <label class="ac-label">Margin: <input class="ac-range" id="bm-margin" type="range" min="0" max="40"
+                        value="16" oninput="updateBoxModel()"><span id="bm-mv">16px</span></label>
+                <label class="ac-label">Padding: <input class="ac-range" id="bm-padding" type="range" min="0" max="40"
+                        value="12" oninput="updateBoxModel()"><span id="bm-pv">12px</span></label>
+                <label class="ac-label">Border: <input class="ac-range" id="bm-bw" type="range" min="0" max="16"
+                        value="4" oninput="updateBoxModel()"><span id="bm-bwv">4px</span></label>
+            </div>
+        </article>
+
+    </main>
+
+    <footer class="page-footer">
+        <p>🟢 Level 1: CSS Basics — <strong>CSS Academy</strong> by Abigail</p>
+    </footer>
+    <script src="academy.js"></script>
+</body>
+
+</html>

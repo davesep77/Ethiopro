@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Level 2: Layout Fundamentals — CSS Academy</title>
+    <link rel="stylesheet" href="academy.css">
+    <style>
+        :root {
+            --level-color: #fbbf24;
+            --level-color-faint: rgba(251, 191, 36, .18);
+            --level-gradient: linear-gradient(135deg, #fbbf24, #f59e0b);
+            --badge-bg: rgba(251, 191, 36, .15);
+            --badge-color: #fbbf24;
+        }
+
+        .disp-box {
+            padding: 12px 18px;
+            border-radius: 8px;
+            background: rgba(167, 139, 250, .2);
+            border: 2px solid rgba(167, 139, 250, .4);
+            font-weight: 700;
+            font-size: .82rem;
+            color: #fff;
+            transition: all .4s;
+        }
+
+        .pos-container {
+            position: relative;
+            width: 100%;
+            height: 130px;
+            background: rgba(255, 255, 255, .04);
+            border: 1px dashed rgba(255, 255, 255, .15);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .pos-box {
+            width: 80px;
+            height: 40px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: .75rem;
+            color: #fff;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            transition: all .5s;
+        }
+
+        .z-block {
+            position: absolute;
+            width: 80px;
+            height: 60px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: .85rem;
+            color: #fff;
+            transition: z-index .3s, transform .3s;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="main-nav" id="main-nav"></nav>
+
+    <header class="page-hero">
+        <h1>🟡 <span>Layout Fundamentals</span></h1>
+        <p>Master how elements are placed and interact with each other on the page</p>
+        <div class="level-pills">
+            <a href="#display">Display</a><a href="#position">Position</a>
+            <a href="#float">Float & Clear</a><a href="#overflow">Overflow</a><a href="#zindex">Z-index</a>
+        </div>
+    </header>
+
+    <main class="page-body">
+
+        <!-- DISPLAY -->
+        <article class="topic-card" id="display">
+            <div class="tc-head">
+                <h2 class="tc-title">📦 Display</h2><span class="tc-badge">block · inline · inline-block · none · flex ·
+                    grid</span>
+            </div>
+            <p class="tc-desc">The <code>display</code> property defines how an element is rendered in the layout flow.
+            </p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:row;flex-wrap:wrap;gap:6px;align-items:flex-start">
+                    <div id="d1" class="disp-box">Box 1</div>
+                    <div id="d2" class="disp-box">Box 2</div>
+                    <div id="d3" class="disp-box">Box 3</div>
+                </div>
+                <div class="tc-code">
+                    <pre id="disp-code" class="code">.box {
+  display: block;
+  /* block = full width,
+     starts on new line */
+}</pre>
+                </div>
+            </div>
+            <div class="tc-ctrl">
+                <span class="ac-label">display:</span>
+                <button class="ac-btn active" onclick="setDisplay('block',this)">block</button>
+                <button class="ac-btn" onclick="setDisplay('inline',this)">inline</button>
+                <button class="ac-btn" onclick="setDisplay('inline-block',this)">inline-block</button>
+                <button class="ac-btn" onclick="setDisplay('flex',this)">flex</button>
+                <button class="ac-btn" onclick="setDisplay('none','d3',this)">none (hide 3)</button>
+            </div>
+        </article>
+
+        <!-- POSITION -->
+        <article class="topic-card" id="position">
+            <div class="tc-head">
+                <h2 class="tc-title">📌 Position</h2><span class="tc-badge">static · relative · absolute · fixed ·
+                    sticky</span>
+            </div>
+            <p class="tc-desc">Position controls where an element appears in the page. Try each value and drag the
+                sliders.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:8px;align-items:stretch">
+                    <div class="pos-container" id="pos-container">
+                        <div class="pos-box" id="pos-box">position</div>
+                    </div>
+                    <div class="demo-label" id="pos-note">static — normal document flow</div>
+                </div>
+                <div class="tc-code">
+                    <pre id="pos-code" class="code">.box {
+  position: static;
+  /* default — follows normal flow,
+     top/left/right/bottom ignored */
+}</pre>
+                </div>
+            </div>
+            <div class="tc-ctrl">
+                <button class="ac-btn active" onclick="setPos('static',this)">static</button>
+                <button class="ac-btn" onclick="setPos('relative',this)">relative</button>
+                <button class="ac-btn" onclick="setPos('absolute',this)">absolute</button>
+                <button class="ac-btn" onclick="setPos('sticky',this)">sticky</button>
+                <label class="ac-label">top: <input class="ac-range" id="pos-top" type="range" min="0" max="80"
+                        value="0" oninput="updatePosOffset()"><span id="pos-tv">0px</span></label>
+                <label class="ac-label">left: <input class="ac-range" id="pos-left" type="range" min="0" max="200"
+                        value="0" oninput="updatePosOffset()"><span id="pos-lv">0px</span></label>
+            </div>
+        </article>
+
+        <!-- FLOAT -->
+        <article class="topic-card" id="float">
+            <div class="tc-head">
+                <h2 class="tc-title">🌊 Float & Clear</h2><span class="tc-badge">float: left · right · none · clear:
+                    both</span>
+            </div>
+            <p class="tc-desc">Float was the classic layout tool. Elements float to the side and text wraps around them.
+            </p>
+            <div class="tc-body">
+                <div class="tc-demo" style="overflow:auto">
+                    <div id="float-container"
+                        style="background:rgba(255,255,255,.04);border-radius:8px;padding:12px;font-size:.82rem;color:#ccc;line-height:1.6;">
+                        <div id="float-box"
+                            style="width:70px;height:70px;background:linear-gradient(135deg,#fbbf24,#f59e0b);border-radius:8px;float:left;margin:0 10px 4px 0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.75rem;color:#fff;transition:all .4s">
+                            Image</div>
+                        Text flows around the floated element, just like a magazine layout. This is how float was
+                        originally designed — to wrap text around images.
+                    </div>
+                </div>
+                <div class="tc-code">
+                    <pre id="float-code" class="code">.image {
+  float: left;
+  margin: 0 12px 8px 0;
+}
+/* Text after wraps around it */
+
+.clear-fix::after {
+  content: "";
+  display: block;
+  clear: both;
+}</pre>
+                </div>
+            </div>
+            <div class="tc-ctrl">
+                <button class="ac-btn active" onclick="setFloat('left',this)">float: left</button>
+                <button class="ac-btn" onclick="setFloat('right',this)">float: right</button>
+                <button class="ac-btn" onclick="setFloat('none',this)">float: none</button>
+            </div>
+        </article>
+
+        <!-- OVERFLOW -->
+        <article class="topic-card" id="overflow">
+            <div class="tc-head">
+                <h2 class="tc-title">🔲 Overflow</h2><span class="tc-badge">visible · hidden · scroll · auto ·
+                    clip</span>
+            </div>
+            <p class="tc-desc">Overflow controls what happens when content is larger than its container.</p>
+            <div class="tc-body">
+                <div class="tc-demo">
+                    <div id="overflow-box"
+                        style="width:180px;height:90px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:10px;font-size:.78rem;color:#ccc;line-height:1.5;overflow:visible;transition:all .3s">
+                        This content is longer than the box. Watch what happens with different overflow values. More
+                        text keeps going here to demonstrate the concept clearly.
+                    </div>
+                </div>
+                <div class="tc-code">
+                    <pre id="overflow-code" class="code">.container {
+  width: 180px;
+  height: 90px;
+  overflow: visible;
+  /* visible = shows outside box
+     hidden  = clips content
+     scroll  = always scrollbar
+     auto    = scroll if needed */
+}</pre>
+                </div>
+            </div>
+            <div class="tc-ctrl">
+                <button class="ac-btn active" onclick="setOverflow('visible',this)">visible</button>
+                <button class="ac-btn" onclick="setOverflow('hidden',this)">hidden</button>
+                <button class="ac-btn" onclick="setOverflow('scroll',this)">scroll</button>
+                <button class="ac-btn" onclick="setOverflow('auto',this)">auto</button>
+            </div>
+        </article>
+
+        <!-- Z-INDEX -->
+        <article class="topic-card" id="zindex">
+            <div class="tc-head">
+                <h2 class="tc-title">🗂 Z-index</h2><span class="tc-badge">stacking context · z-index values</span>
+            </div>
+            <p class="tc-desc">Z-index controls which element appears "on top" when elements overlap. Higher value =
+                closer to viewer.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="justify-content:center;align-items:center">
+                    <div style="position:relative;width:200px;height:120px;">
+                        <div class="z-block" id="za"
+                            style="background:rgba(244,114,182,.85);top:10px;left:10px;z-index:1">A (z:1)</div>
+                        <div class="z-block" id="zb"
+                            style="background:rgba(96,165,250,.85);top:30px;left:50px;z-index:2">B (z:2)</div>
+                        <div class="z-block" id="zc"
+                            style="background:rgba(52,211,153,.85);top:50px;left:90px;z-index:3">C (z:3)</div>
+                    </div>
+                </div>
+                <div class="tc-code">
+                    <pre id="z-code" class="code">.box-A { z-index: 1; }
+/* Below both B and C */
+
+.box-B { z-index: 2; }
+/* Above A, below C */
+
+.box-C { z-index: 3; }
+/* On top of everything */
+
+/* Requires position != static */</pre>
+                </div>
+            </div>
+            <div class="tc-ctrl">
+                <label class="ac-label">A z-index: <input class="ac-range" id="za-z" type="range" min="0" max="10"
+                        value="1" oninput="updateZindex()"><span id="za-v">1</span></label>
+                <label class="ac-label">B z-index: <input class="ac-range" id="zb-z" type="range" min="0" max="10"
+                        value="2" oninput="updateZindex()"><span id="zb-v">2</span></label>
+                <label class="ac-label">C z-index: <input class="ac-range" id="zc-z" type="range" min="0" max="10"
+                        value="3" oninput="updateZindex()"><span id="zc-v">3</span></label>
+            </div>
+        </article>
+
+    </main>
+    <footer class="page-footer">
+        <p>🟡 Level 2: Layout Fundamentals — <strong>CSS Academy</strong> by Abigail</p>
+    </footer>
+    <script src="academy.js"></script>
+</body>
+
+</html>

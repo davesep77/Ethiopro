@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Level 4: Multimedia — EthioPro Academy</title>
+    <link rel="stylesheet" href="academy.css">
+    <style>
+        :root {
+            --level-color: #10b981;
+            --level-color-faint: rgba(16, 185, 129, .18);
+            --level-gradient: linear-gradient(135deg, #10b981, #0ea5e9);
+            --badge-bg: rgba(16, 185, 129, .15);
+            --badge-color: #10b981;
+        }
+
+        .html-preview {
+            background: #fff;
+            color: #111;
+            border-radius: 10px;
+            padding: 16px;
+            font-family: sans-serif;
+        }
+
+        #draw-canvas {
+            border-radius: 10px;
+            cursor: crosshair;
+            display: block;
+            width: 100%;
+        }
+
+        .svg-preview svg {
+            width: 100%;
+            height: 180px;
+            border-radius: 10px;
+            background: #0f172a;
+        }
+
+        .color-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="main-nav" id="main-nav"></nav>
+    <header class="page-hero">
+        <h1>🔵 <span>Multimedia & Interactive</span></h1>
+        <p>Video, Audio, Canvas drawing, SVG graphics, Dialog modal, Details accordion</p>
+        <div class="level-pills">
+            <a href="#video">Video</a><a href="#audio">Audio</a>
+            <a href="#canvas">Canvas</a><a href="#svg">SVG</a>
+            <a href="#details">Details</a><a href="#dialog">Dialog</a>
+        </div>
+    </header>
+    <main class="page-body">
+
+        <!-- VIDEO -->
+        <article class="topic-card" id="video">
+            <div class="tc-head">
+                <h2 class="tc-title">🎬 Video Element</h2><span class="tc-badge">controls · autoplay · loop · muted ·
+                    poster</span>
+            </div>
+            <p class="tc-desc">The &lt;video&gt; element embeds video natively. Toggle attributes and see the HTML code
+                update.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:10px;align-items:stretch">
+                    <div style="display:flex;gap:8px;flex-wrap:wrap">
+                        <label class="ac-label"><input type="checkbox" id="v-controls" checked onchange="buildVideo()">
+                            controls</label>
+                        <label class="ac-label"><input type="checkbox" id="v-autoplay" onchange="buildVideo()">
+                            autoplay</label>
+                        <label class="ac-label"><input type="checkbox" id="v-loop" onchange="buildVideo()"> loop</label>
+                        <label class="ac-label"><input type="checkbox" id="v-muted" onchange="buildVideo()">
+                            muted</label>
+                        <label class="ac-label"><input type="checkbox" id="v-poster" checked onchange="buildVideo()">
+                            poster image</label>
+                    </div>
+                    <div id="video-preview" class="html-preview" style="background:#000;padding:0;overflow:hidden">
+                    </div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code" id="video-code"></pre>
+                </div>
+            </div>
+        </article>
+
+        <!-- AUDIO -->
+        <article class="topic-card" id="audio">
+            <div class="tc-head">
+                <h2 class="tc-title">🎵 Audio Element</h2><span class="tc-badge">controls · autoplay · loop ·
+                    preload</span>
+            </div>
+            <p class="tc-desc">The &lt;audio&gt; element embeds sound. Multiple &lt;source&gt; elements provide format
+                fallbacks.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:10px;align-items:stretch">
+                    <div style="display:flex;gap:8px;flex-wrap:wrap">
+                        <label class="ac-label"><input type="checkbox" id="a-controls" checked onchange="buildAudio()">
+                            controls</label>
+                        <label class="ac-label"><input type="checkbox" id="a-loop" onchange="buildAudio()"> loop</label>
+                        <label class="ac-label">preload:
+                            <select class="ac-input" id="a-preload" onchange="buildAudio()" style="padding:5px 8px">
+                                <option value="none">none</option>
+                                <option value="metadata" selected>metadata</option>
+                                <option value="auto">auto</option>
+                            </select>
+                        </label>
+                    </div>
+                    <div id="audio-preview" class="html-preview"></div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code" id="audio-code"></pre>
+                </div>
+            </div>
+        </article>
+
+        <!-- CANVAS -->
+        <article class="topic-card" id="canvas">
+            <div class="tc-head">
+                <h2 class="tc-title">🖌 Canvas — Draw with JavaScript</h2><span class="tc-badge">2D context · stroke ·
+                    fill · clearRect</span>
+            </div>
+            <p class="tc-desc">The &lt;canvas&gt; element provides a drawing surface. JavaScript draws on it using the
+                Canvas 2D API. Draw below!</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:10px;align-items:stretch">
+                    <div class="color-row">
+                        <label class="ac-label">Color: <input type="color" id="cv-color" value="#10b981"
+                                style="width:36px;height:28px;border:none;background:none;cursor:pointer"></label>
+                        <label class="ac-label">Size: <input class="ac-range" id="cv-size" type="range" min="2" max="30"
+                                value="8" style="width:100px"></label>
+                        <button class="ac-btn" onclick="clearCanvas()">Clear 🗑</button>
+                        <button class="ac-btn" onclick="drawExample()">Auto Draw ✦</button>
+                    </div>
+                    <canvas id="draw-canvas" width="600" height="200"
+                        style="background:#0f172a;border-radius:10px"></canvas>
+                </div>
+                <div class="tc-code">
+                    <pre class="code">const canvas = document.querySelector('canvas');
+const ctx    = canvas.getContext('2d');
+
+// Draw a filled rectangle
+ctx.fillStyle = '#10b981';
+ctx.fillRect(20, 20, 100, 60);
+
+// Draw a circle
+ctx.beginPath();
+ctx.arc(200, 50, 40, 0, Math.PI * 2);
+ctx.strokeStyle = '#a78bfa';
+ctx.lineWidth = 3;
+ctx.stroke();
+
+// Draw text
+ctx.font = '24px Outfit';
+ctx.fillStyle = '#fff';
+ctx.fillText('Hello Canvas!', 280, 55);</pre>
+                </div>
+            </div>
+        </article>
+
+        <!-- SVG -->
+        <article class="topic-card" id="svg">
+            <div class="tc-head">
+                <h2 class="tc-title">🔷 SVG — Scalable Vector Graphics</h2><span class="tc-badge">circle · rect · line ·
+                    polygon · path</span>
+            </div>
+            <p class="tc-desc">SVG is written as HTML tags! It is infinitely scalable, resolution-independent, and fully
+                styleable with CSS. Click shapes to add them.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:10px;align-items:stretch">
+                    <div class="color-row">
+                        <button class="ac-btn" onclick="addSvgShape('circle')">⬤ Circle</button>
+                        <button class="ac-btn" onclick="addSvgShape('rect')">⬛ Rect</button>
+                        <button class="ac-btn" onclick="addSvgShape('line')">∕ Line</button>
+                        <button class="ac-btn" onclick="addSvgShape('star')">★ Star</button>
+                        <button class="ac-btn" onclick="addSvgShape('text')">T Text</button>
+                        <button class="ac-btn" onclick="clearSvg()"
+                            style="background:rgba(244,114,182,.1);color:#f9a8d4">Clear</button>
+                        <label class="ac-label">Fill: <input type="color" id="svg-color" value="#10b981"
+                                style="width:32px;height:24px;border:none;background:none;cursor:pointer"></label>
+                    </div>
+                    <div class="svg-preview"><svg id="svg-canvas" viewBox="0 0 400 180"></svg></div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code" id="svg-code">&lt;svg width="400" height="180"&gt;
+  &lt;!-- Click shapes above
+       to generate SVG code --&gt;
+&lt;/svg&gt;</pre>
+                </div>
+            </div>
+        </article>
+
+        <!-- DETAILS / SUMMARY -->
+        <article class="topic-card" id="details">
+            <div class="tc-head">
+                <h2 class="tc-title">📂 Details & Summary — Accordion without JS</h2><span class="tc-badge">details ·
+                    summary · open attribute</span>
+            </div>
+            <p class="tc-desc">The &lt;details&gt; element creates a native accordion. No JavaScript needed — it's fully
+                browser-native and accessible.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:8px">
+                    <div class="html-preview">
+                        <details open>
+                            <summary style="cursor:pointer;font-weight:700;padding:4px 0">▶ What is HTML?</summary>
+                            <p style="margin-top:8px">HyperText Markup Language — the standard language for creating web
+                                pages.</p>
+                        </details>
+                        <details style="margin-top:8px">
+                            <summary style="cursor:pointer;font-weight:700;padding:4px 0">▶ What is CSS?</summary>
+                            <p style="margin-top:8px">Cascading Style Sheets — controls the look and feel of HTML
+                                elements.</p>
+                        </details>
+                        <details style="margin-top:8px">
+                            <summary style="cursor:pointer;font-weight:700;padding:4px 0">▶ What is JavaScript?
+                            </summary>
+                            <p style="margin-top:8px">A programming language that adds interactivity and logic to web
+                                pages.</p>
+                        </details>
+                    </div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code">&lt;details open&gt;
+  &lt;summary&gt;What is HTML?&lt;/summary&gt;
+  &lt;p&gt;HyperText Markup Language...&lt;/p&gt;
+&lt;/details&gt;
+
+&lt;details&gt;
+  &lt;summary&gt;What is CSS?&lt;/summary&gt;
+  &lt;p&gt;Cascading Style Sheets...&lt;/p&gt;
+&lt;/details&gt;
+&lt;!-- No JavaScript needed! --&gt;</pre>
+                </div>
+            </div>
+        </article>
+
+        <!-- DIALOG -->
+        <article class="topic-card" id="dialog">
+            <div class="tc-head">
+                <h2 class="tc-title">💬 Dialog — Native Modal</h2><span class="tc-badge">dialog · showModal() · close()
+                    · ::backdrop</span>
+            </div>
+            <p class="tc-desc">The &lt;dialog&gt; element creates a native accessible modal. No CSS hacks or focus
+                trapping needed — the browser handles it all.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="justify-content:center;align-items:center;min-height:120px">
+                    <button class="ac-btn" onclick="document.getElementById('demo-dialog').showModal()"
+                        style="font-size:1rem;padding:14px 28px">Open Dialog Modal ↗</button>
+                    <dialog id="demo-dialog"
+                        style="border-radius:14px;border:none;padding:0;background:#1a1a2e;color:#fff;max-width:400px;width:90%">
+                        <div style="padding:28px">
+                            <h3 style="margin:0 0 12px;font-size:1.3rem">🎉 Native HTML Dialog</h3>
+                            <p style="color:rgba(255,255,255,.7);line-height:1.6;margin-bottom:20px">This modal is a
+                                native &lt;dialog&gt; element! No CSS for backdrop, no focus trap code — the browser
+                                handles accessibility automatically.</p>
+                            <button onclick="document.getElementById('demo-dialog').close()"
+                                style="padding:10px 24px;border-radius:8px;border:none;background:linear-gradient(135deg,#10b981,#0ea5e9);color:#fff;font-weight:700;cursor:pointer;width:100%">Close
+                                Dialog</button>
+                        </div>
+                    </dialog>
+                </div>
+                <div class="tc-code">
+                    <pre class="code">&lt;dialog id="my-modal"&gt;
+  &lt;h3&gt;Modal Title&lt;/h3&gt;
+  &lt;p&gt;Modal content here...&lt;/p&gt;
+  &lt;button onclick="
+    this.closest('dialog').close()
+  "&gt;Close&lt;/button&gt;
+&lt;/dialog&gt;
+
+&lt;button onclick="
+  document.getElementById('my-modal')
+    .showModal()
+"&gt;Open Modal&lt;/button&gt;
+
+&lt;!-- Style the backdrop: --&gt;
+&lt;style&gt;
+  dialog::backdrop {
+    background: rgba(0,0,0,.7);
+    backdrop-filter: blur(4px);
+  }
+&lt;/style&gt;</pre>
+                </div>
+            </div>
+        </article>
+
+    </main>
+    <footer class="page-footer">
+        <p>🔵 Level 4: Multimedia — <strong>EthioPro Academy</strong></p>
+    </footer>
+    <script src="academy.js"></script>
+    <script>
+        'use strict';
+        // VIDEO
+        window.buildVideo = function () {
+            const ctrls = document.getElementById('v-controls').checked;
+            const auto = document.getElementById('v-autoplay').checked;
+            const loop = document.getElementById('v-loop').checked;
+            const muted = document.getElementById('v-muted').checked;
+            const poster = document.getElementById('v-poster').checked;
+            const attrs = [(ctrls ? 'controls' : ''), auto ? 'autoplay' : '', loop ? 'loop' : '', muted ? 'muted' : '', poster ? 'poster="thumbnail.jpg"' : ''].filter(Boolean).join('\n  ');
+            const prev = document.getElementById('video-preview');
+            if (prev) prev.innerHTML = `<video style="width:100%;display:block;border-radius:10px;max-height:180px;background:#000"${ctrls ? ' controls' : ''}${auto ? ' autoplay' : ''}${loop ? ' loop' : ''}${muted ? ' muted' : ''} ${poster ? 'poster="https://picsum.photos/seed/vid/600/200"' : ''}>
+    <source src="#" type="video/mp4">
+    Your browser does not support video.
+  </video>`;
+            document.getElementById('video-code').textContent = `<video${attrs ? '\n  ' + attrs : ''}\n  src="video.mp4">\n  <!-- Fallback: -->\n  <source src="video.webm" type="video/webm">\n  Your browser doesn't support video.\n</video>`;
+        };
+        buildVideo();
+
+        // AUDIO
+        window.buildAudio = function () {
+            const ctrls = document.getElementById('a-controls').checked;
+            const loop = document.getElementById('a-loop').checked;
+            const preload = document.getElementById('a-preload').value;
+            const prev = document.getElementById('audio-preview');
+            if (prev) prev.innerHTML = `<audio${ctrls ? ' controls' : ''}${loop ? ' loop' : ''} preload="${preload}" style="width:100%"><source src="#" type="audio/mpeg">Browser not supported.</audio>`;
+            document.getElementById('audio-code').textContent = `<audio\n  ${[ctrls && 'controls', loop && 'loop', `preload="${preload}"`].filter(Boolean).join('\n  ')}>\n  <source src="audio.mp3" type="audio/mpeg">\n  <source src="audio.ogg" type="audio/ogg">\n  Your browser doesn't support audio.\n</audio>`;
+        };
+        buildAudio();
+
+        // CANVAS DRAWING
+        const canvas = document.getElementById('draw-canvas');
+        const ctx = canvas.getContext('2d');
+        let drawing = false;
+        canvas.addEventListener('mousedown', e => { drawing = true; ctx.beginPath(); const r = canvas.getBoundingClientRect(); ctx.moveTo((e.clientX - r.left) * canvas.width / r.width, (e.clientY - r.top) * canvas.height / r.height); });
+        canvas.addEventListener('mousemove', e => { if (!drawing) return; const r = canvas.getBoundingClientRect(); ctx.strokeStyle = document.getElementById('cv-color').value; ctx.lineWidth = document.getElementById('cv-size').value; ctx.lineCap = 'round'; ctx.lineTo((e.clientX - r.left) * canvas.width / r.width, (e.clientY - r.top) * canvas.height / r.height); ctx.stroke(); });
+        canvas.addEventListener('mouseup', () => drawing = false);
+        canvas.addEventListener('mouseleave', () => drawing = false);
+        // Touch support
+        canvas.addEventListener('touchstart', e => { e.preventDefault(); drawing = true; const t = e.touches[0], r = canvas.getBoundingClientRect(); ctx.beginPath(); ctx.moveTo((t.clientX - r.left) * canvas.width / r.width, (t.clientY - r.top) * canvas.height / r.height); }, { passive: false });
+        canvas.addEventListener('touchmove', e => { e.preventDefault(); if (!drawing) return; const t = e.touches[0], r = canvas.getBoundingClientRect(); ctx.strokeStyle = document.getElementById('cv-color').value; ctx.lineWidth = document.getElementById('cv-size').value; ctx.lineCap = 'round'; ctx.lineTo((t.clientX - r.left) * canvas.width / r.width, (t.clientY - r.top) * canvas.height / r.height); ctx.stroke(); }, { passive: false });
+        canvas.addEventListener('touchend', () => drawing = false);
+        window.clearCanvas = function () { ctx.clearRect(0, 0, canvas.width, canvas.height); };
+        window.drawExample = function () {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const colors = ['#10b981', '#a78bfa', '#f472b6', '#fbbf24', '#60a5fa'];
+            for (let i = 0; i < 8; i++) { ctx.beginPath(); ctx.arc(50 + i * 70, 100, 20 + Math.random() * 20, 0, Math.PI * 2); ctx.fillStyle = colors[i % colors.length]; ctx.fill(); }
+            ctx.font = 'bold 22px Outfit,sans-serif'; ctx.fillStyle = '#fff'; ctx.fillText('🎨 EthioPro Canvas!', 30, 170);
+        };
+
+        // SVG
+        const svgShapes = [];
+        window.addSvgShape = function (type) {
+            const color = document.getElementById('svg-color').value;
+            const x = 30 + Math.random() * 300, y = 20 + Math.random() * 120;
+            let el;
+            if (type === 'circle') el = `<circle cx="${Math.round(x)}" cy="${Math.round(y)}" r="${15 + Math.round(Math.random() * 25)}" fill="${color}" opacity=".85"/>`;
+            else if (type === 'rect') el = `<rect x="${Math.round(x)}" y="${Math.round(y)}" width="${30 + Math.round(Math.random() * 60)}" height="${20 + Math.round(Math.random() * 40)}" rx="6" fill="${color}" opacity=".85"/>`;
+            else if (type === 'line') el = `<line x1="${Math.round(x)}" y1="${Math.round(y)}" x2="${Math.round(x + 80 + Math.random() * 80)}" y2="${Math.round(y + 40)}" stroke="${color}" stroke-width="3" stroke-linecap="round"/>`;
+            else if (type === 'star') { const pts = []; for (let i = 0; i < 5; i++) { const a = i * 72 - 90, r = i % 2 === 0 ? 30 : 13; pts.push(`${Math.round(x + r * Math.cos(a * Math.PI / 180))},${Math.round(y + r * Math.sin(a * Math.PI / 180))}`); } el = `<polygon points="${[...pts].join(' ')}" fill="${color}" opacity=".85"/>`; }
+            else el = `<text x="${Math.round(x)}" y="${Math.round(y)}" fill="${color}" font-size="18" font-family="Outfit,sans-serif" font-weight="700">EthioPro</text>`;
+            svgShapes.push(el);
+            document.getElementById('svg-canvas').innerHTML = svgShapes.join('\n');
+            document.getElementById('svg-code').textContent = `<svg width="400" height="180">\n${svgShapes.map(s => '  ' + s).join('\n')}\n</svg>`;
+        };
+        window.clearSvg = function () { svgShapes.length = 0; document.getElementById('svg-canvas').innerHTML = ''; document.getElementById('svg-code').textContent = '<svg width="400" height="180">\n  <!-- Add shapes above -->\n</svg>'; };
+    </script>
+</body>
+
+</html>

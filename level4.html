@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Level 4: Advanced CSS — CSS Academy</title>
+    <link rel="stylesheet" href="academy.css">
+    <style>
+        :root {
+            --level-color: #60a5fa;
+            --level-color-faint: rgba(96, 165, 250, .18);
+            --level-gradient: linear-gradient(135deg, #60a5fa, #3b82f6);
+            --badge-bg: rgba(96, 165, 250, .15);
+            --badge-color: #60a5fa;
+            --theme-primary: #a78bfa;
+            --theme-bg: #07071a;
+            --theme-text: #e2e2f0;
+            --theme-accent: #f472b6;
+        }
+
+        /* CSS Variables demo */
+        #var-demo-box {
+            padding: 20px;
+            border-radius: 12px;
+            transition: all .4s;
+            background: var(--theme-primary);
+            color: var(--theme-text);
+        }
+
+        #var-demo-box h3 {
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+        }
+
+        #var-demo-box p {
+            font-size: .82rem;
+            opacity: .8;
+        }
+
+        #var-demo-box .vd-btn {
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: none;
+            background: var(--theme-accent);
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* Pseudo-element demo */
+        #pe-box {
+            position: relative;
+            padding: 14px 18px;
+            background: rgba(255, 255, 255, .05);
+            border-radius: 8px;
+            color: #fff;
+            font-size: .9rem;
+            font-weight: 600;
+        }
+
+        #pe-box::before {
+            content: var(--pe-before, '★ ');
+            color: var(--pe-before-color, #fbbf24);
+            transition: all .3s;
+        }
+
+        #pe-box::after {
+            content: var(--pe-after, ' ★');
+            color: var(--pe-after-color, #f472b6);
+            transition: all .3s;
+        }
+
+        /* Pseudo-class demo */
+        .pc-list {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            width: 100%;
+        }
+
+        .pc-item {
+            padding: 8px 12px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, .05);
+            color: #ccc;
+            font-size: .82rem;
+            cursor: pointer;
+            transition: all .3s;
+        }
+
+        .pc-item:hover {
+            background: rgba(96, 165, 250, .25);
+            color: #fff;
+        }
+
+        .pc-item:nth-child(odd) {
+            background: rgba(255, 255, 255, .08);
+        }
+
+        .pc-item:first-child {
+            border-left: 3px solid #60a5fa;
+            color: #60a5fa;
+        }
+
+        .pc-item:last-child {
+            border-left: 3px solid #f472b6;
+            color: #f472b6;
+        }
+
+        /* Theme cards */
+        .theme-card {
+            padding: 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all .3s;
+        }
+
+        .theme-card.selected {
+            border-color: #fff;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="main-nav" id="main-nav"></nav>
+
+    <header class="page-hero">
+        <h1>🔵 <span>Advanced CSS</span></h1>
+        <p>CSS Variables, Custom Properties, Pseudo-elements and Pseudo-classes</p>
+        <div class="level-pills">
+            <a href="index.html#slides">Animations ↗</a>
+            <a href="index.html#transitions">Transitions ↗</a>
+            <a href="index.html#transforms2d">Transforms ↗</a>
+            <a href="#variables">Variables</a>
+            <a href="#custom-props">Themes</a>
+            <a href="#pseudo-el">Pseudo-elements</a>
+            <a href="#pseudo-cls">Pseudo-classes</a>
+        </div>
+    </header>
+
+    <main class="page-body">
+
+        <!-- ANIMATIONS LINK CARD -->
+        <article class="topic-card">
+            <div class="tc-head">
+                <h2 class="tc-title">🎨 Animations, Transitions & Transforms</h2><span class="tc-badge">→ See Animation
+                    Bible</span>
+            </div>
+            <p class="tc-desc">These three topics have their own dedicated interactive showcase on the <a
+                    href="index.html" style="color:#60a5fa">CSS Animation Bible page</a> — with 16 sections, live demos,
+                speed controls, and code for every animation type.</p>
+            <div class="tc-ctrl">
+                <a href="index.html#slides" class="ac-btn" style="text-decoration:none">🎬 Animations →</a>
+                <a href="index.html#transitions" class="ac-btn" style="text-decoration:none">🔄 Transitions →</a>
+                <a href="index.html#transforms2d" class="ac-btn" style="text-decoration:none">⚙ Transforms →</a>
+            </div>
+        </article>
+
+        <!-- CSS VARIABLES -->
+        <article class="topic-card" id="variables">
+            <div class="tc-head">
+                <h2 class="tc-title">🎛 CSS Variables</h2><span class="tc-badge">--custom-property · var() ·
+                    :root</span>
+            </div>
+            <p class="tc-desc">CSS Custom Properties (variables) store values and let you update them in one place to
+                change the entire UI instantly.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:10px;align-items:stretch">
+                    <div id="var-demo-box">
+                        <h3>Live Variable Demo</h3>
+                        <p>Colors and sizes driven by --theme-* variables</p>
+                        <button class="vd-btn"
+                            onclick="this.style.transform='scale(.95)';setTimeout(()=>this.style.transform='',150)">Click
+                            Me!</button>
+                    </div>
+                </div>
+                <div class="tc-code">
+                    <pre id="var-code" class="code">:root {
+  --theme-primary: #a78bfa;
+  --theme-accent:  #f472b6;
+  --theme-text:    #e2e2f0;
+}
+
+.card {
+  background: var(--theme-primary);
+  color: var(--theme-text);
+}
+.btn {
+  background: var(--theme-accent);
+}</pre>
+                </div>
+            </div>
+            <div class="tc-ctrl">
+                <label class="ac-label">--theme-primary: <input type="color" id="var-primary" value="#a78bfa"
+                        oninput="updateVars()"></label>
+                <label class="ac-label">--theme-accent: <input type="color" id="var-accent" value="#f472b6"
+                        oninput="updateVars()"></label>
+                <label class="ac-label">--theme-text: <input type="color" id="var-text" value="#e2e2f0"
+                        oninput="updateVars()"></label>
+            </div>
+        </article>
+
+        <!-- CUSTOM PROPERTIES / THEMES -->
+        <article class="topic-card" id="custom-props">
+            <div class="tc-head">
+                <h2 class="tc-title">🎨 Custom Properties — Theming</h2><span class="tc-badge">Dark · Light · Ocean ·
+                    Forest themes</span>
+            </div>
+            <p class="tc-desc">CSS variables make theming trivial — switch the entire color scheme by updating a few
+                :root variables.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-wrap:wrap;gap:10px;">
+                    <div class="theme-card selected" id="theme-dark" onclick="applyTheme('dark',this)"
+                        style="background:#0f0f20;color:#e2e2f0;border-color:#a78bfa">
+                        <div style="font-weight:700;font-size:.82rem">🌙 Dark</div>
+                        <div style="font-size:.7rem;opacity:.7;margin-top:4px">bg:#0f0f20</div>
+                        <div style="width:40px;height:6px;border-radius:3px;background:#a78bfa;margin-top:6px"></div>
+                    </div>
+                    <div class="theme-card" id="theme-light" onclick="applyTheme('light',this)"
+                        style="background:#f8f8ff;color:#1a1a30">
+                        <div style="font-weight:700;font-size:.82rem">☀️ Light</div>
+                        <div style="font-size:.7rem;opacity:.7;margin-top:4px">bg:#f8f8ff</div>
+                        <div style="width:40px;height:6px;border-radius:3px;background:#6366f1;margin-top:6px"></div>
+                    </div>
+                    <div class="theme-card" id="theme-ocean" onclick="applyTheme('ocean',this)"
+                        style="background:#0c2340;color:#90e0ef">
+                        <div style="font-weight:700;font-size:.82rem">🌊 Ocean</div>
+                        <div style="font-size:.7rem;opacity:.7;margin-top:4px">bg:#0c2340</div>
+                        <div style="width:40px;height:6px;border-radius:3px;background:#00b4d8;margin-top:6px"></div>
+                    </div>
+                    <div class="theme-card" id="theme-forest" onclick="applyTheme('forest',this)"
+                        style="background:#0d2b0d;color:#a7f3d0">
+                        <div style="font-weight:700;font-size:.82rem">🌿 Forest</div>
+                        <div style="font-size:.7rem;opacity:.7;margin-top:4px">bg:#0d2b0d</div>
+                        <div style="width:40px;height:6px;border-radius:3px;background:#34d399;margin-top:6px"></div>
+                    </div>
+                </div>
+                <div class="tc-code">
+                    <pre id="theme-code" class="code">/* Switch themes by swapping :root */
+[data-theme="dark"] {
+  --bg: #0f0f20;
+  --text: #e2e2f0;
+  --primary: #a78bfa;
+}
+[data-theme="ocean"] {
+  --bg: #0c2340;
+  --text: #90e0ef;
+  --primary: #00b4d8;
+}</pre>
+                </div>
+            </div>
+            <div class="tc-ctrl">
+                <span class="ac-label">Click a theme card above to preview → </span>
+            </div>
+        </article>
+
+        <!-- PSEUDO-ELEMENTS -->
+        <article class="topic-card" id="pseudo-el">
+            <div class="tc-head">
+                <h2 class="tc-title">✨ Pseudo-elements</h2><span class="tc-badge">::before · ::after · ::placeholder ·
+                    ::selection</span>
+            </div>
+            <p class="tc-desc">Pseudo-elements insert virtual elements into the DOM via CSS. <code>::before</code> and
+                <code>::after</code> are the most powerful — edit them live below.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:12px;align-items:stretch">
+                    <div id="pe-box">Hello, Abigail! — (with pseudo-elements)</div>
+                    <div style="display:flex;gap:8px;font-size:.72rem;font-family:'Fira Code',monospace;">
+                        <span style="color:#fbbf24">::before → <span id="pe-bv">★ </span></span>
+                        <span style="color:#f472b6">::after → <span id="pe-av"> ★</span></span>
+                    </div>
+                </div>
+                <div class="tc-code">
+                    <pre id="pe-code" class="code">.heading::before {
+  content: "★ ";
+  color: #fbbf24;
+}
+.heading::after {
+  content: " ★";
+  color: #f472b6;
+}
+/* No extra HTML needed! */</pre>
+                </div>
+            </div>
+            <div class="tc-ctrl">
+                <label class="ac-label">::before text: <input class="ac-input" id="pe-before-text" value="★ "
+                        oninput="updatePseudo()"></label>
+                <label class="ac-label">color: <input type="color" id="pe-before-color" value="#fbbf24"
+                        oninput="updatePseudo()"></label>
+                <label class="ac-label">::after text: <input class="ac-input" id="pe-after-text" value=" ★"
+                        oninput="updatePseudo()"></label>
+                <label class="ac-label">color: <input type="color" id="pe-after-color" value="#f472b6"
+                        oninput="updatePseudo()"></label>
+            </div>
+        </article>
+
+        <!-- PSEUDO-CLASSES -->
+        <article class="topic-card" id="pseudo-cls">
+            <div class="tc-head">
+                <h2 class="tc-title">🖱 Pseudo-classes</h2><span class="tc-badge">:hover · :focus · :nth-child · :first
+                    · :last · :not()</span>
+            </div>
+            <p class="tc-desc">Pseudo-classes style elements based on their state or position. Hover, click and interact
+                with the list below to see each one trigger.</p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;align-items:stretch;gap:6px">
+                    <div class="demo-label">Interact with the list (hover, click, focus):</div>
+                    <ul class="pc-list" id="pc-list">
+                        <li class="pc-item" tabindex="0">Item 1 — :first-child (blue border)</li>
+                        <li class="pc-item" tabindex="0">Item 2 — :nth-child(even) styled</li>
+                        <li class="pc-item" tabindex="0">Item 3 — :nth-child(odd) styled</li>
+                        <li class="pc-item" tabindex="0">Item 4 — :hover for all items</li>
+                        <li class="pc-item" tabindex="0">Item 5 — :focus when tabbed</li>
+                        <li class="pc-item" tabindex="0">Item 6 — :last-child (pink border)</li>
+                    </ul>
+                </div>
+                <div class="tc-code">
+                    <pre class="code">/* State-based */
+.item:hover  { background: #60a5fa; }
+.item:focus  { outline: 2px solid #fbbf24; }
+.item:active { transform: scale(0.98); }
+
+/* Position-based */
+.item:first-child { border-left: 3px solid #60a5fa; }
+.item:last-child  { border-left: 3px solid #f472b6; }
+.item:nth-child(odd)  { background: rgba(255,255,255,.08); }
+.item:nth-child(even) { background: rgba(255,255,255,.04); }
+
+/* Negation */
+.item:not(:first-child) { margin-top: 4px; }</pre>
+                </div>
+            </div>
+            <div class="tc-ctrl">
+                <span class="ac-label">Tab through the list to see :focus · hover items to see :hover · click for
+                    :active</span>
+            </div>
+        </article>
+
+    </main>
+    <footer class="page-footer">
+        <p>🔵 Level 4: Advanced CSS — <strong>CSS Academy</strong> by Abigail</p>
+    </footer>
+    <script src="academy.js"></script>
+</body>
+
+</html>

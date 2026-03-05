@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Level 4: DOM & Events — EthioPro Academy</title>
+    <link rel="stylesheet" href="academy.css">
+    <style>
+        :root {
+            --level-color: #a855f7;
+            --level-color-faint: rgba(168, 85, 247, .18);
+            --level-gradient: linear-gradient(135deg, #a855f7, #ec4899);
+            --badge-bg: rgba(168, 85, 247, .15);
+            --badge-color: #a855f7;
+        }
+
+        .js-out {
+            background: #0d1117;
+            border: 1px solid rgba(168, 85, 247, .3);
+            border-radius: 10px;
+            padding: 14px 16px;
+            font-family: 'Fira Code', monospace;
+            font-size: .82rem;
+            color: #e6edf3;
+            min-height: 52px;
+            line-height: 1.8;
+            white-space: pre-wrap;
+        }
+
+        .js-log {
+            display: block;
+            border-bottom: 1px solid rgba(255, 255, 255, .05);
+            padding: 2px 0;
+        }
+
+        .val-str {
+            color: #a5d6ff;
+        }
+
+        .val-num {
+            color: #79c0ff;
+        }
+
+        .val-bool {
+            color: #ff7b72;
+        }
+
+        .val-obj {
+            color: #ffa657;
+        }
+
+        .val-null {
+            color: #8b949e;
+        }
+
+        /* DOM DEMO AREA */
+        .dom-stage {
+            background: rgba(168, 85, 247, .05);
+            border: 2px dashed rgba(168, 85, 247, .3);
+            border-radius: 12px;
+            padding: 20px;
+            min-height: 120px;
+        }
+
+        .dom-elem {
+            padding: 8px 16px;
+            border-radius: 8px;
+            display: inline-block;
+            margin: 4px;
+            cursor: pointer;
+            transition: .3s;
+            font-size: .85rem;
+        }
+
+        .dom-elem:hover {
+            transform: scale(1.05);
+        }
+
+        /* EVENT LOG */
+        .evt-entry {
+            padding: 6px 12px;
+            border-radius: 8px;
+            background: rgba(168, 85, 247, .08);
+            border-left: 3px solid #a855f7;
+            margin-bottom: 4px;
+            font-family: 'Fira Code', monospace;
+            font-size: .78rem;
+            color: #e9d5ff;
+            animation: evtIn .2s ease;
+        }
+
+        @keyframes evtIn {
+            from {
+                opacity: 0;
+                transform: translateX(-8px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0)
+            }
+        }
+
+        /* TIMER */
+        .timer-clock {
+            font-size: 3rem;
+            font-weight: 900;
+            font-family: 'Fira Code', monospace;
+            background: var(--level-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            min-height: 60px;
+        }
+
+        .method-tab {
+            padding: 6px 14px;
+            border-radius: 8px;
+            border: 1px solid rgba(168, 85, 247, .3);
+            background: transparent;
+            color: rgba(240, 240, 255, .5);
+            cursor: pointer;
+            font-size: .78rem;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .method-tab.active {
+            background: rgba(168, 85, 247, .18);
+            color: #d8b4fe;
+            border-color: rgba(168, 85, 247, .5);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="main-nav" id="main-nav"></nav>
+    <header class="page-hero">
+        <h1>🟣 <span>DOM & Events</span></h1>
+        <p>Select elements, manipulate the DOM, listen to events, handle forms, and use timers</p>
+        <div class="level-pills">
+            <a href="#selectors">Selectors</a><a href="#manipulation">DOM Manipulation</a>
+            <a href="#events">Events</a><a href="#forms">Form Handling</a><a href="#timers">Timers</a>
+        </div>
+    </header>
+    <main class="page-body">
+
+        <!-- SELECTORS -->
+        <article class="topic-card" id="selectors">
+            <div class="tc-head">
+                <h2 class="tc-title">🎯 DOM Selectors</h2><span class="tc-badge">querySelector · querySelectorAll ·
+                    getElementById · closest · matches</span>
+            </div>
+            <p class="tc-desc">Use <code>querySelector</code> with any CSS selector — it returns the first match.
+                <code>querySelectorAll</code> returns a NodeList of all matches. Avoid <code>getElementById</code> for
+                new code.
+            </p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:10px;align-items:stretch">
+                    <div style="display:flex;gap:6px;flex-wrap:wrap">
+                        <button class="method-tab active" onclick="showSel('byid',this)">getElementById</button>
+                        <button class="method-tab" onclick="showSel('byclass',this)">.className</button>
+                        <button class="method-tab" onclick="showSel('bytag',this)">tag</button>
+                        <button class="method-tab" onclick="showSel('attr',this)">[attr]</button>
+                        <button class="method-tab" onclick="showSel('pseudo',this)">:nth-child</button>
+                        <button class="method-tab" onclick="showSel('all',this)">querySelectorAll</button>
+                    </div>
+                    <div class="dom-stage" id="sel-stage">
+                        <p id="title-el" class="dom-elem" style="background:rgba(168,85,247,.15);color:#d8b4fe"
+                            data-role="header">Heading</p>
+                        <p class="dom-elem highlight" style="background:rgba(59,130,246,.1);color:#93c5fd">Text 1</p>
+                        <p class="dom-elem highlight" style="background:rgba(59,130,246,.1);color:#93c5fd">Text 2</p>
+                        <p class="dom-elem highlight" style="background:rgba(34,197,94,.1);color:#4ade80"
+                            data-role="footer">Footer</p>
+                    </div>
+                    <div class="js-out" id="sel-out"></div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code" id="sel-code"></pre>
+                </div>
+            </div>
+            <div class="tc-deep">
+                <div class="tc-explain">
+                    <h4>🌳 The DOM Tree Structure</h4>
+                    <p>The DOM (Document Object Model) is the browser's <strong>in-memory representation</strong> of
+                        your HTML as a tree of node objects. Each tag is an <em>Element node</em>, text between tags is
+                        a <em>Text node</em>, and attributes are <em>Attribute nodes</em>. When you call
+                        <code>querySelector</code>, the browser traverses this tree from the document root, using the
+                        CSS selector engine. <code>document</code> is the root, <code>document.body</code> is the body,
+                        and every element has <code>parentElement</code>, <code>children</code>,
+                        <code>nextElementSibling</code> properties.</p>
+                </div>
+                <div class="tc-explain">
+                    <h4>⚡ Performance: querySelector Tips</h4>
+                    <ul>
+                        <li>Cache selectors in variables — don't call <code>querySelector</code> repeatedly in loops
+                        </li>
+                        <li>Scope selectors: <code>container.querySelector('.item')</code> is faster than
+                            <code>document.querySelector</code></li>
+                        <li><code>getElementById</code> is the fastest single-element selector (direct hash lookup)</li>
+                        <li>NodeList from <code>querySelectorAll</code> is <em>static</em> — it doesn't update when the
+                            DOM changes</li>
+                        <li><code>getElementsByClassName</code> returns a live HTMLCollection that updates automatically
+                        </li>
+                    </ul>
+                </div>
+                <div class="tc-callout info">
+                    <span class="icon">ℹ️</span>
+                    <div><strong>closest() & matches():</strong> <code>el.closest('.modal')</code> traverses <em>up</em>
+                        the DOM tree until it finds an ancestor matching the selector (very useful in event delegation).
+                        <code>el.matches('.active')</code> tests whether the element itself matches a selector.</div>
+                </div>
+                <div class="tc-realworld">
+                    <h4>🌍 Real-World Usage</h4>
+                    <p>Form validation: <code>document.querySelectorAll('input[required]')</code> to get all required
+                        fields. Tab navigation: <code>document.querySelectorAll('.tab-btn')</code> stored in a variable.
+                        Dynamic theming: <code>document.documentElement</code> to update CSS variables. Modal
+                        management: <code>document.querySelector('.modal.open')</code>.</p>
+                </div>
+            </div>
+        </article>
+
+        <!-- DOM MANIPULATION -->
+        <article class="topic-card" id="manipulation">
+            <div class="tc-head">
+                <h2 class="tc-title">🏗 DOM Manipulation</h2><span class="tc-badge">createElement · innerHTML ·
+                    classList · setAttribute · style · remove</span>
+            </div>
+            <p class="tc-desc">Manipulate the DOM by creating, modifying, and removing elements. Prefer
+                <code>classList</code> over directly setting <code>className</code>. Avoid <code>innerHTML</code> with
+                untrusted data (XSS risk).
+            </p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:10px;align-items:stretch">
+                    <div style="display:flex;gap:8px;flex-wrap:wrap">
+                        <select class="ac-input" id="elem-tag" style="padding:8px">
+                            <option>div</option>
+                            <option>p</option>
+                            <option>h3</option>
+                            <option>span</option>
+                            <option>button</option>
+                            <option>li</option>
+                        </select>
+                        <input class="ac-input" id="elem-text" placeholder="Text content" value="New Element"
+                            style="flex:1">
+                        <input class="ac-input" id="elem-color" type="color" value="#a855f7"
+                            style="width:44px;padding:3px;cursor:pointer">
+                        <button class="ac-btn" onclick="addElem()">+ Create</button>
+                        <button class="ac-btn" onclick="clearStage()"
+                            style="background:rgba(244,114,182,.08);color:#f9a8d4">Clear</button>
+                    </div>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap">
+                        <button class="ac-btn" onclick="domOp('toggle')">toggleClass</button>
+                        <button class="ac-btn" onclick="domOp('attr')">setAttribute</button>
+                        <button class="ac-btn" onclick="domOp('style')">style.prop</button>
+                        <button class="ac-btn" onclick="domOp('remove')">remove()</button>
+                    </div>
+                    <div class="dom-stage" id="dom-stage" style="min-height:100px"></div>
+                    <div class="js-out" id="dom-out"></div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code" id="dom-code"></pre>
+                </div>
+            </div>
+            <div class="tc-deep">
+                <div class="tc-explain">
+                    <h4>🏗️ How the Browser Renders Changes</h4>
+                    <p>Every time you change the DOM, the browser may trigger a <strong>reflow</strong> (recalculate
+                        layout) and <strong>repaint</strong> (redraw pixels). These are expensive. Batch DOM changes to
+                        minimize this: read all layout values first, then make all DOM changes. Use
+                        <code>DocumentFragment</code> to build complex DOM off-screen and append once. Use CSS classes
+                        (via <code>classList</code>) instead of <code>style</code> properties for better performance and
+                        separation of concerns.</p>
+                </div>
+                <div class="tc-explain">
+                    <h4>🛡️ Security: innerHTML vs textContent</h4>
+                    <ul>
+                        <li><code>innerHTML</code> parses HTML — can execute injected scripts (XSS vulnerability!)</li>
+                        <li><code>textContent</code> inserts as plain text — always safe for user data</li>
+                        <li>Never do: <code>el.innerHTML = userInput</code> — a hacker can inject
+                            <code>&lt;script&gt;stealCookies()&lt;/script&gt;</code></li>
+                        <li>Safe pattern: <code>el.textContent = userInput</code> or use sanitization libraries</li>
+                        <li><code>insertAdjacentHTML</code> is safer positioned alternative to innerHTML</li>
+                    </ul>
+                </div>
+                <div class="tc-callout danger">
+                    <span class="icon">🚫</span>
+                    <div><strong>XSS (Cross-Site Scripting):</strong> Setting
+                        <code>element.innerHTML = untrustedData</code> is one of the most common web security
+                        vulnerabilities. ALWAYS use <code>element.textContent</code> for inserting user-generated text.
+                        If you must parse HTML, use <code>DOMParser</code> or a sanitization library like DOMPurify.
+                    </div>
+                </div>
+                <div class="tc-realworld">
+                    <h4>🌍 Real-World Usage</h4>
+                    <p>Dynamically building a product list: create <code>article</code> elements, set
+                        <code>textContent</code> for name/price, set <code>src</code> attribute for image, append to
+                        container. Toast notifications: <code>createElement</code>, add CSS class,
+                        <code>appendChild</code>, then <code>setTimeout(() => el.remove(), 3000)</code>. Dark mode
+                        toggle: <code>document.body.classList.toggle('dark')</code>.</p>
+                </div>
+            </div>
+        </article>
+
+        <!-- EVENTS -->
+        <article class="topic-card" id="events">
+            <div class="tc-head">
+                <h2 class="tc-title">📡 Event Listeners</h2><span class="tc-badge">addEventListener · event object ·
+                    delegation · once · removeEventListener</span>
+            </div>
+            <p class="tc-desc">Events are actions the user triggers (click, keypress, scroll). Always use
+                <code>addEventListener</code> — not inline <code>onclick</code>. Event delegation lets one listener
+                handle multiple children efficiently.
+            </p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:10px;align-items:stretch">
+                    <div style="display:flex;gap:8px;flex-wrap:wrap">
+                        <button class="ac-btn" id="evt-click-btn">🖱 Click me</button>
+                        <input class="ac-input" id="evt-key-input" placeholder="Type here..." style="flex:1">
+                        <div id="evt-hover-box"
+                            style="padding:10px 18px;border-radius:8px;background:rgba(168,85,247,.1);border:1px solid rgba(168,85,247,.3);cursor:pointer;color:#d8b4fe;font-size:.85rem">
+                            Hover over me</div>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center">
+                        <div class="demo-label">Event Log (last 5):</div>
+                        <button class="ac-btn" onclick="document.getElementById('evt-log').innerHTML=''"
+                            style="font-size:.72rem;padding:4px 10px">Clear log</button>
+                    </div>
+                    <div id="evt-log" style="min-height:80px"></div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code" id="evt-code"></pre>
+                </div>
+            </div>
+            <div class="tc-deep">
+                <div class="tc-explain">
+                    <h4>📞 The Event Loop</h4>
+                    <p>JavaScript is <strong>single-threaded</strong> — only one thing runs at a time. The <em>Event
+                            Loop</em> monitors the call stack and callback queue. When a user clicks a button, the click
+                        event is added to the queue. Once the call stack is empty, the event loop picks the next event
+                        and executes its handler. This is why long-running synchronous code (like a heavy loop) blocks
+                        UI events — the event loop can't process them until the stack clears.</p>
+                </div>
+                <div class="tc-explain">
+                    <h4>🌢 Event Bubbling & Capturing</h4>
+                    <ul>
+                        <li>Events travel in 3 phases: <strong>capture</strong> (root → target),
+                            <strong>target</strong>, <strong>bubble</strong> (target → root)</li>
+                        <li>By default, handlers fire in the <strong>bubble</strong> phase (from element up to document)
+                        </li>
+                        <li>Use <code>e.stopPropagation()</code> to prevent bubbling up to parents</li>
+                        <li>Use <code>e.preventDefault()</code> to prevent default behavior (link navigation, form
+                            submit)</li>
+                        <li><strong>Event Delegation:</strong> attach ONE listener to parent, check
+                            <code>e.target</code> inside</li>
+                    </ul>
+                </div>
+                <div class="tc-callout tip">
+                    <span class="icon">💡</span>
+                    <div><strong>Event Delegation Pattern:</strong> Instead of attaching listeners to every list item,
+                        attach one to the parent:
+                        <code>list.addEventListener('click', e => { if (e.target.classList.contains('delete-btn')) deleteItem(e.target.closest('li')) })</code>.
+                        This works for dynamically added items too and uses far less memory.</div>
+                </div>
+                <div class="tc-realworld">
+                    <h4>🌍 Real-World Usage</h4>
+                    <p>Dynamic lists: single listener on the container, delegation to handle any row's button clicks.
+                        Keyboard shortcuts:
+                        <code>document.addEventListener('keydown', e => { if (e.ctrlKey && e.key === 's') saveDocument() })</code>.
+                        Drag-and-drop: <code>dragstart</code>, <code>dragover</code>, <code>drop</code> listeners.
+                        Infinite scroll: <code>window.addEventListener('scroll', ...)</code> with throttling. Touch
+                        events for mobile: <code>touchstart</code>, <code>touchend</code>.</p>
+                </div>
+            </div>
+        </article>
+
+        <!-- FORMS -->
+        <article class="topic-card" id="forms">
+            <div class="tc-head">
+                <h2 class="tc-title">📋 Form Handling</h2><span class="tc-badge">submit · preventDefault · FormData ·
+                    input · change · validation</span>
+            </div>
+            <p class="tc-desc">Always use <code>e.preventDefault()</code> to stop form's default page-reload. Use
+                <code>FormData</code> to collect all inputs at once. The <code>input</code> event fires on every
+                keystroke.
+            </p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:10px;align-items:stretch">
+                    <form id="demo-form" onsubmit="handleForm(event)" novalidate>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
+                            <div>
+                                <div class="demo-label">Name *</div><input class="ac-input" name="name" id="f-name"
+                                    placeholder="Abigail" style="width:100%" oninput="validateField(this)">
+                            </div>
+                            <div>
+                                <div class="demo-label">Email *</div><input class="ac-input" name="email" type="email"
+                                    id="f-email" placeholder="you@example.com" style="width:100%"
+                                    oninput="validateField(this)">
+                            </div>
+                            <div>
+                                <div class="demo-label">Experience</div>
+                                <select class="ac-input" name="level" id="f-level" style="width:100%;padding:8px"
+                                    onchange="updateFormOutput()">
+                                    <option value="beginner">Beginner</option>
+                                    <option value="intermediate">Intermediate</option>
+                                    <option value="expert">Expert</option>
+                                </select>
+                            </div>
+                            <div style="display:flex;align-items:flex-end;gap:10px;padding-bottom:2px">
+                                <label class="ac-label"><input type="checkbox" name="newsletter" id="f-nl"
+                                        onchange="updateFormOutput()"> Subscribe</label>
+                            </div>
+                        </div>
+                        <button type="submit" class="ac-btn" style="width:100%;padding:10px">Submit Form →</button>
+                    </form>
+                    <div class="js-out" id="form-out">Fill the form to see live data extraction…</div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code" id="form-code"></pre>
+                </div>
+            </div>
+            <div class="tc-deep">
+                <div class="tc-explain">
+                    <h4>📜 Form API Deep Dive</h4>
+                    <p>The HTML Form API gives you powerful tools beyond <code>e.preventDefault()</code>.
+                        <code>FormData</code> collects all named inputs at once — even file inputs.
+                        <code>form.checkValidity()</code> runs built-in browser validation. The <code>input</code> event
+                        fires on every keystroke (use for live validation). The <code>change</code> event fires only
+                        when the user leaves the field and the value changed. The <code>blur</code> event fires when
+                        focus leaves (good for showing error messages).</p>
+                </div>
+                <div class="tc-explain">
+                    <h4>🛡️ Form Security Essentials</h4>
+                    <ul>
+                        <li>Always validate on the <strong>server side</strong> too — client-side validation is just UX,
+                            not security</li>
+                        <li>Use <code>novalidate</code> attribute on forms for custom validation UX control</li>
+                        <li>Sanitize all user inputs before using in HTML, SQL, or commands</li>
+                        <li>Use <code>type="password"</code> + <code>autocomplete="new-password"</code> for password
+                            fields</li>
+                        <li><code>new FormData(formEl)</code> handles all input types including files automatically</li>
+                    </ul>
+                </div>
+                <div class="tc-callout warn">
+                    <span class="icon">⚠️</span>
+                    <div><strong>Debouncing Live Validation:</strong> Running complex validation on every keypress is
+                        expensive. Use <code>debounce</code>: wait until the user stops typing for 300ms before running
+                        the check. Pattern:
+                        <code>let t; input.addEventListener('input', () => { clearTimeout(t); t = setTimeout(validate, 300) })</code>.
+                    </div>
+                </div>
+                <div class="tc-realworld">
+                    <h4>🌍 Real-World Usage</h4>
+                    <p>Login form: <code>e.preventDefault()</code>, extract values, call auth API, show spinner, handle
+                        success/error. Registration: multi-step validation with live feedback (green checkmark when
+                        valid). Search box: debounced <code>input</code> event triggers API search. File upload:
+                        <code>FormData</code> with a file <code>&lt;input type="file"&gt;</code>, send via fetch with
+                        <code>multipart/form-data</code>.</p>
+                </div>
+            </div>
+        </article>
+
+        <!-- TIMERS -->
+        <article class="topic-card" id="timers">
+            <div class="tc-head">
+                <h2 class="tc-title">⏱ Timers</h2><span class="tc-badge">setTimeout · setInterval · clearInterval ·
+                    requestAnimationFrame</span>
+            </div>
+            <p class="tc-desc"><code>setTimeout</code> runs once after a delay. <code>setInterval</code> runs
+                repeatedly. Always save the ID and call <code>clearInterval</code> to stop. Prefer
+                <code>requestAnimationFrame</code> for smooth animations.
+            </p>
+            <div class="tc-body">
+                <div class="tc-demo" style="flex-direction:column;gap:10px;align-items:stretch">
+                    <div style="display:flex;gap:8px;flex-wrap:wrap">
+                        <button class="ac-btn" id="tmr-start" onclick="startTimer()">▶ Start Timer</button>
+                        <button class="ac-btn" onclick="stopTimer()"
+                            style="background:rgba(239,68,68,.1);color:#f87171">⏹ Stop</button>
+                        <button class="ac-btn" onclick="resetTimer()">↺ Reset</button>
+                        <label class="ac-label"><input type="number" id="tmr-delay" value="1000" min="100" max="5000"
+                                style="width:80px" class="ac-input"> ms interval</label>
+                    </div>
+                    <div class="timer-clock" id="tmr-display">00:00</div>
+                    <div class="js-out" id="tmr-log" style="max-height:80px;overflow:hidden"></div>
+                </div>
+                <div class="tc-code">
+                    <pre class="code" id="tmr-code"></pre>
+                </div>
+            </div>
+            <div class="tc-deep">
+                <div class="tc-explain">
+                    <h4>⏱️ The Timer Queue & Web APIs</h4>
+                    <p><code>setTimeout</code> and <code>setInterval</code> are not actually JavaScript — they're
+                        <strong>Web APIs</strong> provided by the browser. When you call
+                        <code>setTimeout(fn, 1000)</code>, the browser starts a 1-second timer. After 1 second, it
+                        places <code>fn</code> in the <em>callback queue</em>. The function only actually runs when the
+                        call stack is empty (the Event Loop picks it up). This means <strong>timers are not guaranteed
+                            to be exact</strong> — they're "at least" delays.</p>
+                </div>
+                <div class="tc-explain">
+                    <h4>🎞️ requestAnimationFrame vs setInterval</h4>
+                    <ul>
+                        <li><code>setInterval(fn, 16)</code> for 60fps animation can drift and stutter</li>
+                        <li><code>requestAnimationFrame(fn)</code> syncs with the browser's render cycle (60Hz = 16.7ms)
+                        </li>
+                        <li>rAF is paused by the browser when the tab is hidden — saving CPU</li>
+                        <li>Always <code>clearTimeout</code> / <code>clearInterval</code> when unmounting components
+                            (React) to prevent memory leaks</li>
+                        <li>Use <code>Date.now()</code> timestamps for accurate elapsed time, not tick counts</li>
+                    </ul>
+                </div>
+                <div class="tc-callout warn">
+                    <span class="icon">⚠️</span>
+                    <div><strong>Memory Leaks:</strong> If you set up an interval inside a component but forget to call
+                        <code>clearInterval</code> when the component is removed from the DOM, the callback keeps
+                        running forever, still holding references to old DOM nodes. This is one of the most common
+                        memory leak sources in SPAs.</div>
+                </div>
+                <div class="tc-realworld">
+                    <h4>🌍 Real-World Usage</h4>
+                    <p>Auto-save: <code>setInterval(() => saveToServer(content), 30000)</code> every 30 seconds. Toast
+                        notifications: <code>setTimeout(() => toast.remove(), 4000)</code>. Countdown timers:
+                        <code>setInterval</code> reducing seconds remaining. Smooth animations:
+                        <code>requestAnimationFrame</code> loop for canvas games. Debouncing/throttling:
+                        <code>setTimeout</code> to delay function calls and prevent excessive API requests.</p>
+                </div>
+            </div>
+        </article>
+
+    </main>
+    <footer class="page-footer">
+        <p>🟣 Level 4: DOM & Events — <strong>EthioPro Academy</strong></p>
+    </footer>
+    <script src="academy.js"></script>
+    <script>
+        'use strict';
+        // ── SELECTORS ──
+        const selCfg = {
+            byid: { out: `<span class="js-log">document.getElementById("title-el")</span><span class="js-log">→ &lt;p id="title-el"&gt;Heading&lt;/p&gt;</span><span class="js-log">el.textContent → <span class="val-str">"Heading"</span></span>`, code: `const el = document.getElementById("title-el");\nconsole.log(el.textContent); // "Heading"\nel.style.color = "#f59e0b";  // change color\nel.classList.add("active");  // add class\nel.setAttribute("data-role","header");` },
+            byclass: { out: `<span class="js-log">document.querySelector(".highlight")</span><span class="js-log">→ first element with class "highlight"</span><span class="js-log"><span class="val-null">// .querySelectorAll gets ALL matches</span></span>`, code: `// querySelector returns FIRST match:\nconst first = document.querySelector(".highlight");\n\n// querySelectorAll returns NodeList:\nconst all = document.querySelectorAll(".highlight");\nconsole.log(all.length); // 2\nall.forEach(el => el.style.opacity = "0.5");` },
+            bytag: { out: `<span class="js-log">document.querySelectorAll("p")</span><span class="js-log">→ NodeList(4) [p, p, p, p]</span><span class="js-log">length → <span class="val-num">4</span></span>`, code: `const paras = document.querySelectorAll("p");\nconsole.log(paras.length);  // all p tags\n\n// Convert NodeList to Array for .map():\nArray.from(paras).map(p => p.textContent);\n// ["Heading","Text 1","Text 2","Footer"]` },
+            attr: { out: `<span class="js-log">document.querySelector("[data-role='header']")</span><span class="js-log">→ &lt;p data-role="header"&gt;Heading&lt;/p&gt;</span><span class="js-log"><span class="val-null">// Matches any element with that attribute</span></span>`, code: `// Attribute selector [attr="value"]:\nconst header = document.querySelector("[data-role='header']");\nconst footer = document.querySelector("[data-role='footer']");\n\n// Read attribute:\nheader.getAttribute("data-role"); // "header"\nheader.dataset.role;              // "header" (dataset API)` },
+            pseudo: { out: `<span class="js-log">document.querySelector("p:nth-child(2)")</span><span class="js-log">→ second p element</span><span class="js-log"><span class="val-null">// Supports all CSS pseudo-selectors</span></span>`, code: `// All CSS selectors work:\ndocument.querySelector("p:first-child");  // first p\ndocument.querySelector("p:last-child");   // last p\ndocument.querySelector("p:nth-child(2)"); // 2nd p\ndocument.querySelector("p:not(.active)"); // all non-active` },
+            all: { out: `<span class="js-log">document.querySelectorAll(".highlight")</span><span class="js-log">→ NodeList(2) — NOT an array!</span><span class="js-log">Use Array.from() or [...nodeList] to get Array methods</span>`, code: `const items = document.querySelectorAll(".highlight");\n// NodeList — has forEach but NOT map/filter!\n\n// Convert to Array:\nconst arr = [...items]; // or Array.from(items)\narr.map(el => el.textContent); // now works!\narr.filter(el => el.classList.contains("active"));` }
+        };
+        window.showSel = function (t, btn) {
+            document.getElementById('sel-out').innerHTML = selCfg[t].out;
+            document.getElementById('sel-code').textContent = selCfg[t].code;
+            document.querySelectorAll('article#selectors .method-tab').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+        };
+        showSel('byid', document.querySelector('article#selectors .method-tab'));
+
+        // ── DOM MANIPULATION ──
+        let _items = [];
+        window.addElem = function () {
+            const tag = document.getElementById('elem-tag').value;
+            const text = document.getElementById('elem-text').value || 'Element';
+            const color = document.getElementById('elem-color').value;
+            const stage = document.getElementById('dom-stage');
+            const el = document.createElement(tag);
+            el.textContent = text;
+            el.style.cssText = `padding:8px 14px;margin:4px;border-radius:8px;display:inline-block;background:${color}22;border:1px solid ${color}66;color:${color};cursor:pointer;transition:.3s;font-size:.85rem;`;
+            el.onclick = () => { el.style.opacity = el.style.opacity === '0.5' ? '1' : '0.5'; };
+            stage.appendChild(el);
+            _items.push({ tag, text, color });
+            document.getElementById('dom-out').innerHTML = `<span class="js-log">createElement("<span class="val-str">${tag}</span>")</span><span class="js-log">textContent = <span class="val-str">"${text}"</span></span><span class="js-log">stage.appendChild(el) ✅</span><span class="js-log">total elements: <span class="val-num">${stage.children.length}</span></span>`;
+            document.getElementById('dom-code').textContent = `const el = document.createElement("${tag}");\nel.textContent = "${text}";\nel.style.background = "${color}22";\nel.style.color = "${color}";\nel.classList.add("my-elem");\ndocument.getElementById("stage").appendChild(el);`;
+        };
+        window.clearStage = function () { document.getElementById('dom-stage').innerHTML = ''; document.getElementById('dom-out').innerHTML = '<span class="js-log val-null">// Stage cleared</span>'; };
+        window.domOp = function (op) {
+            const stage = document.getElementById('dom-stage');
+            const firstEl = stage.firstChild;
+            if (!firstEl) { document.getElementById('dom-out').innerHTML = '<span class="js-log val-bool">// Add an element first!</span>'; return; }
+            const ops = {
+                toggle: { fn: () => { firstEl.classList.toggle('active'); firstEl.style.outline = firstEl.classList.contains('active') ? '2px solid #a855f7' : 'none'; }, log: `<span class="js-log">el.classList.toggle("active")</span><span class="js-log">has active → <span class="val-bool">${firstEl.classList.contains('active')}</span></span>`, code: `el.classList.toggle("active"); // add if missing, remove if present\nel.classList.add("foo");       // always add\nel.classList.remove("foo");    // always remove\nel.classList.contains("foo");  // check` },
+                attr: { fn: () => { firstEl.setAttribute('data-demo', 'true'); firstEl.setAttribute('title', 'Demo element'); }, log: `<span class="js-log">el.setAttribute("data-demo","true")</span><span class="js-log">el.getAttribute("data-demo") → <span class="val-str">"true"</span></span>`, code: `el.setAttribute("data-demo", "true");\nel.getAttribute("data-demo"); // "true"\nel.dataset.demo;              // "true" (shorthand)\nel.removeAttribute("data-demo");` },
+                style: { fn: () => { firstEl.style.transform = 'scale(1.15) rotate(3deg)'; setTimeout(() => { firstEl.style.transform = ''; }, 600); }, log: `<span class="js-log">el.style.transform="scale(1.15)"</span><span class="js-log"><span class="val-null">// Use camelCase for CSS properties</span></span>`, code: `el.style.transform = "scale(1.1) rotate(3deg)";\nel.style.backgroundColor = "#a855f744";\nel.style.borderRadius = "14px";\n// Prefer classList over inline styles!` },
+                remove: { fn: () => { firstEl.style.transition = '.3s'; firstEl.style.opacity = '0'; setTimeout(() => firstEl.remove(), 300); }, log: `<span class="js-log">el.style.opacity = "0" (fade out)</span><span class="js-log">el.remove() ← removes from DOM</span>`, code: `// Fade then remove:\nel.style.transition = ".3s";\nel.style.opacity = "0";\nsetTimeout(() => el.remove(), 300);\n// Or immediately:\nel.remove();` }
+            };
+            const o = ops[op];
+            o.fn();
+            document.getElementById('dom-out').innerHTML = o.log;
+            document.getElementById('dom-code').textContent = o.code;
+        };
+
+        // ── EVENTS ──
+        const evtLog = document.getElementById('evt-log');
+        function logEvt(type, detail) {
+            const e = document.createElement('div');
+            e.className = 'evt-entry';
+            e.innerHTML = `<strong>${type}</strong> ${detail} <span style="color:rgba(255,255,255,.3);float:right">${new Date().toLocaleTimeString()}</span>`;
+            evtLog.prepend(e);
+            const entries = [...evtLog.children];
+            if (entries.length > 5) entries[entries.length - 1].remove();
+        }
+        document.getElementById('evt-click-btn').addEventListener('click', function (e) {
+            logEvt('click', `button.textContent="${this.textContent}" — x:${e.clientX} y:${e.clientY}`);
+            document.getElementById('evt-code').textContent = `const btn = document.getElementById("evt-click-btn");\nbtn.addEventListener("click", function(e) {\n  console.log("clicked at", e.clientX, e.clientY);\n  console.log("target:", e.target);\n  console.log("currentTarget:", e.currentTarget);\n});\n\n// Run once then auto-remove:\nbtn.addEventListener("click", handler, { once: true });`;
+        });
+        document.getElementById('evt-key-input').addEventListener('input', function (e) {
+            logEvt('input', `key typed — value="${this.value.slice(-10)}" length=${this.value.length}`);
+        });
+        document.getElementById('evt-key-input').addEventListener('keydown', function (e) {
+            if (['Enter', 'Escape'].includes(e.key)) logEvt('keydown', `key="${e.key}" code="${e.code}"`);
+        });
+        const hoverBox = document.getElementById('evt-hover-box');
+        hoverBox.addEventListener('mouseenter', () => logEvt('mouseenter', 'entered hover box'));
+        hoverBox.addEventListener('mouseleave', () => logEvt('mouseleave', 'left hover box'));
+
+        // ── FORMS ──
+        window.validateField = function (el) {
+            const val = el.value.trim();
+            el.style.borderColor = val.length > 0 ? '#34d399' : '#f87171';
+            updateFormOutput();
+        };
+        window.updateFormOutput = function () {
+            const name = document.getElementById('f-name').value;
+            const email = document.getElementById('f-email').value;
+            const level = document.getElementById('f-level').value;
+            const nl = document.getElementById('f-nl').checked;
+            document.getElementById('form-out').innerHTML = `<span class="js-log">name → <span class="val-str">"${name}"</span></span><span class="js-log">email → <span class="val-str">"${email}"</span></span><span class="js-log">level → <span class="val-str">"${level}"</span></span><span class="js-log">newsletter → <span class="val-bool">${nl}</span></span>`;
+            document.getElementById('form-code').textContent = `form.addEventListener("submit", (e) => {\n  e.preventDefault(); // stop page reload!\n  const data = {\n    name: "${name}",\n    email: "${email}",\n    level: "${level}",\n    newsletter: ${nl}\n  };\n  // Send to API via fetch()\n  console.log(JSON.stringify(data));\n});`;
+        };
+        window.handleForm = function (e) {
+            e.preventDefault();
+            const name = document.getElementById('f-name').value.trim();
+            const email = document.getElementById('f-email').value.trim();
+            if (!name || !email) { document.getElementById('form-out').innerHTML += `<span class="js-log" style="color:#f87171">❌ Validation failed — fill required fields</span>`; return; }
+            document.getElementById('form-out').innerHTML += `<span class="js-log" style="color:#34d399">✅ Form submitted! (demo — no real submission)</span>`;
+        };
+
+        // ── TIMERS ──
+        let _tid = null, _secs = 0, _running = false;
+        function fmt(s) { const m = String(Math.floor(s / 60)).padStart(2, '0'), ss = String(s % 60).padStart(2, '0'); return `${m}:${ss}`; }
+        window.startTimer = function () {
+            if (_running) return;
+            _running = true;
+            const ms = +document.getElementById('tmr-delay').value || 1000;
+            document.getElementById('tmr-code').textContent = `let seconds = 0;\nconst id = setInterval(() => {\n  seconds++;\n  display.textContent = fmt(seconds);\n  console.log("tick:", seconds);\n}, ${ms});\n\n// Stop it:\nclearInterval(id);\n\n// One-shot:\nsetTimeout(() => alert("Done!"), ${ms});`;
+            _tid = setInterval(() => {
+                _secs++;
+                document.getElementById('tmr-display').textContent = fmt(_secs);
+                document.getElementById('tmr-log').innerHTML = `<span class="js-log">setInterval tick → <span class="val-num">${_secs}s</span> elapsed (${_secs * ms}ms total)</span>` + document.getElementById('tmr-log').innerHTML.split('</span>').slice(0, 3).join('</span>') + (document.getElementById('tmr-log').innerHTML.split('</span>')[3] || '');
+            }, ms);
+        };
+        window.stopTimer = function () { if (_tid) { clearInterval(_tid); _tid = null; _running = false; } };
+        window.resetTimer = function () { stopTimer(); _secs = 0; document.getElementById('tmr-display').textContent = '00:00'; document.getElementById('tmr-log').innerHTML = ''; };
+    </script>
+</body>
+
+</html>
